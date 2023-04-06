@@ -69,6 +69,8 @@ There is currently no specification for properties of such edges.
 By default, all of the fields of a record type which are not annotated with the keys given above, are assumed to be vertex or edge properties. Similar to vertex and edge labels with respect to the `@label` annotation key, the property key is based on the name on the field unless `@key` is provided explicitly.
 For example, a field named `airportCode` might be annotated with `"@key": "icao"` to indicate that the resulting property should be called `icao`, not `airportCode`.
 
+The `@ignore` annotation (with any value) tells the coder to ignore a given field, rather than treating it as a property.
+
 ## Schemas
 
 A `schema`, in this limited context of property graph mappings, is a helper object which provides the following information:
