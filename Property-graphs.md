@@ -23,6 +23,7 @@ There are several annotation keys, and their names are configurable. The default
 * `@id` (vertex): provides a value specification (see below) for the id of the annotated element as a vertex
 * `@id` (edge): provides a value specification (see below) for the id of the annotated element as an edge
 * `@key`: provides the key for an annotated field as a property
+* `@value`: provides a value specification for an annotated field as a property
 * `@outVertex`: provides an incident vertex specification (see below) for the out-vertex of the annotated element as an edge
 * `@inVertex`: provides an incident vertex specification for the in-vertex of the annotated element as an edge
 * `@outEdge`: provides an incident edge specification for an out-edge of the annotated element as a vertex
@@ -68,6 +69,8 @@ There is currently no specification for properties of such edges.
 
 By default, all of the fields of a record type which are not annotated with the keys given above, are assumed to be vertex or edge properties. Similar to vertex and edge labels with respect to the `@label` annotation key, the property key is based on the name on the field unless `@key` is provided explicitly.
 For example, a field named `airportCode` might be annotated with `"@key": "icao"` to indicate that the resulting property should be called `icao`, not `airportCode`.
+
+The `@value` annotation allows the value of a field to be turned into a property value in the same way that identity-giving fields are turned into ids (using a value specification).
 
 The `@ignore` annotation (with any value) tells the coder to ignore a given field, rather than treating it as a property.
 
