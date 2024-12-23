@@ -44,9 +44,6 @@ Writing such a coder is one of the most challenging development tasks in Hydra, 
 * There will usually be a helper object, e.g. called "namespaces" or "aliases", which is passed into each function that deals with qualified names.
 * The greater the semantic distance between Hydra Core and the target language, the larger and more complex the coder will need to be. For example, Haskell is very close to Hydra Core, so the Haskell coder is just over 500 lines of code. Java is more remote, and requires more than 1500 lines of code.
 
-Anyway, good luck to you.
-When you are done, proceed to step #3.
-
 ## Step 3: define language constraints
 
 Characterizing a target language in terms of constraints (supported and unsupported type/term expressions) allows Hydra to do much of the work of adapting types and terms so they can be expressed in that language.
