@@ -10,7 +10,7 @@ Prior to the 1.0 release, Hydra will have at least two *complete* implementation
 The very first thing you should do when undertaking a new implementation is to define the syntax of the host language using Hydra's native data model, Hydra Core.
 This syntax model will be the foundation of everything which follows, so it is essential to get it right.
 Some considerations to keep in mind:
-* Always rely on an existing source of truth for the syntax, such as an existing BNF grammar or reference documentation. These existing sources of truth always exist for mainstream languages. Don't reinvent the wheel.
+* Always rely on an existing source of truth for the syntax, such as an existing BNF grammar or reference documentation. These existing sources of truth can always be found for mainstream languages. Don't reinvent the wheel.
 * There may be different sources of truth for a given language. Choose the one which is the most standard, or the best fit for your application. Also consider whether the source of truth will be supported and maintained over time.
 * Languages may change over time; be sure to note the version (if any) or timestamp at which the source of truth was retrieved, along with a URL, in the documentation for your new syntax model.
 
