@@ -41,9 +41,10 @@ Your coder must operate both at the type level (mapping Hydra type expressions i
 Writing such a coder is one of the most challenging development tasks in Hydra, and this simple guide will not attempt to break it down into a step-by-step recipe. However, some notes:
 * The top-level structure of these coders conform to a standard API; see how the coders are called from [Codegen.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Codegen.hs).
 * The coder only needs to be unidirectional; for programming language coders, we are usually not interested in mapping native programs in the target language back into Hydra Core.
-* These coders are often stateful, 
+* There will usually be a helper object, e.g. called "namespaces" or "aliases", which is passed into each function that deals with qualified names.
+* The greater the semantic distance between Hydra Core and the target language, the larger and more complex the coder will need to be. For example, Haskell is very close to Hydra Core, so the Haskell coder is just over 500 lines of code. Java is more remote, and requires more than 1500 lines of code.
 
-Good luck to you.
+Anyway, good luck to you.
 When you are done, proceed to step #3.
 
 # Step 3: define language constraints
