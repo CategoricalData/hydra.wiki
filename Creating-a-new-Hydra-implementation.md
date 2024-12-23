@@ -5,7 +5,7 @@ Another criterion for completeness is that the implementation supports the entir
 Prior to the 1.0 release, Hydra will have at least two *complete* implementations, but possibly more. The following is a rough guide to creating a Hydra implementation in a new host language, like [Python](https://github.com/CategoricalData/hydra/issues/66) or [C#](https://github.com/CategoricalData/hydra/issues/139).
 
 
-# Step 1: create the syntax model
+## Step 1: create the syntax model
 
 The very first thing you should do when undertaking a new implementation is to define the syntax of the host language using Hydra's native data model, Hydra Core.
 This syntax model will be the foundation of everything which follows, so it is essential to get it right.
@@ -23,7 +23,7 @@ It is a good idea to copy the entire source of truth verbatim, then enclose it i
 Programming language grammars are usually quite large, so creating the Hydra syntax model may be one of the most time-consuming steps in this process.
 Utilizing an LLM-based tool like ChatGPT or GitHub Copilot can greatly speed up this process, although you must carefully check and correct their output at every point; you will find that there are many design decisions which only you can make.
 
-# Step 2: create a coder
+## Step 2: create a coder
 
 Now that you have a model for your target language, you need a way of mapping native Hydra expressions into that language.
 You can split this task into three parts: a coder (this step), a set of language constraints (step #3), and a serializer (step #4).
@@ -47,7 +47,7 @@ Writing such a coder is one of the most challenging development tasks in Hydra, 
 Anyway, good luck to you.
 When you are done, proceed to step #3.
 
-# Step 3: define language constraints
+## Step 3: define language constraints
 
 Characterizing a target language in terms of constraints (supported and unsupported type/term expressions) allows Hydra to do much of the work of adapting types and terms so they can be expressed in that language.
 In principle, this should really be step 2, but in practice it may be necessary to get to know the target language by writing the coder before formally defining the constraints.
@@ -64,7 +64,7 @@ Language constraints are defined for every language coder in Hydra; see the poin
 The Haskell language constraints are defined [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Ext/Haskell/Language.hs), and the Java language constraints are defined using the Haskell DSL [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Ext/Java/Language.hs).
 It is preferable to use the DSL, as that allows the language constraints to be propagated into each Hydra implementation.
 
-# Step 4: create the serializer
+## Step 4: create the serializer
 
 Now that you have the coder and the language constraints which allow you to map Hydra Core expressions into an abstract syntax tree for your language, you need to also map the abstract syntax tree into a concrete syntax.
 Compared to some of the steps above, this is one of the conceptually simplest tasks, and requires little explanation.
@@ -72,4 +72,11 @@ It will be helpful to re-use the built-in [Hydra.Ast](https://github.com/Categor
 See the [Haskell SerDe](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Ext/Haskell/Serde.hs) and the [Java SerDe](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Ext/Java/Serde.hs) as helpful examples.
 Note that while "SerDe" stands for "serializer and deserializer", you will only need the former; we have no need to map *from* expressions in the target language, as noted above.
 
+## Step 5: Everything else!
 
+This section will be expanded. The major tasks include:
+* Implementing Hydra's standard library of primitive functions (or the subset of it which is sufficient for your application)
+* Defining type, term, decoding, and flow DSLs
+* Filling in gaps in the generated Hydra kernel code in your language, depending on the application
+* Adding language-specific utilities as appropriate
+* Writing a runner for Hydra's standardized test suite
