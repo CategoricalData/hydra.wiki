@@ -21,7 +21,7 @@ The Java syntax model is newer, and follows the above advice of using a specific
 It is a good idea to copy the entire source of truth verbatim, then enclose it in comments and add the Hydra type definitions inline beneath the corresponding productions in the SoT; this will be useful later when cross-referencing the SoT or making updates.
 
 Programming language grammars are usually quite large, so creating the Hydra syntax model may be one of the most time-consuming steps in this process.
-Utilizing an LLM-based tool like ChatGPT or GitHub Copilot can greatly speed up this process, although you must carefully check and correct their output at every point; you will find that there are many design decisions which only you can make.
+Utilizing an LLM-based tool like ChatGPT or GitHub Copilot can greatly speed things up, although you must carefully check and correct their output at every point; you will find that there are many design decisions which only you can make.
 
 ## Step 2: create a coder
 
