@@ -83,14 +83,45 @@ The main requirements for primitives are that:
 1. All of the required metadata, including the type signature, of each primitive can be looked up using the primitive's name.
 1. The runtime behavior of the primitive conforms to Hydra's language-independent test suite (see below)
 
-See [Primitive.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier0/Graph.hs#L69) for the required fields: `name`, `type`, and `implementation`.
+See [Graph.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier0/Graph.hs#L69) for the required fields: `name`, `type`, and `implementation`.
 Note that while in principle, every Hydra language variant ought to implement every primitive in the standard library, currently there are small differences (a handful of primitives are not yet implemented in Java).
 At a bare minimum, all of the primitives which are referenced in the Hydra kernel need to be implemented.
 
-## Step 6: Everything else!
+## Step 6: generate sources
+
+Now the fun part.
+You have your code generation solution for the new host language, and you have your primitive functions.
+You are ready to translate Hydra's kernel code and test suite from the Haskell DSL into the compile-time environment of the host language.
+Examples for generating main and test sources are available on the [Hydra-Haskell README](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell), e.g. for Java:
+
+```haskell
+writeJava "../hydra-java/src/gen-main/java" mainModules
+writeJava "../hydra-java/src/gen-test/java" testModules
+```
+
+Once you have generated the sources, make sure they compile.
+If not, iterate on your coder and/or standard library.
+
+## Step 7: fill in the gaps
+
+Hydra has not yet "closed the loop", i.e. not all of its kernel code is available in the DSL, and can be generated directly into your new language variant.
+After Hydra does close the loop, this step will go away completely, but for now you need to be aware of the holes in the kernel sources and patch them with hand-written code as needed for your anticipated applications.
+You will know what is needed, because your application will not compile and/or run if certain code is missing from the kernel.
+However, this code can be written "lazily", since if you do not yet need it, it's best not to spend the effort reimplementing it in your new language, since it will eventually be generated for you.
+One example is the Hydra interpreter, which is needed for running the test suite (see the next step).
+You can find the interpreter in Haskell [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Reduction.hs) and in Java [here](https://github.com/CategoricalData/hydra/blob/main/hydra-java/src/main/java/hydra/Reduction.java).
+
+## Step 8: create a test runner
+
+Hydra includes a suite of test cases which are intended to be evaluating in the same way across language variants, ensuring parity.
+The sources for the test suite can be found in the Haskell DSL [here](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Test).
+At this time, the coverage of the tests is quite minimal (it just tests a few list and string primitives), but it can be expected to expand in the future, covering all of the standard library as well as various kernel code such as core coders and type inference.
+A Hydra implementation **must** include a runner for the test suite which executes every time unit tests are run.
+You can see the test suite in Haskell [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/gen-test/haskell/Hydra/Test/TestSuite.hs) (generated code) and [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/test/haskell/Hydra/TestSuiteSpec.hs) (runner) and in Java [here](https://github.com/CategoricalData/hydra/blob/main/hydra-java/src/gen-test/java/hydra/test/testSuite/TestSuite.java) and [here](https://github.com/CategoricalData/hydra/blob/main/hydra-java/src/test/java/hydra/TestSuiteRunner.java).
+The generated code should already be available (from the previous step), and you can see that the new code you need to write by hand is quite simple -- less than 100 lines of code in each language variant.
+
+## Step 7: Everything else!
 
 This section will be expanded. The major tasks include:
 * Defining type, term, decoding, and flow DSLs
-* Filling in gaps in the generated Hydra kernel code in your language, depending on the application
 * Adding language-specific utilities as appropriate
-* Writing a runner for Hydra's standardized test suite
