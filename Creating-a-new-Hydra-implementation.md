@@ -120,8 +120,19 @@ A Hydra implementation **must** include a runner for the test suite which execut
 You can see the test suite in Haskell [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/gen-test/haskell/Hydra/Test/TestSuite.hs) (generated code) and [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/test/haskell/Hydra/TestSuiteSpec.hs) (runner) and in Java [here](https://github.com/CategoricalData/hydra/blob/main/hydra-java/src/gen-test/java/hydra/test/testSuite/TestSuite.java) and [here](https://github.com/CategoricalData/hydra/blob/main/hydra-java/src/test/java/hydra/TestSuiteRunner.java).
 The generated code should already be available (from the previous step), and you can see that the new code you need to write by hand is quite simple -- less than 100 lines of code in each language variant.
 
-## Step 7: Everything else!
+## Step 7: native DSLs
 
-This section will be expanded. The major tasks include:
-* Defining type, term, decoding, and flow DSLs
-* Adding language-specific utilities as appropriate
+OK, now for the *really* fun part.
+This is where you depart from the script and create whatever domain-specific languages and/or additional utilities will be useful in your new language variant.
+While there are a handful of more or less mandatory DSLs, language variants are allowed and expected to vary widely in the DSLs they provide, so as to make the best use of the programming constructs and/or libraries available in the particular host language.
+You should probably start with these three DSLs, and then add others as desired:
+* Type construction DSL: allows developers to build type-level expressions. See [Types.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/Types.hs) and [Types.java]().
+* Term construction DSL: allows developers to build term-level expressions. See [Terms.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/Terms.hs) and [Terms.java]().
+* Term decoding DSL ("expect"): allows developers to decode Hydra terms to native programming constructs. See [Expect.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/Expect.hs) and [Expect.java](). 
+
+In addition, you may find it useful to define [shorthand constructors](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/ShorthandTypes.hs) for types and/or terms, [shorthand primitives](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/Prims.hs), [phantom term constructors](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/PhantomLiterals.hs), and also individual DSLs for specific Hydra kernel modules, e.g. the [phantom Core DSL](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/Core.hs) in Haskell.
+The last of these are only necessary if you plan to define new source-of-truth modules in your language variant, rather than just receiving generated code from Hydra-Haskell; see for example the [CoreDecoding source](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier1/CoreEncoding.hs).
+
+## Step 8: profit
+
+Time to build some applications in your language.
