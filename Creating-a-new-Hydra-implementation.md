@@ -69,10 +69,27 @@ It will be helpful to re-use the built-in [Hydra.Ast](https://github.com/Categor
 See the [Haskell SerDe](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Ext/Haskell/Serde.hs) and the [Java SerDe](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Ext/Java/Serde.hs) as helpful examples.
 Note that while "SerDe" stands for "serializer and deserializer", you will only need the former; we have no need to map *from* expressions in the target language, as noted above.
 
-## Step 5: Everything else!
+## Step 5: implement standard primitives
+
+As noted above, Hydra has a [standard library](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Lib) of primitive, or built-in functions.
+There are many calls to these functions (though not all of them) in the Hydra kernel code which will be mapped into your new implementation, and you will get compile-time or runtime errors if they are not present when you attempt to compile or run the generated kernel code.
+Luckily, most of them are pretty simple and straightforward.
+Primitive functions may be implemented in different ways in different Hydra language variants, though their behavior must be the same across variants.
+In Haskell, they are implemented [here](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Lib) (compile-time implementations) and [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Libraries.hs) (metadata about the primitives).
+In Java, the metadata about a primitive is bundled together with its implementation [here](https://github.com/CategoricalData/hydra/tree/main/hydra-java/src/main/java/hydra/lib), and a registry of primitive functions is constructed [here](https://github.com/CategoricalData/hydra/blob/main/hydra-java/src/main/java/hydra/lib/Libraries.java).
+The main requirements for primitives are that:
+1. The primitives are available to be referenced by compile-time code in the host language
+1. The primitives are available to be called in an interpreted environment
+1. All of the required metadata, including the type signature, of each primitive can be looked up using the primitive's name.
+1. The runtime behavior of the primitive conforms to Hydra's language-independent test suite (see below)
+
+See [Primitive.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier0/Graph.hs#L69) for the required fields: `name`, `type`, and `implementation`.
+Note that while in principle, every Hydra language variant ought to implement every primitive in the standard library, currently there are small differences (a handful of primitives are not yet implemented in Java).
+At a bare minimum, all of the primitives which are referenced in the Hydra kernel need to be implemented.
+
+## Step 6: Everything else!
 
 This section will be expanded. The major tasks include:
-* Implementing Hydra's standard library of primitive functions (or the subset of it which is sufficient for your application)
 * Defining type, term, decoding, and flow DSLs
 * Filling in gaps in the generated Hydra kernel code in your language, depending on the application
 * Adding language-specific utilities as appropriate
