@@ -23,7 +23,7 @@ It is a good idea to copy the entire source of truth verbatim, then enclose it i
 Programming language grammars are usually quite large, so creating the Hydra syntax model may be one of the most time-consuming steps in this process.
 Utilizing an LLM-based tool like ChatGPT or GitHub Copilot can greatly speed things up, although you must carefully check and correct its output at every point; you will find that there are many design decisions which only you can make.
 
-## Step 3: define language constraints
+## Step 2: define language constraints
 
 Characterizing a target language in terms of constraints (supported and unsupported type/term expressions) allows Hydra to do much of the work of adapting types and terms so they can be expressed in that language.
 A language is given a unique name like "haskell" or "java", and is and characterized according to:
