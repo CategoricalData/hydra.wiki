@@ -23,10 +23,31 @@ It is a good idea to copy the entire source of truth verbatim, then enclose it i
 Programming language grammars are usually quite large, so creating the Hydra syntax model may be one of the most time-consuming steps in this process.
 Utilizing an LLM-based tool like ChatGPT or GitHub Copilot can greatly speed things up, although you must carefully check and correct its output at every point; you will find that there are many design decisions which only you can make.
 
-## Step 2: create a coder
+## Step 3: define language constraints
 
-Now that you have a model for your target language, you need a way of mapping native Hydra expressions into that language.
-You can split this task into three parts: a coder (this step), a set of language constraints (step #3), and a serializer (step #4).
+Characterizing a target language in terms of constraints (supported and unsupported type/term expressions) allows Hydra to do much of the work of adapting types and terms so they can be expressed in that language.
+A language is given a unique name like "haskell" or "java", and is and characterized according to:
+* Supported type variants (type constructors). E.g. Haskell supports both record types like `LatLon {lat :: Double, lon :: Double}` and product types like `(Double, Double)`, whereas Java only supports the former.
+* Supported term variants. Similar to supported type variants. While some data languages, like JSON or Protobuf, may be very constrained in their term expressions (e.g. no functions, no variables, etc.) a Hydra host language will need to support all of the lambda calculus constructors, plus term variants (like list, map, etc.) for all supported type variants (like list, map, etc.).
+* Supported function variants. A Hydra host language must support all three (eliminations, lambdas, and primitives).
+* Supported elimination variants (e.g. for projections, injections, folds, etc.). These will generally mirror the supported term variants.
+* Supported literal variants. The options are binary, boolean, integer, float, and string. Only the last of these is strictly required, but a typical host language would include all five.
+* Supported integer variants. The options are 8- to 64-bit signed and unsigned integers, as well as big integers. None are required; include as many as have a natural counterpart in the host language. For example, 16-bit signed integers in Java are called `short`, while big integers are called `BigInteger`.
+* Supported floating-point variants. Similar to integer variants, but there are only three options: 32-bit and 64-bit floating-point numbers (i.e. float and double), as well as big float.
+
+Language constraints are defined for every language coder in Hydra; see the pointers under step #3 (create a coder).
+It is not necessary to get the constraints 100% correct before creating the coder; you can start by copying an existing set of language constraints, then refining them as you get to know the target language.
+
+The Haskell language constraints are defined [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Ext/Haskell/Language.hs), and the Java language constraints are defined using the Haskell DSL [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Ext/Java/Language.hs).
+It is preferable to use the DSL, as that allows the language constraints to be propagated into each Hydra implementation.
+
+Note: it is conventional in Hydra to define a list of reserved words for the target language in the same module as the language constraints.
+See for example the `reservedWordsDef` element in the [Java constraints](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Ext/Java/Language.hs), or `reservedWords` in the [Haskell constraints](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Ext/Haskell/Language.hs).
+
+## Step 3: create a coder
+
+Now that you have a model for your target language, and have defined the language constraints, you need a way of mapping native Hydra expressions into that language.
+You can split this task into two parts: a coder (this step), and a serializer (step #4).
 
 A central idea of Hydra is that the kernel should be defined once, in a Hydra DSL, and then mapped into various host languages using language-specific *coders*.
 Currently, the Hydra kernel and also the language coders are written in Haskell.
@@ -43,26 +64,6 @@ Writing such a coder is one of the most challenging development tasks in Hydra, 
 * The coder only needs to be unidirectional; for programming language coders, we are usually not interested in mapping native programs in the target language back into Hydra Core.
 * There will usually be a helper object, e.g. called "namespaces" or "aliases", which is passed into each function that deals with qualified names.
 * The greater the semantic distance between Hydra Core and the target language, the larger and more complex the coder will need to be. For example, Haskell is very close to Hydra Core, so the Haskell coder is just over 500 lines of code. Java is more remote, and requires more than 1500 lines of code.
-
-## Step 3: define language constraints
-
-Characterizing a target language in terms of constraints (supported and unsupported type/term expressions) allows Hydra to do much of the work of adapting types and terms so they can be expressed in that language.
-In principle, this should really be step 2, but in practice it may be necessary to get to know the target language by writing the coder before formally defining the constraints.
-A language is given a unique name like "haskell" or "java", and is and characterized according to:
-* Supported type variants (type constructors). E.g. Haskell supports both record types like `LatLon {lat :: Double, lon :: Double}` and product types like `(Double, Double)`, whereas Java only supports the former.
-* Supported term variants. Similar to supported type variants. While some data languages, like JSON or Protobuf, may be very constrained in their term expressions (e.g. no functions, no variables, etc.) a Hydra host language will need to support all of the lambda calculus constructors, plus term variants (like list, map, etc.) for all supported type variants (like list, map, etc.).
-* Supported function variants. A Hydra host language must support all three (eliminations, lambdas, and primitives).
-* Supported elimination variants (e.g. for projections, injections, folds, etc.). These will generally mirror the supported term variants.
-* Supported literal variants. The options are binary, boolean, integer, float, and string. Only the last of these is strictly required, but a typical host language would include all five.
-* Supported integer variants. The options are 8- to 64-bit signed and unsigned integers, as well as big integers. None are required; include as many as have a natural counterpart in the host language. For example, 16-bit signed integers in Java are called `short`, while big integers are called `BigInteger`.
-* Supported floating-point variants. Similar to integer variants, but there are only three options: 32-bit and 64-bit floating-point numbers (i.e. float and double), as well as big float.
-
-Language constraints are defined for every language coder in Hydra; see the pointers above.
-The Haskell language constraints are defined [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Ext/Haskell/Language.hs), and the Java language constraints are defined using the Haskell DSL [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Ext/Java/Language.hs).
-It is preferable to use the DSL, as that allows the language constraints to be propagated into each Hydra implementation.
-
-Note: it is conventional in Hydra to define a list of reserved words for the target language in the same module as the language constraints.
-See for example the `reservedWordsDef` element in the [Java constraints](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Ext/Java/Language.hs), or `reservedWords` in the [Haskell constraints](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Ext/Haskell/Language.hs).
 
 ## Step 4: create the serializer
 
