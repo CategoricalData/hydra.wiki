@@ -3,6 +3,7 @@ Hydra-Haskell is more *complete* than Hydra-Java, in that it implements the enti
 Another criterion for completeness is that the implementation supports the entire [Hydra standard library](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Lib), which both Hydra-Haskell and Hydra-Java do.
 
 Prior to the 1.0 release, Hydra will have at least two *complete* implementations, but possibly more. The following is a rough guide to creating a Hydra implementation in a new host language, like [Python](https://github.com/CategoricalData/hydra/issues/66) or [C#](https://github.com/CategoricalData/hydra/issues/139).
+The examples will assume that you are creating a new Python implementation, called `Hydra-Python`.
 
 
 ## Step 1: create the syntax model
@@ -44,10 +45,28 @@ It is preferable to use the DSL, as that allows the language constraints to be p
 Note: it is conventional in Hydra to define a list of reserved words for the target language in the same module as the language constraints.
 See for example the `reservedWordsDef` element in the [Java constraints](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Ext/Java/Language.hs), or `reservedWords` in the [Haskell constraints](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Ext/Haskell/Language.hs).
 
-## Step 3: create a coder
+## Step 3: generate Haskell sources
+
+When you create your coder and serializer in steps 4 and 5, you will use Haskell sources (assuming you are using Hydra-Haskell as your jumping-off point) which are generated from the syntax model and language constraints you have just defined in step 1 and 2.
+
+Create these sources in a conventional location, like `hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Ext/Python/Syntax.hs` and `hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Ext/Python/Language.hs` (if your target language is Python).
+When the sources are ready, add them to a registry like [Tier4/All.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/All.hs), then follow the instructions in the [Haskell README](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell) to generate the Haskell code, e.g.
+
+```bash
+writeHaskell "src/gen-main/haskell" [pythonSyntaxModule, pythonLanguageModule]
+```
+
+In steps 4 and 5, you will now be able to import the generated code using something like:
+
+```haskell
+import qualified Hydra.Ext.Python.Syntax as Py
+import Hydra.Ext.Python.Language
+```
+
+## Step 4: create a coder
 
 Now that you have a model for your target language, and have defined the language constraints, you need a way of mapping native Hydra expressions into that language.
-You can split this task into two parts: a coder (this step), and a serializer (step #4).
+You can split this task into two parts: a coder (this step), and a serializer (step #5).
 
 A central idea of Hydra is that the kernel should be defined once, in a Hydra DSL, and then mapped into various host languages using language-specific *coders*.
 Currently, the Hydra kernel and also the language coders are written in Haskell.
@@ -56,7 +75,7 @@ See the [Haskell coder](https://github.com/CategoricalData/hydra/blob/main/hydra
 In terms of implementing Hydra in a new language, the purpose of creating a language coder is that all of the Hydra kernel code which is written in a Hydra DSL can be automatically ported to the new language, saving work and ensuring parity across implementations.
 The coder can then also be used to port other, non-kernel code.
 
-While step #1 might have been very time-consuming but relatively simple, step #2 is more complex.
+While step #1 might have been very time-consuming but relatively simple, step #3 is more complex.
 LLMs will be of more limited usefulness here.
 Your coder must operate both at the type level (mapping Hydra type expressions into equivalent class or interface definitions in the target language) and also at the term level (mapping Hydra term expressions into equivalent values, data structures, and executable code).
 Writing such a coder is one of the most challenging development tasks in Hydra, and this simple guide will not attempt to break it down into a step-by-step recipe. However, some notes:
@@ -65,7 +84,7 @@ Writing such a coder is one of the most challenging development tasks in Hydra, 
 * There will usually be a helper object, e.g. called "namespaces" or "aliases", which is passed into each function that deals with qualified names.
 * The greater the semantic distance between Hydra Core and the target language, the larger and more complex the coder will need to be. For example, Haskell is very close to Hydra Core, so the Haskell coder is just over 500 lines of code. Java is more remote, and requires more than 1500 lines of code.
 
-## Step 4: create the serializer
+## Step 5: create the serializer
 
 Now that you have the coder and the language constraints which allow you to map Hydra Core expressions into an abstract syntax tree for your language, you need to also map the abstract syntax tree into a concrete syntax.
 Compared to some of the steps above, this is one of the conceptually simplest tasks, and requires little explanation.
@@ -73,7 +92,30 @@ It will be helpful to re-use the built-in [Hydra.Ast](https://github.com/Categor
 See the [Haskell SerDe](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Ext/Haskell/Serde.hs) and the [Java SerDe](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Ext/Java/Serde.hs) as helpful examples.
 Note that while "SerDe" stands for "serializer and deserializer", you will only need the former; we have no need to map *from* expressions in the target language, as noted above.
 
-## Step 5: implement standard primitives
+## Step 6: generate native sources
+
+Now the fun part.
+You have your code generation solution for the new host language, and you have your primitive functions.
+You are ready to translate Hydra's kernel code and test suite from the Haskell DSL into the compile-time environment of the host language.
+Examples for generating main and test sources are available on the [Hydra-Haskell README](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell), e.g. for Java:
+
+```haskell
+writeJava "../hydra-java/src/gen-main/java" mainModules
+writeJava "../hydra-java/src/gen-test/java" testModules
+```
+
+Start by creating a new top-level directory for your implementation, like `hydra-python`.
+Assuming that you have added a `writePython` function to `Codegen.hs` as mentioned above, you can generate the main and test code using:
+
+```haskell
+writePython "../hydra-python/src/gen-main/python" mainModules
+writePython "../hydra-python/src/gen-test/python" testModules
+```
+
+Once you have generated the sources, make sure they compile.
+If not, iterate on your coder and/or standard library.
+
+## Step 7: implement standard primitives
 
 As noted above, Hydra has a [standard library](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Lib) of primitive, or built-in functions.
 There are many calls to these functions (though not all of them) in the Hydra kernel code which will be mapped into your new implementation, and you will get compile-time or runtime errors if they are not present when you attempt to compile or run the generated kernel code.
@@ -91,22 +133,7 @@ See [Graph.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/
 Note that while in principle, every Hydra language variant ought to implement every primitive in the standard library, currently there are small differences (a handful of primitives are not yet implemented in Java).
 At a bare minimum, all of the primitives which are referenced in the Hydra kernel need to be implemented.
 
-## Step 6: generate sources
-
-Now the fun part.
-You have your code generation solution for the new host language, and you have your primitive functions.
-You are ready to translate Hydra's kernel code and test suite from the Haskell DSL into the compile-time environment of the host language.
-Examples for generating main and test sources are available on the [Hydra-Haskell README](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell), e.g. for Java:
-
-```haskell
-writeJava "../hydra-java/src/gen-main/java" mainModules
-writeJava "../hydra-java/src/gen-test/java" testModules
-```
-
-Once you have generated the sources, make sure they compile.
-If not, iterate on your coder and/or standard library.
-
-## Step 7: fill in the gaps
+## Step 8: fill in the gaps
 
 Hydra has not yet "closed the loop", i.e. not all of its kernel code is available in the DSL, and can be generated directly into your new language variant.
 After Hydra does close the loop, this step will go away completely, but for now you need to be aware of the holes in the kernel sources and patch them with hand-written code as needed for your anticipated applications.
@@ -115,7 +142,7 @@ However, this code can be written "lazily", since if you do not yet need it, it'
 One example is the Hydra interpreter, which is needed for running the test suite (see the next step).
 You can find the interpreter in Haskell [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Reduction.hs) and in Java [here](https://github.com/CategoricalData/hydra/blob/main/hydra-java/src/main/java/hydra/Reduction.java).
 
-## Step 8: create a test runner
+## Step 9: create a test runner
 
 Hydra includes a suite of test cases which are intended to be evaluating in the same way across language variants, ensuring parity.
 The sources for the test suite can be found in the Haskell DSL [here](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Test).
@@ -124,7 +151,7 @@ A Hydra implementation **must** include a runner for the test suite which execut
 You can see the test suite in Haskell [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/gen-test/haskell/Hydra/Test/TestSuite.hs) (generated code) and [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/test/haskell/Hydra/TestSuiteSpec.hs) (runner) and in Java [here](https://github.com/CategoricalData/hydra/blob/main/hydra-java/src/gen-test/java/hydra/test/testSuite/TestSuite.java) and [here](https://github.com/CategoricalData/hydra/blob/main/hydra-java/src/test/java/hydra/TestSuiteRunner.java).
 The generated code should already be available (from the previous step), and you can see that the new code you need to write by hand is quite simple -- less than 100 lines of code in each language variant.
 
-## Step 9: create native DSLs
+## Step 10: create native DSLs
 
 OK, now for the *really* fun part.
 This is where you depart from the script and create whatever domain-specific languages and/or additional utilities will be useful in your new language variant.
@@ -137,6 +164,6 @@ You should probably start with these three DSLs, and then add others as desired:
 In addition, you may find it useful to define [shorthand constructors](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/ShorthandTypes.hs) for types and/or terms, [shorthand primitives](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/Prims.hs), [phantom term constructors](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/PhantomLiterals.hs), and also individual DSLs for specific Hydra kernel modules, e.g. the [hydra/core DSL](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/Core.hs) in Haskell.
 The last of these are only necessary if you plan to define new source-of-truth modules in your language variant, rather than just receiving generated code from Hydra-Haskell; see for example the [CoreDecoding source](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier1/CoreEncoding.hs).
 
-## Step 10: profit
+## Step 11: profit
 
 Time to build some applications in your language.
