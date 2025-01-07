@@ -166,4 +166,4 @@ The last of these are only necessary if you plan to define new source-of-truth m
 
 ## Step 11: build applications
 
-Time to start using the new Hydra implementation and iterating on fixing any bugs or shortcomings.
+Time to start using the new Hydra implementation, surfacing any bugs, and filling in gaps.
