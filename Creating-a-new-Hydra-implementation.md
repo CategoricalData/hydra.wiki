@@ -164,6 +164,6 @@ You should probably start with these three DSLs, and then add others as desired:
 In addition, you may find it useful to define [shorthand constructors](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/ShorthandTypes.hs) for types and/or terms, [shorthand primitives](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/Prims.hs), [phantom term constructors](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/PhantomLiterals.hs), and also individual DSLs for specific Hydra kernel modules, e.g. the [hydra/core DSL](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/Core.hs) in Haskell.
 The last of these are only necessary if you plan to define new source-of-truth modules in your language variant, rather than just receiving generated code from Hydra-Haskell; see for example the [CoreDecoding source](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier1/CoreEncoding.hs).
 
-## Step 11: profit
+## Step 11: build applications
 
-Time to build some applications in your language.
+Time to start using the new Hydra implementation and iterating on fixing any bugs or shortcomings.
