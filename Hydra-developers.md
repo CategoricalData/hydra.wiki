@@ -1,4 +1,5 @@
 This page is for developers of Hydra itself. See [Contributors](https://github.com/CategoricalData/hydra/graphs/contributors).
+See also the page on creating [new Hydra implementations](https://github.com/CategoricalData/hydra/wiki/New-Hydra-implementations).
 
 ## Dependency tiers
 
