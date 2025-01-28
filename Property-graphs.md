@@ -13,7 +13,7 @@ The main design considerations have been that:
 * Elements in the source shall be treated as property graph elements in the target
 I.e. we avoid complicated n-to-n mappings of source types to target types, instead treating the source data as if it were already a property graph as in APG.
 
-An example of these annotations in the context of an Avro schema can be seen [here](https://github.com/CategoricalData/hydra/blob/main/hydra-extensions/src/test/avro/AirplaneInfo.avsc), and example JSON data is [here](https://github.com/CategoricalData/hydra/blob/main/hydra-extensions/src/test/json/exampleAirplaneInfo.json).
+An example of these annotations in the context of an Avro schema can be seen [here](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/test/avro/AirplaneInfo.avsc), and example JSON data is [here](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/test/json/exampleAirplaneInfo.json).
 
 ## Annotation keys
 
