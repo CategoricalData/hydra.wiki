@@ -83,7 +83,7 @@ A `schema`, in this limited context of property graph mappings, is a helper obje
 * A coder for property types, mapping Hydra types to and from application-specific property types
 * A coder for property values, mapping Hydra terms to and from application-specific property values
 
-The definition of the `Schema` type can be seen in the TinkerPop [mappings module](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Langs/Tinkerpop/Mappings.hs).
+The definition of the `Schema` type can be seen in the property graph [mapping module](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Ext/Pg/Mapping.hs).
 
 
 
