@@ -7,7 +7,7 @@ APG, like Hydra's formal model, is a hypergraph data model which generalizes pro
 This helps it bridge the gap between typical record-shaped enterprise data (expressed in languages like SQL, Avro, or Protobuf) and graphs with a minimum of domain-specific mapping.
 
 However, in order to support typical property graphs including those supported by the current version of Apache TinkerPop, we do need a mapping language; n-ary records need to be mapped down to binary edges.
-Such a mapping language is currently being developed for Hydra, and is captured in [hydra/langs/tinkerpop/mapping](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Langs/Tinkerpop/Mappings.hs).
+Such a mapping language is currently being developed for Hydra, and is captured in [hydra/pg/mapping](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Ext/Pg/Mapping.hs).
 The main design considerations have been that:
 * Mappings are expressed as annotations on source schemas
 * Elements in the source shall be treated as property graph elements in the target
