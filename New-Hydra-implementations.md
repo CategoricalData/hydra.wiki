@@ -15,7 +15,7 @@ Some considerations to keep in mind:
 * There may be different sources of truth for a given language. Choose the one which is the most standard, or the best fit for your application. Also consider whether the source of truth will be supported and maintained over time.
 * Languages may change over time. Be sure to note the version (if any) or timestamp at which the source of truth was retrieved, along with a URL, in the documentation for your new syntax model.
 
-Look at other syntax models for inspiration, such as the one [for Haskell](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Ext/Haskell/Ast.hs) and the one [for Java](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Ext/Java/Syntax.hs).
+Look at other syntax models for inspiration, such as the one [for Haskell](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier3/Ext/Haskell/Ast.hs) and the one [for Java](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier3/Ext/Java/Syntax.hs).
 Note that the Haskell syntax model was written first, and was based on a third-party library ([haskell-tools-ast](https://hackage.haskell.org/package/haskell-tools-as)) which has not been updated since 2019.
 The Java syntax model is newer, and follows the above advice of using a specific version of a standardized grammar as the source of truth.
 
@@ -39,18 +39,18 @@ A language is given a unique name like "haskell" or "java", and is and character
 Language constraints are defined for every language coder in Hydra; see the pointers under step #3 (create a coder).
 It is not necessary to get the constraints 100% correct before creating the coder; you can start by copying an existing set of language constraints, then refining them as you get to know the target language.
 
-The Haskell language constraints are defined [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Ext/Haskell/Language.hs), and the Java language constraints are defined using the Haskell DSL [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Ext/Java/Language.hs).
+The Haskell language constraints are defined [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Ext/Haskell/Language.hs), and the Java language constraints are defined using the Haskell DSL [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier3/Ext/Java/Language.hs).
 It is preferable to use the DSL, as that allows the language constraints to be propagated into each Hydra implementation.
 
 Note: it is conventional in Hydra to define a list of reserved words for the target language in the same module as the language constraints.
-See for example the `reservedWordsDef` element in the [Java constraints](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Ext/Java/Language.hs), or `reservedWords` in the [Haskell constraints](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Ext/Haskell/Language.hs).
+See for example the `reservedWordsDef` element in the [Java constraints](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier3/Ext/Java/Language.hs), or `reservedWords` in the [Haskell constraints](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Ext/Haskell/Language.hs).
 
 ## Step 3: generate Haskell sources
 
 When you create your coder and serializer in steps 4 and 5, you will use Haskell sources (assuming you are using Hydra-Haskell as your jumping-off point) which are generated from the syntax model and language constraints you have just defined in step 1 and 2.
 
-Create these sources in a conventional location, like `hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Ext/Python/Syntax.hs` and `hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Ext/Python/Language.hs` (if your target language is Python).
-When the sources are ready, add them to a registry like [Tier4/All.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/All.hs), then follow the instructions in the [Haskell README](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell) to generate the Haskell code, e.g.
+Create these sources in a conventional location, like `hydra-haskell/src/main/haskell/Hydra/Sources/Tier3/Ext/Python/Syntax.hs` and `hydra-haskell/src/main/haskell/Hydra/Sources/Tier3/Ext/Python/Language.hs` (if your target language is Python).
+When the sources are ready, add them to a registry like [Tier3/All.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier3/All.hs), then follow the instructions in the [Haskell README](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell) to generate the Haskell code, e.g.
 
 ```bash
 writeHaskell "src/gen-main/haskell" [pythonSyntaxModule, pythonLanguageModule]
@@ -88,7 +88,7 @@ Writing such a coder is one of the most challenging development tasks in Hydra, 
 
 Now that you have the coder and the language constraints which allow you to map Hydra Core expressions into an abstract syntax tree for your language, you need to also map the abstract syntax tree into a concrete syntax.
 Compared to some of the steps above, this is one of the conceptually simplest tasks, and requires little explanation.
-It will be helpful to re-use the built-in [Hydra.Ast](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/gen-main/haskell/Hydra/Ast.hs) and [Hydra.Tools.Serialization](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Tools/Serialization.hs) modules here.
+It will be helpful to re-use the built-in [Hydra.Ast](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/gen-main/haskell/Hydra/Ast.hs) and [Hydra.Staging.Serialization](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Staging/Serialization.hs) modules here.
 See the [Haskell SerDe](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Ext/Haskell/Serde.hs) and the [Java SerDe](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Ext/Java/Serde.hs) as helpful examples.
 Note that while "SerDe" stands for "serializer and deserializer", you will only need the former; we have no need to map *from* expressions in the target language, as noted above.
 
@@ -129,7 +129,7 @@ The main requirements for primitives are that:
 1. All of the required metadata, including the type signature, of each primitive can be looked up using the primitive's name.
 1. The runtime behavior of the primitive conforms to Hydra's language-independent test suite (see below)
 
-See [Graph.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier0/Graph.hs#L69) for the required fields: `name`, `type`, and `implementation`.
+See [Graph.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier1/Graph.hs#L69) for the required fields: `name`, `type`, and `implementation`.
 Note that while in principle, every Hydra language variant ought to implement every primitive in the standard library, currently there are small differences (a handful of primitives are not yet implemented in Java).
 At a bare minimum, all of the primitives which are referenced in the Hydra kernel need to be implemented.
 
@@ -140,12 +140,12 @@ After Hydra does close the loop, this step will go away completely, but for now 
 You will know what is needed, because your application will not compile and/or run if certain code is missing from the kernel.
 However, this code can be written "lazily", since if you do not yet need it, it's best not to spend the effort reimplementing it in your new language, since it will eventually be generated for you.
 One example is the Hydra interpreter, which is needed for running the test suite (see the next step).
-You can find the interpreter in Haskell [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Reduction.hs) and in Java [here](https://github.com/CategoricalData/hydra/blob/main/hydra-java/src/main/java/hydra/Reduction.java).
+You can find the interpreter in Haskell [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Staging/Reduction.hs) and in Java [here](https://github.com/CategoricalData/hydra/blob/main/hydra-java/src/main/java/hydra/Reduction.java).
 
 ## Step 9: create a test runner
 
 Hydra includes a suite of test cases which are intended to be evaluating in the same way across language variants, ensuring parity.
-The sources for the test suite can be found in the Haskell DSL [here](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Test).
+The sources for the test suite can be found in the Haskell DSL [here](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier3/Test).
 At this time, the coverage of the tests is quite minimal (it just tests a few list and string primitives), but it can be expected to expand in the future, covering all of the standard library as well as various kernel code such as core coders and type inference.
 A Hydra implementation **must** include a runner for the test suite which executes every time unit tests are run.
 You can see the test suite in Haskell [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/gen-test/haskell/Hydra/Test/TestSuite.hs) (generated code) and [here](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/test/haskell/Hydra/TestSuiteSpec.hs) (runner) and in Java [here](https://github.com/CategoricalData/hydra/blob/main/hydra-java/src/gen-test/java/hydra/test/testSuite/TestSuite.java) and [here](https://github.com/CategoricalData/hydra/blob/main/hydra-java/src/test/java/hydra/TestSuiteRunner.java).
