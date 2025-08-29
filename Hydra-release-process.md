@@ -17,6 +17,7 @@ The following sections will cover implementation-specific release steps.
 ## Haskell releases
 
 We have Haskell code in two top-level directories: `hydra-haskell` and `hydra-ext`. The following are Haskell-specific release steps:
+* Set up your Haskell environment as described in the [Hydra-Haskell README](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/README.md).
 * Sync and finalize code changes as above.
 * Bump "resolver: lts-xxx" in [hydra-haskell/stack.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/stack.yaml) and [hydra-ext/stack.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/stack.yaml) to the latest LTS release.
 * Update dependency versions (starting with 'base') in [hydra-haskell/package.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/package.yaml) and [hydra-ext/package.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/package.yaml), and also remove any no-longer-needed dependencies.
@@ -29,6 +30,7 @@ We have Haskell code in two top-level directories: `hydra-haskell` and `hydra-ex
 ## Java releases
 
 We have Java code in two top-level directories: `hydra-java` and `hydra-ext`, with a master Gradle build in the root directory (see [build.gradle](https://github.com/CategoricalData/hydra/blob/main/build.gradle) and [settings.gradle](https://github.com/CategoricalData/hydra/blob/main/settings.gradle)). The following are Java-specific release steps:
+* Set up your Java environment as described in the [Hydra-Java README](https://github.com/CategoricalData/hydra/blob/main/hydra-java/README.md).
 * Sync and finalize code changes as above.
 * Run all tests with `./gradlew test` in the root directory.
 * Bump the version in the top-level `build.sh` as appropriate.
@@ -50,8 +52,10 @@ It will take a short time (a couple of minutes) for staging, and a longer time  
 ## Python releases
 
 There is currently no release process for Hydra-Python other than:
+* Set up your Python environment as described in the [Hydra-Python README](https://github.com/CategoricalData/hydra/blob/main/hydra-python/README.md).
 * Sync and finalize code changes as above.
 * Run Python-specific tests with `pytest` under the `hydra-python` directory (note the common test suite does not yet run in Hydra-Python).
+* Run style checks with `pyright`.
 * Update `version` in [pyproject.toml](https://github.com/CategoricalData/hydra/blob/main/hydra-python/pyproject.toml).
 
 This section will expand as Hydra-Python matures.
