@@ -24,6 +24,7 @@ We have Haskell code in two top-level directories: `hydra-haskell` and `hydra-ex
 * Initiate the release of hydra-haskell to Hackage (see Hydra releases [here](https://hackage.haskell.org/package/hydra). Note that the Haskell code in hydra-ext is not currently published to Hackage):
   * Run `stack sdist`.
   * Click the Upload link on the [Hackage page](https://hackage.haskell.org/upload), selecting the *.tar.gz which was just built. You will initially see "Documentation|Unavailable" on the published page even though the version is immediately updated; it apparently takes some time for the build to complete. You will see "Build|InstalOk" and "Documentation|Available" once it is done.
+  * Check the Hackage release [here](https://hackage.haskell.org/package/hydra) when it is ready.
 
 ## Java releases
 
