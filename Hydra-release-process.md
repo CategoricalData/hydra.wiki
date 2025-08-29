@@ -26,7 +26,7 @@ We have Haskell code in two top-level directories: `hydra-haskell` and `hydra-ex
   * Run `stack sdist`.
   * Click the Upload link on the [Hackage page](https://hackage.haskell.org/upload), selecting the *.tar.gz which was just built. You will initially see "Documentation|Unavailable" on the published page even though the version is immediately updated; it apparently takes some time for the build to complete. You will see "Build|InstalOk" and "Documentation|Available" once it is done.
 
-## Hydra-Java releases
+## Java releases
 
 We have Java code in two top-level directories: `hydra-java` and `hydra-ext`, with a master Gradle build in the root directory (see [build.gradle](https://github.com/CategoricalData/hydra/blob/main/build.gradle) and [settings.gradle](https://github.com/CategoricalData/hydra/blob/main/settings.gradle)). The following are Java-specific release steps:
 * Sync and finalize code changes as above.
@@ -47,4 +47,12 @@ We have Java code in two top-level directories: `hydra-java` and `hydra-ext`, wi
 
 It will take a short time (a couple of minutes) for staging, and a longer time  (as little as 15 minutes, or as much as nearly an hour) for promotion, before you can find the release through [search.maven.org](https://central.sonatype.com). Hydra releases are [here](https://central.sonatype.com/search?q=net.fortytwo.hydra). You will receive email notifications for completion of staging and promotion.
 
+## Python releases
+
+There is currently no release process for Hydra-Python other than:
+* Sync and finalize code changes as above.
+* Run Python-specific tests with `pytest` under the `hydra-python` directory (note the common test suite does not yet run in Hydra-Python).
+* Update `version` in [pyproject.toml](https://github.com/CategoricalData/hydra/blob/main/hydra-python/pyproject.toml).
+
+This section will expand as Hydra-Python matures.
 
