@@ -8,7 +8,7 @@ Releases are currently performed from the `main` branch, and involve the followi
 1. Update generated code and documentation in each implementation directory. Upload documentation if applicable.
 1. Publish implementation-specific code artifacts (see below).
 1. Update `CHANGELOG.md`.
-1. Tag the release (e.g. `git tag 0.42 -m '0.42 release' [latest hash on main branch]`).
+1. Tag the release from the finalized `main` branch (e.g. `git tag 0.42 -m '0.42 release' HEAD`, then `git push --tags`).
 
 The following sections will cover implementation-specific release steps.
 
