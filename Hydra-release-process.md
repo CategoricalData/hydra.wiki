@@ -3,21 +3,20 @@
 All official Hydra implementations are maintained in a single repository, and their releases are synchronized, so that compatibility of different Hydra artifacts can be understood on the basis of their version numbers alone, regardless of the implementation language.
 However, this makes it very important to maintain a unified and consistent release process.
 
-At this stage in Hydra's development, the high-level process is still pretty simple:
+Releases are currently performed from the `main` branch, and involve the following basic steps:
 1. Finalize any changes to the Hydra kernel (whose source of truth is the `Hydra/Sources/Kernel` directory in Hydra-Haskell).
-1. Sync each implementation with the Hydra kernel SOT.
-1. Finalize any implementation-specific changes.
+1. Sync each implementation with the Hydra kernel SOT, and finalize any implementation-specific changes.
 1. Run the common test suite, as well as implementation-specific tests, in each implementation directory. Check any language-specific metrics like code coverage.
 1. Update generated code and documentation in each implementation directory. Upload documentation if applicable.
-1. Publish implementation-specific code artifacts.
-1. Update the CHANGELOG.
+1. Publish implementation-specific code artifacts (see below).
+1. Update `CHANGELOG.md`.
 1. Tag the release (e.g. `git tag 0.42 -m '0.42 release' [latest hash on main branch]`).
 
 The following sections will cover implementation-specific release steps.
 
 ## Haskell releases
 
-The following are Haskell-specific steps:
+We have Haskell code in two top-level directories: `hydra-haskell` and `hydra-ext`. The following are Haskell-specific release steps:
 * Sync and finalize code changes as above.
 * Bump "resolver: lts-xxx" in [hydra-haskell/stack.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/stack.yaml) and [hydra-ext/stack.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/stack.yaml) to the latest LTS release.
 * Update dependency versions (starting with 'base') in [hydra-haskell/package.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/package.yaml) and [hydra-ext/package.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/package.yaml), and also remove any no-longer-needed dependencies.
@@ -29,5 +28,23 @@ The following are Haskell-specific steps:
 
 ## Hydra-Java releases
 
-* Bump the version in build.sh as appropriate
+We have Java code in two top-level directories: `hydra-java` and `hydra-ext`, with a master Gradle build in the root directory (see [build.gradle](https://github.com/CategoricalData/hydra/blob/main/build.gradle) and [settings.gradle](https://github.com/CategoricalData/hydra/blob/main/settings.gradle)). The following are Java-specific release steps:
+* Sync and finalize code changes as above.
+* Run all tests with `./gradlew test` in the root directory.
+* Bump the version in the top-level `build.sh` as appropriate.
+* Update the JavaDocs.
+  * Run `./bin/update-javadoc.sh` in the main branch, and commit the results.
+  * Commit the result to [main](https://github.com/CategoricalData/hydra/tree/main), then pull into [docs](https://github.com/CategoricalData/hydra/tree/docs) and push.
+  * Watch for notifications like "[hydra] build success on docs" in the #github channel of the [LambdaGraph Discord server](https://bit.ly/lg-discord).
+  * Check the updated hydra-java JavaDocs [here](https://categoricaldata.net/hydra/hydra-java/javadoc) and the updated hydra-ext JavaDocs [here](https://categoricaldata.net/hydra/hydra-ext/javadoc/).
+* Publish `hydra-java` and `hydra-ext` to Sonatype.
+  * Add Sonatype credentials to the file `gradle.properties` in the root directory (do NOT check this file in), e.g. `sonatypeUserName=XXXyyyZZZ\nsonatypePassword=ABCDEF`.
+  * Run `./gradlew :hydra-java:publishToSonatype`.
+  * Run `./gradlew :hydra-ext:publishToSonatype`.
+  * Log in to [Nexus](https://oss.sonatype.org/index.html).
+  * Find the repository (under "Staging Repositories"), and "close".
+  * Wait for completion of the previous step, then "release". Do *not* "drop" your repository.
+
+It will take a short time (a couple of minutes) for staging, and a longer time  (as little as 15 minutes, or as much as nearly an hour) for promotion, before you can find the release through [search.maven.org](https://central.sonatype.com). Hydra releases are [here](https://central.sonatype.com/search?q=net.fortytwo.hydra). You will receive email notifications for completion of staging and promotion.
+
 
