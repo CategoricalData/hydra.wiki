@@ -17,9 +17,9 @@ The following sections will cover implementation-specific release steps.
 We have Haskell code in two top-level directories: `hydra-haskell` and `hydra-ext`. The following are Haskell-specific release steps:
 * Set up your Haskell environment as described in the [Hydra-Haskell README](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/README.md).
 * Sync and finalize code changes as above.
-* Check for the latest LTS version of Haskell package sets [on Stackage](https://www.stackage.org), then bump "resolver: lts-xxx" in [hydra-haskell/stack.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/stack.yaml) and [hydra-ext/stack.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/stack.yaml) to this version. The next build may take some time.
+* Check for the latest LTS version of Haskell package sets [on Stackage](https://www.stackage.org), then bump "resolver: lts-xx.yy" in [hydra-haskell/stack.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/stack.yaml) and [hydra-ext/stack.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/stack.yaml) to this version. The next build may take some time.
 * Update dependency versions (starting with 'base') in [hydra-haskell/package.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/package.yaml) and [hydra-ext/package.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/package.yaml), and also remove any no-longer-needed dependencies.
-* Run all of the tests (`stack test` in both hydra-haskell and hydra-ext).
+* Run the tests (`stack test` in both hydra-haskell and hydra-ext).
 * Bump the version in both package.yaml files as appropriate.
 * Initiate the release of hydra-haskell to Hackage (note that the Haskell code in hydra-ext is not currently published to Hackage):
   * Run `stack sdist`.
