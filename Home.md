@@ -3,7 +3,7 @@ Welcome to the Hydra wiki!
 ## Documentation
 
 - **[Main README](https://github.com/CategoricalData/hydra)** - Project overview and getting started
-- **[Developer Recipes](https://github.com/CategoricalData/hydra/tree/main/docs/src/recipes)** - Step-by-step guides for common development tasks
+- **[Developer Recipes](https://github.com/CategoricalData/hydra/blob/main/docs/src/recipes/index.md)** - Step-by-step guides for common development tasks
 - **Wiki pages** (see sidebar) - Architecture, release process, and feature documentation
 
 ## Module Documentation
