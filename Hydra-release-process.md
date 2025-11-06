@@ -32,7 +32,7 @@ We have Java code in two top-level directories: `hydra-java` and `hydra-ext`, wi
 * Set up your Java environment as described in the [Hydra-Java README](https://github.com/CategoricalData/hydra/blob/main/hydra-java/README.md).
 * Sync and finalize code changes as above.
 * Run all tests with `./gradlew test` in the root directory.
-* Bump the version in the top-level `build.sh` as appropriate.
+* Bump the version in the top-level `build.gradle` as appropriate.
 * Update the JavaDocs.
   * Run `./bin/update-javadoc.sh` in the main branch, and commit the results.
   * Commit the result to [main](https://github.com/CategoricalData/hydra/tree/main), then pull into [docs](https://github.com/CategoricalData/hydra/tree/docs) and push.
@@ -50,12 +50,19 @@ It will take a short time (a couple of minutes) for staging, and a longer time  
 
 ## Python releases
 
-There is currently no release process for Hydra-Python other than:
+Hydra-Python uses modern Python tooling for building and releasing. The following are Python-specific release steps:
+
 * Set up your Python environment as described in the [Hydra-Python README](https://github.com/CategoricalData/hydra/blob/main/hydra-python/README.md).
 * Sync and finalize code changes as above.
-* Run Python-specific tests with `pytest` under the `hydra-python` directory (note the common test suite does not yet run in Hydra-Python).
-* Run style checks with `pyright`.
-* Update `version` in [pyproject.toml](https://github.com/CategoricalData/hydra/blob/main/hydra-python/pyproject.toml).
-
-This section will expand as Hydra-Python matures.
+* Run the comprehensive test suite:
+  * Run `pytest` in the `hydra-python` directory for all tests (includes common test suite and Python-specific tests)
+  * Run code quality checks: `ruff check` and `ruff format --check`
+  * Run static type checking: `pyright`
+* Update the `version` field in [pyproject.toml](https://github.com/CategoricalData/hydra/blob/main/hydra-python/pyproject.toml).
+* Build distribution artifacts:
+  * Use `python -m build` or `hatch build` to create wheel and source distribution
+  * Verify artifacts are created in the `dist/` directory
+* (Optional) Publish to PyPI:
+  * Use `twine upload dist/hydra-{version}*` to publish the built artifacts
+  * Requires PyPI credentials configured in `.pypirc` or via environment variables
 

@@ -3,11 +3,15 @@ Welcome to the Hydra wiki!
 ## Documentation
 
 - **[Main README](https://github.com/CategoricalData/hydra)** - Project overview and getting started
+- **[Concepts](https://github.com/CategoricalData/hydra/wiki/Concepts)** - Core concepts, type system, and design principles
 - **[Developer Recipes](https://github.com/CategoricalData/hydra/blob/main/docs/src/recipes/index.md)** - Step-by-step guides for common development tasks
-- **Wiki pages** (see sidebar) - Architecture, release process, and feature documentation
+- **[Testing](https://github.com/CategoricalData/hydra/wiki/Testing)** - Common test suite and language-specific testing
+- **Wiki pages** (see sidebar) - Release process and feature documentation
 
 ## Module Documentation
 
 - [Hydra-Haskell](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell) - Bootstrapping implementation
 - [Hydra-Java](https://github.com/CategoricalData/hydra/tree/main/hydra-java) - Mature Java implementation
+- [Hydra-Python](https://github.com/CategoricalData/hydra/tree/main/hydra-python) - Python implementation (complete, being tested for production readiness)
+- [Hydra-Scala](https://github.com/CategoricalData/hydra/tree/main/hydra-scala) - Experimental Scala implementation
 - [Hydra-Ext](https://github.com/CategoricalData/hydra/tree/main/hydra-ext) - Extended features (coders, models, tools)

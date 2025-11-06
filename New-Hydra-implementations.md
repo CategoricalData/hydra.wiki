@@ -1,4 +1,4 @@
-# Creating a New Hydra Implementation
+# Creating a new Hydra implementation
 
 **This page has moved!**
 

@@ -7,13 +7,13 @@ APG, like Hydra's formal model, is a hypergraph data model which generalizes pro
 This helps it bridge the gap between typical record-shaped enterprise data (expressed in languages like SQL, Avro, or Protobuf) and graphs with a minimum of domain-specific mapping.
 
 However, in order to support typical property graphs including those supported by the current version of Apache TinkerPop, we do need a mapping language; n-ary records need to be mapped down to binary edges.
-Such a mapping language is currently being developed for Hydra, and is captured in [hydra/pg/mapping](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Ext/Pg/Mapping.hs).
+Such a mapping language is available for Hydra, and is captured in [hydra/pg/mapping](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Mapping.hs).
 The main design considerations have been that:
 * Mappings are expressed as annotations on source schemas
 * Elements in the source shall be treated as property graph elements in the target
 I.e. we avoid complicated n-to-n mappings of source types to target types, instead treating the source data as if it were already a property graph as in APG.
 
-An example of these annotations in the context of an Avro schema can be seen [here](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/test/avro/AirplaneInfo.avsc), and example JSON data is [here](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/test/json/exampleAirplaneInfo.json).
+An example of these annotations in the context of an Avro schema can be seen [here](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/test/avro/aviationdemo/AirplaneInfo.avsc), and example JSON data is [here](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/test/json/aviationdemo/exampleAirplaneInfo.json).
 
 ## Annotation keys
 
@@ -83,7 +83,7 @@ A `schema`, in this limited context of property graph mappings, is a helper obje
 * A coder for property types, mapping Hydra types to and from application-specific property types
 * A coder for property values, mapping Hydra terms to and from application-specific property values
 
-The definition of the `Schema` type can be seen in the property graph [mapping module](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Tier4/Ext/Pg/Mapping.hs).
+The definition of the `Schema` type can be seen in the property graph [mapping module](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Mapping.hs). The generated Haskell code is available [here](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/gen-main/haskell/Hydra/Pg/Mapping.hs), and Java code [here](https://github.com/CategoricalData/hydra/tree/main/hydra-java/src/gen-main/java/hydra/pg/mapping).
 
 
 
