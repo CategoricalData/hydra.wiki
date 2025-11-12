@@ -2,6 +2,8 @@
 
 Hydra maintains a comprehensive test suite to ensure correctness and parity across all language implementations. Testing is organized into two categories: the **common test suite** (shared across all implementations) and **language-specific tests**.
 
+The common test suite (`hydra.test.testSuite`) is designed to run identically in each Hydra implementation. **Passing all test cases in the common test suite is the criterion for a true Hydra implementation**, ensuring that all implementations behave identically and can interoperate in heterogeneous environments.
+
 ## Common Test Suite
 
 The common test suite is part of Hydra's "test kernel" and is written in the Hydra DSL at [Hydra/Sources/Test](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test). Like the rest of Hydra's kernel, these test definitions are code-generated into Haskell, Java, and Python using Hydra's own coders.
@@ -110,10 +112,11 @@ Each language has a test runner that executes the generated test suite:
 - Runs: `./gradlew test` from root directory
 - Executes evaluation tests via term reduction
 
-**Python**:
+**Python** ([test_suite_runner.py](https://github.com/CategoricalData/hydra/blob/main/hydra-python/src/test/python/test_suite_runner.py)):
 - Uses pytest framework
-- Runs: `pytest` in `hydra-python/`
-- Tests are being integrated
+- Runs: `pytest src/test/python/test_suite_runner.py` in `hydra-python/`
+- Dynamically generates pytest test functions from the test suite
+- Evaluation tests currently skipped (term reduction integration in progress)
 
 ### Guaranteeing Parity
 
