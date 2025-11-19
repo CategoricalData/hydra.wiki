@@ -4,6 +4,23 @@ Hydra maintains a comprehensive test suite to ensure correctness and parity acro
 
 The common test suite (`hydra.test.testSuite`) is designed to run identically in each Hydra implementation. **Passing all test cases in the common test suite is the criterion for a true Hydra implementation**, ensuring that all implementations behave identically and can interoperate in heterogeneous environments.
 
+## Prerequisites
+
+**To run tests**, you need:
+- Hydra built locally (see main [README](https://github.com/CategoricalData/hydra))
+- For Haskell: Stack installed
+- For Java: JDK 11+ and Gradle
+- For Python: Python 3.7+ and pytest
+
+**This guide is for:**
+- Contributors adding new tests to the common suite
+- Developers implementing new language backends
+- Anyone debugging test failures
+
+**See also:**
+- [Implementation](Implementation.md#the-bootstrap-process) - How tests are code-generated
+- [Concepts](Concepts.md#computation) - Understanding Flow and primitives
+
 ## Common Test Suite
 
 The common test suite is part of Hydra's "test kernel" and is written in the Hydra DSL at [Hydra/Sources/Test](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test). Like the rest of Hydra's kernel, these test definitions are code-generated into Haskell, Java, and Python using Hydra's own coders.
@@ -183,6 +200,10 @@ Run with: `pytest` in the `hydra-python/` directory
    ```
 
 4. **Run tests** in each language to verify
+
+**See also:**
+- [DSL guide](DSL-guide.md) - Learn the testing DSL syntax (`TestGroup`, `primCase`, etc.)
+- [Developer recipes](https://github.com/CategoricalData/hydra/blob/main/docs/src/recipes/index.md) - Step-by-step guides for common tasks
 
 ### Language-Specific Tests
 

@@ -2,13 +2,27 @@
 
 This page introduces the core concepts and design principles of Hydra. It combines the formal model from the [LambdaGraph paper](https://bit.ly/lg-kgc2024) with practical implementation details from the codebase.
 
+## Prerequisites
+
+**Recommended background:**
+- Familiarity with typed functional programming (OCaml, Haskell, Scala, or similar)
+- Basic understanding of lambda calculus and type systems
+- Knowledge of algebraic data types (sum types, product types)
+
+**Helpful but not required:**
+- Experience with System F or Hindley-Milner type inference
+- Familiarity with property graphs or RDF
+- Understanding of hypergraphs
+
+**If you're new to these topics**, don't worry - this page explains Hydra's concepts from first principles. You may want to reference external resources on lambda calculus and type theory as needed.
+
 ## Overview
 
 Hydra is built on a fundamental principle: **programs are graphs, and graphs are programs**. This is made possible through an isomorphism between labeled [hypergraphs](https://en.wikipedia.org/wiki/Hypergraph) and [typed lambda calculus](https://en.wikipedia.org/wiki/Typed_lambda_calculus), formalized in the [LambdaGraph](https://bit.ly/lg-kgc2024) data model.
 
 Unlike traditional graph data models which treat computation and data as separate concerns, Hydra deeply integrates them. You can embed computational elements within a graph (creating what are sometimes called *computational knowledge graphs*), and conversely, represent programs as graph structures that can be queried, transformed, and analyzed like data.
 
-## Core Data Structures
+## Core data structures
 
 ### Type
 
@@ -29,6 +43,10 @@ A `Type` represents the structure and constraints of data. Hydra's type system i
 Types are defined in [Hydra/Sources/Kernel/Types/Core.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types/Core.hs) and code-generated into all implementations.
 
 **Key insight**: In Hydra, types can themselves be represented as terms (using the "types as terms" encoding), allowing type-level computation and metaprogramming.
+
+**See also:**
+- [DSL guide](DSL-guide.md) - How to construct types using the Types DSL
+- [Implementation](Implementation.md#type-modules) - Type module organization details
 
 ### Term
 
@@ -52,6 +70,10 @@ A `Term` represents data or computation. It is the fundamental value type in Hyd
 - **Wrapped/unwrapped terms**: Nominal type wrappers
 
 The complete definition is in the `Term` union type in [Core.hs:284](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types/Core.hs#L284).
+
+**See also:**
+- [DSL guide](DSL-guide.md) - How to construct terms using the Terms DSL
+- [Implementation](Implementation.md#primitives) - Writing terms with primitive functions
 
 ### Element
 
@@ -98,9 +120,9 @@ A `Module` is an organizational unit consisting of:
 
 Modules provide namespacing and dependency management. The Hydra kernel is organized into modules like `hydra.core`, `hydra.graph`, `hydra.coders`, etc.
 
-## Type System and Inference
+## Type system and inference
 
-### System F Foundation
+### System F foundation
 
 Hydra's type system is based on **System F** (second-order polymorphic lambda calculus), which extends simply-typed lambda calculus with:
 - **Universal quantification**: `∀α.T` allows types to be parameterized by other types
@@ -109,7 +131,7 @@ Hydra's type system is based on **System F** (second-order polymorphic lambda ca
 
 This provides the foundation for parametric polymorphism (generics), enabling code reuse while maintaining type safety.
 
-### Type Schemes and Hindley-Milner
+### Type schemes and Hindley-Milner
 
 For practical type inference, Hydra uses **type schemes** with **Hindley-Milner** style inference:
 
@@ -158,7 +180,7 @@ Primitives are defined in:
 
 Examples include list operations (`map`, `filter`, `fold`), string operations, arithmetic, comparison, and logical operations.
 
-### Reduction and Evaluation
+### Reduction and evaluation
 
 **Reduction** (also called evaluation) is the process of simplifying terms to their normal forms. Hydra implements several reduction strategies:
 
@@ -171,7 +193,7 @@ The reduction engine is in [Hydra/Sources/Kernel/Terms/Reduction.hs](https://git
 
 ## Transformations
 
-### Coders: Bidirectional Transformations
+### Coders: bidirectional transformations
 
 A **Coder** is a bidirectional transformation between two representations:
 
@@ -195,7 +217,7 @@ Coders enable data transformation pipelines. For example:
 
 Coders are defined in [Hydra/Sources/Kernel/Types/Coders.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types/Coders.hs).
 
-### Adapters: Type-Aware Transformations
+### Adapters: type-aware transformations
 
 An **Adapter** is a more sophisticated transformation that also transforms types:
 
@@ -210,15 +232,15 @@ Unlike coders, adapters can change the structure of types, not just serialize va
 
 **Symmetry**: A `SymmetricAdapter s t v` is a special case where source and target use the same state, type, and value representations.
 
-### Conformance Preservation
+### Conformance preservation
 
 An important property of transformations in Hydra is **conformance preservation**: if a term `t` has type `T`, then encoding and decoding `t` through a coder produces a term that still conforms to the transformed type.
 
 This ensures type safety is maintained across language boundaries, which is critical for heterogeneous environments like Apache TinkerPop.
 
-## Property Graphs and Hypergraphs
+## Property graphs and hypergraphs
 
-### Algebraic Property Graphs
+### Algebraic property graphs
 
 Hydra traces its origins to **Algebraic Property Graphs** (APG), which generalize traditional property graphs:
 
@@ -228,7 +250,7 @@ Hydra traces its origins to **Algebraic Property Graphs** (APG), which generaliz
 
 In Hydra/APG, a record type with fields maps to a hyperedge with ports. This bridges enterprise data formats (SQL, Avro, Protobuf) with graphs naturally, without artificial decomposition into binary edges.
 
-### Property Graph Mappings
+### Property graph mappings
 
 For compatibility with systems like Apache TinkerPop that use binary edges, Hydra provides a **property graph mapping** language defined in [hydra/pg/mapping](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Mapping.hs).
 
@@ -238,9 +260,10 @@ Mappings are expressed as **annotations on source schemas**:
 - `@outVertex`, `@inVertex`: Specifies incident vertices
 - `@key`, `@value`: Specifies property keys and values
 
-See the [Property graphs](https://github.com/CategoricalData/hydra/wiki/Property-graphs) page for details.
+**See also:**
+- [Property Graphs](Property-graphs.md) - Detailed mapping language, annotation format, and schemas
 
-### RDF and Semantic Web
+### RDF and semantic web
 
 Hydra also supports RDF triples and SHACL shapes, providing an alternative graph representation. The relationship between LambdaGraph and RDF is formalized in the paper:
 
@@ -250,9 +273,9 @@ Hydra also supports RDF triples and SHACL shapes, providing an alternative graph
 
 RDF support is in [Hydra/Ext/Sources/Rdf](https://github.com/CategoricalData/hydra/tree/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Rdf).
 
-## Implementation Architecture
+## Implementation architecture
 
-### Bootstrapping Strategy
+### Bootstrapping strategy
 
 Hydra uses a **self-hosting** or **bootstrapping** architecture:
 
@@ -266,7 +289,7 @@ This ensures:
 - **Maintainability**: Update one source, regenerate all implementations
 - **Consistency**: The common test suite (also code-generated) verifies identical behavior
 
-### Directory Organization
+### Directory organization
 
 The codebase follows a clear separation:
 
@@ -288,9 +311,12 @@ The codebase follows a clear separation:
 - Java: [src/gen-main/java](https://github.com/CategoricalData/hydra/tree/main/hydra-java/src/gen-main/java)
 - Python: [src/gen-main/python](https://github.com/CategoricalData/hydra/tree/main/hydra-python/src/gen-main/python)
 
-See [Hydra developers](https://github.com/CategoricalData/hydra/wiki/Hydra-developers) for detailed information.
+**See also:**
+- [Code organization](Code-organization.md) - src/main vs src/gen-main pattern explained
+- [Hydra developers](Hydra-developers.md) - Source organization and release process
+- [Implementation](Implementation.md) - Detailed guide to working with the codebase
 
-### DSLs for Source Definitions
+### DSLs for source definitions
 
 Writing Hydra code in the DSL uses builder functions from:
 - [Hydra/Dsl/Types.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/Types.hs): Type construction
@@ -306,7 +332,7 @@ def "Person" $
     "age">: int32]
 ```
 
-## Key Design Principles
+## Key design principles
 
 1. **Graphs are programs, programs are graphs**: The fundamental isomorphism that enables computational knowledge graphs and graph-structured code
 
@@ -322,7 +348,7 @@ def "Person" $
 
 7. **Metadata and annotations**: Types and terms carry rich metadata for documentation, validation, and transformation hints
 
-## Further Reading
+## Further reading
 
 - [LambdaGraph paper](https://bit.ly/lg-kgc2024): Formal specification and theoretical foundations
 - [Testing](https://github.com/CategoricalData/hydra/wiki/Testing): Common test suite architecture

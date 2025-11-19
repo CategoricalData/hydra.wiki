@@ -1,8 +1,22 @@
 # Hydra Implementation Overview
 
 This document provides a detailed look at Hydra's implementation, from type modules to coders to primitives to DSLs.
-It complements the [Concepts](concepts.md) documentation by focusing on the concrete architecture and code
+It complements the [Concepts](Concepts.md) documentation by focusing on the concrete architecture and code
 organization rather than abstract foundations.
+
+## Prerequisites
+
+**Before reading this guide**, you should:
+- Understand Hydra's core concepts ([Concepts](Concepts.md))
+- Be familiar with at least one of: Haskell, Java, or Python
+- Have Hydra cloned and built locally (see main [README](https://github.com/CategoricalData/hydra))
+
+**This guide is for:**
+- Contributors who want to extend Hydra's kernel
+- Developers implementing new language coders
+- Anyone curious about Hydra's internal architecture
+
+**If you just want to use Hydra**, start with [Concepts](Concepts.md) and the main README instead.
 
 ## Table of contents
 
@@ -284,6 +298,8 @@ hydra-haskell/src/main/haskell/Hydra/Dsl/     # Core DSLs (33 files)
 hydra-haskell/src/main/haskell/Hydra/Dsl/Lib/ # Library DSLs (13 files)
 hydra-ext/src/main/haskell/Hydra/Ext/Dsl/     # Extension DSLs
 ```
+
+**See also:** [DSL guide](DSL-guide.md) - Comprehensive guide with examples and operator reference
 
 ### Three levels of DSLs
 
@@ -728,6 +744,10 @@ This provides:
 Coders enable cross-compilation of Hydra programs between different language implementations.
 They transform Hydra modules (types and terms) from one language's representation to another, allowing developers
 to write Hydra code in their preferred language and compile it to any other supported language.
+
+**See also:**
+- [Property Graphs](Property-graphs.md) - Mapping Hydra schemas to property graphs with annotations
+- [Testing](Testing.md) - How the common test suite validates coder parity
 
 ### Coder locations
 
