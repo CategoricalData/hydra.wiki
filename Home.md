@@ -5,6 +5,7 @@ Welcome to the Hydra wiki!
 - **[Main README](https://github.com/CategoricalData/hydra)** - Project overview and getting started
 - **[Concepts](https://github.com/CategoricalData/hydra/wiki/Concepts)** - Core concepts, type system, and design principles
 - **[Implementation](https://github.com/CategoricalData/hydra/wiki/Implementation)** - Detailed implementation guide covering type modules, DSLs, primitives, and coders
+- **[Code Organization](https://github.com/CategoricalData/hydra/wiki/Code-Organization)** - The src/main vs src/gen-main pattern used across Hydra packages
 - **[Developer Recipes](https://github.com/CategoricalData/hydra/blob/main/docs/src/recipes/index.md)** - Step-by-step guides for common development tasks
 - **[Testing](https://github.com/CategoricalData/hydra/wiki/Testing)** - Common test suite and language-specific testing
 - **Wiki pages** (see sidebar) - Release process and feature documentation
