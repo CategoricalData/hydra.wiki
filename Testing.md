@@ -26,6 +26,25 @@ The common test suite (`hydra.test.testSuite`) is designed to run identically in
 
 The common test suite is part of Hydra's "test kernel" and is written in the Hydra DSL at [Hydra/Sources/Test](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test). Like the rest of Hydra's kernel, these test definitions are code-generated into Haskell, Java, and Python using Hydra's own coders.
 
+### Kernel Tests vs Generation Tests
+
+Hydra distinguishes between two types of tests in `src/gen-test/`:
+
+**Kernel tests** validate core Hydra functionality:
+- Test definitions written in DSL at `Hydra/Sources/Test/`
+- Generated using `writeHaskell "src/gen-test/haskell" testModules`
+- Validate primitives, type checking, reduction, inference, etc.
+- Run via language test frameworks (HSpec, JUnit, pytest)
+- Convenience script: `./bin/update-kernel-tests.sh`
+
+**Generation tests** verify code generation to target languages:
+- Test the language-specific coders and code generators
+- Generated using language-specific test generators (e.g., `haskellTestGenerator`)
+- Ensure generated code compiles and behaves correctly
+- Convenience script: `./bin/update-generation-tests.sh`
+
+Both test types are code-generated but serve different purposes in ensuring Hydra's correctness.
+
 ### Test Categories
 
 The common test suite currently includes:
@@ -108,13 +127,30 @@ Test definitions are generated into each target language using Hydra's coders:
 - **Java**: [src/gen-test/java/hydra/test/testSuite/](https://github.com/CategoricalData/hydra/tree/main/hydra-java/src/gen-test/java/hydra/test/testSuite)
 - **Python**: Generated to `hydra-python/src/gen-test/python/hydra/test/`
 
-Generation happens during the build process:
-```haskell
+**Kernel test generation** using convenience scripts:
+```bash
+# Haskell kernel tests
+./bin/update-kernel-tests.sh
+
+# Or manually in GHCi
 import Hydra.Generation
 writeHaskell "src/gen-test/haskell" testModules
+```
+
+For Java and Python, use the hydra-ext package:
+```haskell
+import Hydra.Ext.Generation
 writeJava "../hydra-java/src/gen-test/java" testModules
 writePython "../hydra-python/src/gen-test/python" testModules
 ```
+
+**Generation test creation** (language-specific):
+```bash
+# Haskell generation tests
+./bin/update-generation-tests.sh
+```
+
+See [Test Generation Architecture](#test-generation-architecture) below for details on extending to other languages.
 
 #### 3. Test Runners
 
@@ -147,6 +183,70 @@ The common test suite ensures that all Hydra implementations behave identically:
 
 This is critical for heterogeneous environments like Apache TinkerPop where the same logic must execute identically across multiple languages.
 
+## Test Generation Architecture
+
+Hydra's test generation system uses a **dependency inversion pattern** to support multiple target languages. The framework is language-agnostic, with language-specific implementations plugging in via the `TestGenerator` abstraction.
+
+### TestGenerator Abstraction
+
+The `TestGenerator` type (defined in [Generation/Generate.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Staging/Testing/Generation/Generate.hs)) parameterizes over namespace types:
+
+```haskell
+data TestGenerator a = TestGenerator {
+  -- Build namespaces for a module, resolving imports and primitives
+  testGenNamespacesForModule :: Module -> Flow Graph (Namespaces a),
+
+  -- Create a test codec from resolved namespaces
+  testGenCreateCodec :: Namespaces a -> TestCodec,
+
+  -- Generate a complete test file for a module and test group
+  testGenGenerateTestFile :: Module -> TestGroup -> Flow Graph (FilePath, String)
+}
+```
+
+### Language Implementations
+
+Each language provides a `TestGenerator` implementation:
+
+**Haskell** ([HaskellCodec.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Staging/Testing/Generation/HaskellCodec.hs)):
+```haskell
+haskellTestGenerator :: TestGenerator H.ModuleName
+haskellTestGenerator = TestGenerator {
+  testGenNamespacesForModule = namespacesForModule,
+  testGenCreateCodec = haskellTestCodec,
+  testGenGenerateTestFile = generateHaskellTestFile
+}
+```
+
+**Python** and **Java**: Implementations follow the same pattern, providing their own namespace resolution, codec creation, and file generation.
+
+### Extending to New Languages
+
+To add generation test support for a new language:
+
+1. **Create a codec module** (e.g., `PythonCodec.hs`):
+   - Implement functions to encode Hydra terms/types to language-specific test code
+   - Create language-specific namespace resolution
+
+2. **Define a TestGenerator**:
+   ```haskell
+   pythonTestGenerator :: TestGenerator PythonModuleName
+   pythonTestGenerator = TestGenerator {
+     testGenNamespacesForModule = pythonNamespacesForModule,
+     testGenCreateCodec = pythonTestCodec,
+     testGenGenerateTestFile = generatePythonTestFile
+   }
+   ```
+
+3. **Create an executable** in `src/exec/update-generation-tests-LANG/`:
+   - Import your test generator
+   - Call `generateGenerationTestSuite` with it
+   - Add to `package.yaml` executables section
+
+4. **Add convenience script** `bin/update-generation-tests-LANG.sh`
+
+This architecture ensures the core framework remains language-agnostic while supporting arbitrary target languages.
+
 ## Language-Specific Tests
 
 In addition to the common test suite, each implementation has language-specific tests:
@@ -155,11 +255,12 @@ In addition to the common test suite, each implementation has language-specific 
 
 Located in [hydra-haskell/src/test/haskell](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/test/haskell):
 
-- Code generation tests
 - Haskell coder tests
 - DSL tests
 - Property-based tests (QuickCheck)
 - Integration tests
+
+Generation tests (in `src/gen-test/haskell/Generation/`) verify Haskell code generation.
 
 ### Java-Specific Tests
 
@@ -193,14 +294,27 @@ Run with: `pytest` in the `hydra-python/` directory
    - Add test group binding
    - Include in appropriate parent group
 
-3. **Regenerate code** in all implementations:
-   ```haskell
+3. **Regenerate kernel tests** in all implementations:
+   ```bash
+   # Haskell
+   ./bin/update-kernel-tests.sh
+
+   # Or manually in GHCi
+   import Hydra.Generation
    writeHaskell "src/gen-test/haskell" testModules
+
+   # Java and Python (from hydra-ext)
+   import Hydra.Ext.Generation
    writeJava "../hydra-java/src/gen-test/java" testModules
    writePython "../hydra-python/src/gen-test/python" testModules
    ```
 
-4. **Run tests** in each language to verify
+4. **Update generation tests** if needed:
+   ```bash
+   ./bin/update-generation-tests.sh
+   ```
+
+5. **Run tests** in each language to verify
 
 **See also:**
 - [DSL guide](DSL-guide.md) - Learn the testing DSL syntax (`TestGroup`, `primCase`, etc.)
