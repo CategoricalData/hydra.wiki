@@ -221,8 +221,8 @@ def "Module" $
   record [
     "namespace">: mod "Namespace",
     "elements">: list $ core "Binding",
-    "termDependencies">: list $ mod "Module",
-    "typeDependencies">: list $ mod "Module",
+    "termDependencies">: list $ mod "Namespace",
+    "typeDependencies">: list $ mod "Namespace",
     "description">: optional string
   ]
 ```
@@ -1020,6 +1020,77 @@ The `Serde.hs` files bridge language AST to formatted source code:
 ## The bootstrap process
 
 Hydra is **self-hosting**: it defines its own type system and can regenerate itself.
+
+### Term encoding bootstrapping
+
+Hydra generates per-type encoder and decoder functions that convert between native values and Hydra Terms.
+These coders are used for data exchange between Hydra implementations (Haskell, Python, Java) via JSON serialization.
+
+The encoding/decoding infrastructure has a special bootstrap workflow because:
+1. The **generator modules** (`hydra.encoding`, `hydra.decoding`) are written in Hydra DSL
+2. These generators produce **encoder/decoder modules** for type modules like `hydra.core`
+3. The generated `Hydra.Encode.Core` and `Hydra.Decode.Core` modules are themselves used by the Hydra kernel
+
+This creates a dependency cycle that requires careful staging:
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│ Stage 1: DSL Source Modules                                     │
+│   Hydra.Sources.Kernel.Terms.Encoding (DSL definition)          │
+│   Hydra.Sources.Kernel.Terms.Decoding (DSL definition)          │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼ (code generation)
+┌─────────────────────────────────────────────────────────────────┐
+│ Stage 2: Generated Generator Runtimes                           │
+│   Hydra.Encoding (generated Haskell)                            │
+│   Hydra.Decoding (generated Haskell)                            │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼ (runtime execution)
+┌─────────────────────────────────────────────────────────────────┐
+│ Stage 3: Generated Encoder/Decoder Modules                      │
+│   Hydra.Encode.Core, Hydra.Decode.Core, etc.                    │
+│   (both as application Haskell and as secondary source modules) │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+#### GHCI workflow for term encoding bootstrap
+
+The following commands (from `hydra-haskell`) regenerate the encoding/decoding infrastructure:
+
+```haskell
+-- Stage 1: Generate the generator runtime modules from DSL sources
+writeHaskell "src/gen-main/haskell" mainModules [Hydra.Sources.Kernel.Terms.Decoding.module_]
+writeHaskell "src/gen-main/haskell" mainModules [Hydra.Sources.Kernel.Terms.Encoding.module_]
+
+:r  -- Reload to pick up the new generator modules
+
+-- Stage 2: Generate application-level encoder/decoder Haskell for Core types
+writeDecoderHaskell "src/gen-main/haskell" mainModules [Hydra.Sources.Kernel.Types.Core.module_]
+writeEncoderHaskell "src/gen-main/haskell" mainModules [Hydra.Sources.Kernel.Types.Core.module_]
+
+-- Stage 3: Generate secondary source modules (Hydra modules that can be further compiled)
+writeDecoderSourceHaskell "src/gen-main/haskell" mainModules [Hydra.Sources.Kernel.Types.Core.module_]
+writeEncoderSourceHaskell "src/gen-main/haskell" mainModules [Hydra.Sources.Kernel.Types.Core.module_]
+
+:r  -- Reload with new encoder/decoder modules
+
+-- Stage 4: Regenerate all modules (picks up any dependencies on new coders)
+writeHaskell "src/gen-main/haskell" mainModules mainModules
+
+:r  -- Final reload
+```
+
+**Key functions** (from `Hydra.Generation`):
+- `writeEncoderHaskell` / `writeDecoderHaskell` - Generate application Haskell code
+- `writeEncoderSourceHaskell` / `writeDecoderSourceHaskell` - Generate secondary source modules
+
+**Application vs Source modules**:
+- **Application Haskell**: Directly executable Haskell code (e.g., `Hydra.Encode.Core`)
+- **Source modules**: Hydra modules that represent the encoder/decoder as Hydra terms, which can be further compiled to Python, Java, etc.
+
+For detailed context on this feature, see [Issue #47: Per-Type Term Coders](https://github.com/CategoricalData/hydra/blob/main/docs/work/issues/issue-47-per-type-term-coders.md).
 
 ### The bootstrap challenge
 

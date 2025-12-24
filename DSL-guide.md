@@ -65,22 +65,30 @@ Here are examples showing the basics. Note that type and term modules are typica
 ### Example 1: Constructing a type
 
 ```haskell
--- Type module
+-- Type module (kernel style)
+import           Hydra.Kernel
+import           Hydra.Dsl.Annotations (doc)
+import           Hydra.Dsl.Bootstrap
+import           Hydra.Dsl.Types ((>:), (@@), (~>))
 import qualified Hydra.Dsl.Types as T
 
--- Construct a record type
-personType :: Type
-personType = T.record [
-  "name">: T.string,
-  "age">: T.int32]
+-- Define a record type binding
+person :: Binding
+person = define "Person" $
+  doc "A person with a name and age" $
+  T.record [
+    "name">: T.string,
+    "age">: T.int32]
 
--- Construct a function type
-greetType :: Type
-greetType = T.function personType T.string
+-- Define a function type using the ~> operator
+greet :: Binding
+greet = define "Greet" $
+  person ~> T.string  -- Person -> String
 ```
 
-**Note**: In real Hydra modules, you bind type names using `def` (see the Meta DSLs section below).
-This example just shows how to construct `Type` values.
+**Note**: Type modules define `Binding` values using `define`. The operators `>:`, `@@`, and `~>`
+are imported unqualified for cleaner syntax. Other type bindings can be referenced directly
+(like `person` above) thanks to the `AsType` type class.
 
 ### Example 2: Constructing terms
 
@@ -213,7 +221,7 @@ myFunction = TermFunction $ FunctionLambda $
 | Runtime AST manipulation | Generated code | Direct access to data structures |
 
 **Rule of thumb**:
-- **Type modules**: Use the direct Types DSL (`qualified Hydra.Dsl.Types as T`)
+- **Type modules**: Use the direct Types DSL (`qualified Hydra.Dsl.Types as T`) with unqualified operators (`>:`, `@@`, `~>`)
 - **Term modules**: Use the phantom-typed DSL for type safety, or Meta DSLs for kernel work
 - **Metaprogramming**: Use the Meta DSLs to treat Hydra programs as data
 
@@ -235,9 +243,14 @@ For term modules:
 import Hydra.Dsl.Terms
 ```
 
-For type modules:
+For type modules (kernel type definitions):
 ```haskell
+import           Hydra.Kernel
+import           Hydra.Dsl.Annotations (doc)
+import           Hydra.Dsl.Bootstrap
+import           Hydra.Dsl.Types ((>:), (@@), (~>))
 import qualified Hydra.Dsl.Types as T
+import qualified Hydra.Sources.Kernel.Types.Core as Core
 ```
 
 In tests or mixed modules (less common):
@@ -530,19 +543,37 @@ import qualified Hydra.Dsl.Meta.Types as T
 
 ### Defining types in modules
 
-When you define types in Hydra modules, you use `def` to bind type names to types.
-This is different from just constructing `Type` values - it creates named definitions that can be referenced.
+When you define types in Hydra kernel modules, you use `defineType` (from `Hydra.Dsl.Bootstrap`)
+to create type bindings. These bindings can reference each other directly.
 
 ```haskell
-import Hydra.Dsl.Meta.Base
-import qualified Hydra.Dsl.Meta.Types as T
+import           Hydra.Kernel
+import           Hydra.Dsl.Annotations (doc)
+import           Hydra.Dsl.Bootstrap
+import           Hydra.Dsl.Types ((>:), (@@), (~>))
+import qualified Hydra.Dsl.Types as T
 
--- Define a data type and bind it to the name "Person"
-def "Person" $
+-- Define a namespace-scoped 'define' helper
+ns :: Namespace
+ns = Namespace "myapp.types"
+
+define :: String -> Type -> Binding
+define = defineType ns
+
+-- Define type bindings
+person :: Binding
+person = define "Person" $
   doc "A person with a name and age" $
   T.record [
     "name">: T.string,
     "age">: T.int32]
+
+-- Reference other bindings directly (no wrapper needed)
+company :: Binding
+company = define "Company" $
+  T.record [
+    "name">: T.string,
+    "employees">: T.list person]  -- Direct reference to 'person' binding
 ```
 
 When this module is code-generated (e.g., to Haskell), it produces:
@@ -602,7 +633,7 @@ The entire Hydra kernel is defined using the meta DSLs.
 **Type modules** (see [Sources/Kernel/Types](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types)):
 - `Hydra/Sources/Kernel/Types/Core.hs` - Core type definitions (Type, Term, etc.)
 - `Hydra/Sources/Kernel/Types/Graph.hs` - Graph and module types
-- These modules import `qualified Hydra.Dsl.Meta.Types as T`
+- These modules import `qualified Hydra.Dsl.Types as T` along with unqualified operators `(>:)`, `(@@)`, `(~>)`
 
 **Term modules** (see [Sources/Kernel/Terms](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Terms)):
 - `Hydra/Sources/Kernel/Terms/Inference.hs` - Type inference algorithm
@@ -787,20 +818,21 @@ T.string
 T.boolean
 T.binary
 
--- Type variables
-T.variable "a"
+-- Type variables (string literals work directly via AsType instance)
+"a"              -- In type module context, string literals become type variables
+T.var "a"        -- Explicit form (equivalent)
 
--- Function types
-T.function T.int32 T.string  -- Int32 -> String
+-- Function types (using ~> operator, imported unqualified)
+T.int32 ~> T.string  -- Int32 -> String
 
--- Application types (for polymorphic types)
-T.apply (T.variable "List") T.int32  -- List<Int32>
+-- Application types (using @@ operator, imported unqualified)
+someType @@ T.int32  -- Apply type to argument
 ```
 
 ### Compound types
 
 ```haskell
--- Record type
+-- Record type (using >: operator, imported unqualified)
 T.record [
   "name">: T.string,
   "age">: T.int32]
@@ -816,20 +848,46 @@ T.list T.int32
 -- Map type
 T.map T.string T.int32
 
--- Optional type
-T.optional T.int32
+-- Maybe (optional) type
+T.maybe T.int32
 
 -- Either type
-T.either T.string T.int32  -- Either String Int32
+T.either_ T.string T.int32  -- Either String Int32
 ```
 
 ### Polymorphic types
 
 ```haskell
 -- Forall type (System F)
-T.forall "a" (T.function (T.variable "a") (T.variable "a"))
+T.forAll "a" $ "a" ~> "a"
 -- ∀a. a -> a
+
+-- Multiple type variables
+T.forAlls ["a", "b"] $ "a" ~> "b" ~> T.pair "a" "b"
+-- ∀a b. a -> b -> (a, b)
 ```
+
+### Referencing other type bindings
+
+In kernel type modules, types are defined as `Binding` values. These can be referenced
+directly in type expressions without any wrapper function, thanks to the `AsType` type class:
+
+```haskell
+-- Example from Hydra.Sources.Kernel.Types.Core
+name :: Binding
+name = define "Name" $ T.wrap T.string
+
+field :: Binding
+field = define "Field" $
+  T.record [
+    "name">: name,      -- Reference to another Binding (no 'use' needed)
+    "term">: term]      -- Self-reference also works
+```
+
+The `AsType` class provides implicit coercion from `Binding`, `Type`, and `String` to `Type`:
+- `Binding` → `TypeVariable` with the binding's name
+- `Type` → identity (no conversion)
+- `String` → `TypeVariable` with the string as name
 
 ## Working with terms
 
@@ -1158,7 +1216,10 @@ module_ = Module {
 }
 
 -- Generate Haskell code
-writeHaskell "src/gen-main/haskell" [module_]
+-- First argument: output directory
+-- Second argument: universe modules (for dependency resolution)
+-- Third argument: modules to generate
+writeHaskell "src/gen-main/haskell" [module_] [module_]
 ```
 
 ### Working with the generated code

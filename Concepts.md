@@ -145,6 +145,18 @@ The inference engine is implemented in [Hydra/Sources/Kernel/Terms/Inference.hs]
 
 **Key feature**: Hydra supports bidirectional type inference, where type information flows both from the outside in (checking) and inside out (synthesis).
 
+#### Typeclass constraint inference
+
+Hydra implements limited typeclass inference for `Eq` and `Ord` constraints. Rather than requiring manual annotations, the inference engine automatically discovers constraints from usage:
+
+- **Map keys**: Using a type variable as a `Map` key generates an `Ord` constraint
+- **Set elements**: Using a type variable as a `Set` element generates an `Ord` constraint
+- **Constraint propagation**: When type variables are unified, constraints transfer to the resulting type
+
+For example, a function like `topologicalSort :: [Pair t t] -> TopSortResult t` automatically infers `Ord t` because the implementation uses `Map t` internally.
+
+Constraints are tracked in the `InferenceContext` and propagated through substitution in [Hydra/Sources/Kernel/Terms/Unification.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Terms/Unification.hs). The Haskell code generator emits these constraints in function signatures (e.g., `Ord t0 =>`), while other target languages handle them appropriately (Java uses `Comparable<T>` bounds).
+
 ## Computation
 
 ### The Flow Monad

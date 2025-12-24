@@ -32,7 +32,7 @@ Hydra distinguishes between two types of tests in `src/gen-test/`:
 
 **Kernel tests** validate core Hydra functionality:
 - Test definitions written in DSL at `Hydra/Sources/Test/`
-- Generated using `writeHaskell "src/gen-test/haskell" testModules`
+- Generated using `writeHaskell "src/gen-test/haskell" allModules baseTestModules`
 - Validate primitives, type checking, reduction, inference, etc.
 - Run via language test frameworks (HSpec, JUnit, pytest)
 - Convenience script: `./bin/update-kernel-tests.sh`
@@ -134,14 +134,14 @@ Test definitions are generated into each target language using Hydra's coders:
 
 # Or manually in GHCi
 import Hydra.Generation
-writeHaskell "src/gen-test/haskell" testModules
+writeHaskell "src/gen-test/haskell" testModules Nothing
 ```
 
 For Java and Python, use the hydra-ext package:
 ```haskell
 import Hydra.Ext.Generation
-writeJava "../hydra-java/src/gen-test/java" testModules
-writePython "../hydra-python/src/gen-test/python" testModules
+writeJava "../hydra-java/src/gen-test/java" testModules Nothing
+writePython "../hydra-python/src/gen-test/python" testModules Nothing
 ```
 
 **Generation test creation** (language-specific):
@@ -300,13 +300,17 @@ Run with: `pytest` in the `hydra-python/` directory
    ./bin/update-kernel-tests.sh
 
    # Or manually in GHCi
+   import Hydra.Sources.All
    import Hydra.Generation
-   writeHaskell "src/gen-test/haskell" testModules
+   let allModules = mainModules ++ testModules
+   writeHaskell "src/gen-test/haskell" allModules baseTestModules
 
    # Java and Python (from hydra-ext)
    import Hydra.Ext.Generation
-   writeJava "../hydra-java/src/gen-test/java" testModules
-   writePython "../hydra-python/src/gen-test/python" testModules
+   import Hydra.Sources.All
+   let allModules = mainModules ++ testModules
+   writeJava "../hydra-java/src/gen-test/java" allModules baseTestModules
+   writePython "../hydra-python/src/gen-test/python" allModules baseTestModules
    ```
 
 4. **Update generation tests** if needed:
