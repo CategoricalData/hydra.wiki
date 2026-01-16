@@ -1267,7 +1267,7 @@ implementing native functions in `Lib/`, registering primitives, and creating DS
 
 [`hydra-haskell/src/gen-main/haskell/`](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/gen-main/haskell) — Generated Haskell
 [`hydra-java/src/main/java/`](https://github.com/CategoricalData/hydra/tree/main/hydra-java/src/main/java) — Generated Java
-[`hydra-python/src/main/python/`](https://github.com/CategoricalData/hydra/tree/main/hydra-python/src/main/python) — Generated Python
+[`hydra-python/src/gen-main/python/`](https://github.com/CategoricalData/hydra/tree/main/hydra-python/src/gen-main/python) — Generated Python
 
 ---
 
