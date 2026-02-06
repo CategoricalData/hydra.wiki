@@ -295,7 +295,7 @@ The DSL system provides multiple levels of abstraction for different use cases.
 
 ```
 hydra-haskell/src/main/haskell/Hydra/Dsl/     # Core DSLs (33 files)
-hydra-haskell/src/main/haskell/Hydra/Dsl/Lib/ # Library DSLs (13 files)
+hydra-haskell/src/main/haskell/Hydra/Dsl/Meta/Lib/ # Library DSLs (13 files)
 hydra-ext/src/main/haskell/Hydra/Ext/Dsl/     # Extension DSLs
 ```
 
@@ -395,7 +395,7 @@ buildAddFunction =
 Phantom-typed wrappers for standard library functions:
 
 ```
-Hydra/Dsl/Lib/
+Hydra/Dsl/Meta/Lib/
 ├── Lists.hs       # map, filter, fold, concat, etc.
 ├── Maps.hs        # lookup, insert, keys, values, etc.
 ├── Sets.hs        # union, intersection, member, etc.
@@ -404,9 +404,9 @@ Hydra/Dsl/Lib/
 ├── Math.hs        # add, sub, mul, div, sin, cos, sqrt, etc.
 ├── Logic.hs       # and, or, not, ifElse
 ├── Maybes.hs      # fromMaybe, maybe, isJust, etc.
-├── Eithers.hs     # either, isLeft, rights, etc. (NEW)
+├── Eithers.hs     # either, isLeft, rights, etc.
 ├── Equality.hs    # equal, compare, gt, lt, etc.
-├── Tuples.hs      # fst, snd, curry, uncurry
+├── Pairs.hs       # fst, snd, curry, uncurry
 ├── Flows.hs       # bind, map, pure, sequence, etc.
 └── Literals.hs    # Type conversions and parsing
 ```

@@ -13,8 +13,8 @@ Welcome to the Hydra wiki!
 
 ## Module Documentation
 
-- [Hydra-Haskell](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell) - Bootstrapping implementation
-- [Hydra-Java](https://github.com/CategoricalData/hydra/tree/main/hydra-java) - Mature Java implementation
-- [Hydra-Python](https://github.com/CategoricalData/hydra/tree/main/hydra-python) - Python implementation (complete, being tested for production readiness)
+- [Hydra-Haskell](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell) - Bootstrapping implementation (complete)
+- [Hydra-Java](https://github.com/CategoricalData/hydra/tree/main/hydra-java) - Java implementation (complete)
+- [Hydra-Python](https://github.com/CategoricalData/hydra/tree/main/hydra-python) - Python implementation (complete)
 - [Hydra-Scala](https://github.com/CategoricalData/hydra/tree/main/hydra-scala) - Experimental Scala implementation
 - [Hydra-Ext](https://github.com/CategoricalData/hydra/tree/main/hydra-ext) - Extended features (coders, models, tools)

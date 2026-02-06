@@ -6,7 +6,9 @@ This guide explains Hydra's domain-specific languages (DSLs) for constructing ty
 This guide focuses on the Haskell DSLs.
 Haskell is Hydra's bootstrapping language—the Hydra kernel itself is written in Haskell—so this guide is
 particularly intended for Hydra developers working on the kernel or extending Hydra's core functionality.
-Separate guides for Hydra-Java and Hydra-Python will be available in the future.
+For Java and Python DSL usage, see:
+- [DSL Guide (Java)](DSL-guide-java.md) - Working with Hydra types and terms in Java
+- [DSL Guide (Python)](DSL-guide-python.md) - Working with Hydra types and terms in Python
 
 ## Prerequisites
 

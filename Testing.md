@@ -296,6 +296,47 @@ hydra-haskell/
 │   └── Generation/             # Generation tests (executable specs)
 ```
 
+### Java
+
+See [Hydra-Java README](https://github.com/CategoricalData/hydra/tree/main/hydra-java#testing) for full setup instructions.
+
+**Run all tests** (kernel tests + generation tests + Java-specific tests):
+```bash
+cd hydra-java
+./gradlew test
+```
+
+Or from the repository root:
+```bash
+./gradlew :hydra-java:test
+```
+
+**Run a specific test class:**
+```bash
+./gradlew test --tests "hydra.VisitorTest"
+```
+
+**Regenerate tests** (recommended: use the sync script from hydra-ext):
+```bash
+cd hydra-ext
+./bin/sync-java.sh
+```
+
+This will regenerate all Java code (kernel modules, eval libs, and tests) and run the test suite.
+
+For manual generation, see the [Hydra-Java README](https://github.com/CategoricalData/hydra/tree/main/hydra-java#generate-java-code).
+
+**Test directory structure:**
+```
+hydra-java/
+├── src/test/java/              # Hand-written test infrastructure
+│   ├── hydra/TestSuiteRunner.java  # Kernel test runner (JUnit 5)
+│   └── hydra/VisitorTest.java      # Java-specific tests
+├── src/gen-test/java/          # Generated tests
+│   ├── hydra/test/             # Kernel test data (TestGroup structures)
+│   └── generation/             # Generation tests (executable JUnit tests)
+```
+
 ### Python
 
 See [Hydra-Python README](https://github.com/CategoricalData/hydra/tree/main/hydra-python#testing) for full setup instructions.
@@ -326,7 +367,15 @@ pytest src/test/python/test_grammar.py
 python src/test/python/test_summary_report.py
 ```
 
-**Regenerate tests** (from hydra-ext):
+**Regenerate tests** (recommended: use the sync script from hydra-ext):
+```bash
+cd hydra-ext
+./bin/sync-python.sh
+```
+
+This will regenerate all Python code (kernel modules and tests) and run the test suite.
+
+For individual regeneration scripts:
 ```bash
 cd hydra-ext
 

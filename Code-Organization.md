@@ -129,7 +129,26 @@ See [Hydra-Ext README](https://github.com/CategoricalData/hydra/blob/main/hydra-
 
 ### Hydra-Python
 
-The Python implementation currently does **not** use this pattern. All code resides in a single source tree. This may change in future versions.
+The Python implementation uses the same pattern as other implementations.
+
+- **src/main/python/** contains:
+  - Hand-written primitive implementations (`hydra/lib/`)
+  - DSL utilities (`hydra/dsl/`)
+  - Language-specific parsers and extensions
+
+- **src/gen-main/python/** contains:
+  - Generated Python code from Hydra DSL sources
+  - Core types (`hydra/core.py`)
+  - Graph and module structures (`hydra/graph.py`, `hydra/module.py`)
+  - Type inference and checking (`hydra/inference.py`, `hydra/checking.py`)
+  - Term transformations (`hydra/reduction.py`, `hydra/rewriting.py`, `hydra/hoisting.py`)
+  - Generated via `writePython` in hydra-ext
+
+- **src/gen-test/python/** contains:
+  - Generated test suite ensuring parity with Haskell and Java
+  - Generation tests (terms generated to Python and executed)
+
+See [Hydra-Python README](https://github.com/CategoricalData/hydra/blob/main/hydra-python/README.md) for details.
 
 ## Related topics
 

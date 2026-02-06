@@ -69,7 +69,7 @@ A `Term` represents data or computation. It is the fundamental value type in Hyd
 - **Annotated terms**: Terms with metadata
 - **Wrapped/unwrapped terms**: Nominal type wrappers
 
-The complete definition is in the `Term` union type in [Core.hs:284](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types/Core.hs#L284).
+The complete definition is in the `Term` union type in [Core.hs:427](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types/Core.hs#L427).
 
 **See also:**
 - [DSL guide](DSL-guide.md) - How to construct terms using the Terms DSL
