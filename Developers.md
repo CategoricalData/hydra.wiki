@@ -61,40 +61,4 @@ Primitive functions (built-ins) are implemented natively in each language:
 
 ## Releases
 
-### Hydra-Haskell release process
-
-Find previous Hydra-Haskell releases [on Hackage](https://hackage.haskell.org/package/hydra).
-You will need a Hackage account and appropriate permissions to publish new releases.
-This is the process I usually follow:
-
-* Pre-release readiness checks
-  * Make sure the entire project has been brought up to date for the release. Check open issues, update documentation, etc. as needed.
-  * Upgrade dependencies if this hasn't been done since the last release, taking care not to impact downstream consumers of Hydra
-    * Bump "resolver: lts-xxx" in `hydra-haskell/stack.yaml` to the [latest LTS release](https://www.stackage.org) of Stack, then compile and run tests. Corresponding changes to dependencies in `hydra-haskell/package.yaml` may be required. Bump the version of the [base](https://hackage.haskell.org/package/base) dependency in package.yaml to the latest version supported by Stack. Also consider bumping the versions of the other dependencies in package.yaml, and remove any dependencies which are no longer needed. Compile and run tests.
-    * Repeat the above step in `hydra-ext`. This is not necessary for the release, but it keeps the repository self-consistent.
-  * Commit, review, and push to [main](https://github.com/CategoricalData/hydra/tree/main) any changes we made as part of the readiness checks above.
-* Bump the version
-  * Update the Hydra version in `hydra-haskell/package.yaml`. Also update the corresponding versions in the root `build.gradle` (for Hydra-Java) and in `hydra-ext/package.yaml`
-  * Update [CHANGELOG.md](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/CHANGELOG.md), adding release notes.
-  * Commit the change using a message like "Bumping Hydra version to 0.x.y".
-* Release to Hackage
-  * Create the Hackage release package (on main HEAD) with `cd hydra-haskell && stack sdist`
-  * Upload the package [here](https://hackage.haskell.org/packages/upload), then periodically check on the status of the release.
-* Tag the release
-  * As soon as the release is confirmed to have succeeded, create a tag (e.g. `git tag 0.x.y -m '0.x.y release' [hash] && git push --tags` using the commit hash of main HEAD at the time of the release.
-
-### Hydra-Java release process
-
-In most cases, Hydra-Java releases should be coordinated with Hydra-Haskell releases, the exception being bug fix or minor feature releases which concern only Hydra-Haskell or only Hydra-Java. The following additional steps are required for Hydra-Java releases:
-
-* Update JavaDocs
-  * After bumping the release version (in hydra-haskell, hydra-ext, and the root build.gradle for Java), re-generate JavaDocs with `./bin/update-javadoc.sh` from the repository root. This generates JavaDocs to `docs/hydra-java/javadoc/` and `docs/hydra-ext/javadoc/`. Now add files, commit, and push to main as needed.
-  * Check out the remote [docs](https://github.com/CategoricalData/hydra/tree/docs) branch of Hydra, then `git pull origin main` and `git push origin docs`. This will trigger the generation of the online JavaDocs. You should see notifications in the`#github` channel on the [LambdaGraph Discord server](https://bit.ly/lg-discord). The generated Hydra JavaDocs can be found [here](https://categoricaldata.github.io/hydra/hydra-java/javadoc).
-* Release to Nexus
-  * Once master HEAD is ready for the release, `cd hydra-java && ./gradlew publishToSonatype`. Then,
-  * Log in to [oss.sonatype.org](https://oss.sonatype.org), assuming you have the credentials to publish Hydra-Java
-  * Find the staging repository in the left sidebar under "Staging Repositories", then click to "close" it (do NOT "drop"). Supply a message like "Hydra-Java 0.x.y release".
-  * Wait several minutes, then click "release" when that option is available. Again enter a message like "Hydra 0.x.y release".
-  * It will take a variable amount of time for the release to propagate, sometimes up to an hour. When the release is available, you will see it [here](https://central.sonatype.com/search?q=net.fortytwo.hydra) as `net.fortytwo.hydra`.
-* Tag the release
-  * If you haven't already done so as part of the Hydra-Haskell release process (see above).
+See the [Release process](Release-process.md) page for detailed instructions on releasing Hydra-Haskell, Hydra-Java, and Hydra-Python.

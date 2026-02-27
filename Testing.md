@@ -9,8 +9,8 @@ The common test suite (`hydra.test.testSuite`) is designed to run identically in
 **To run tests**, you need:
 - Hydra built locally (see main [README](https://github.com/CategoricalData/hydra))
 - For Haskell: Stack installed
-- For Java: JDK 11+ and Gradle
-- For Python: Python 3.7+ and pytest
+- For Java: JDK 17+ and Gradle
+- For Python: Python 3.12+ and pytest
 
 **This guide is for:**
 - Contributors adding new tests to the common suite
@@ -19,7 +19,7 @@ The common test suite (`hydra.test.testSuite`) is designed to run identically in
 
 **See also:**
 - [Test Suite Architecture](../docs/src/test-suite-architecture.md) - Detailed architecture of the test kernel and module structure
-- [Implementation](Implementation.md#the-bootstrap-process) - How tests are code-generated
+- [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/src/implementation.md#the-bootstrap-process) - How tests are code-generated
 - [Concepts](Concepts.md#computation) - Understanding Flow and primitives
 
 ## Common Test Suite
@@ -375,30 +375,12 @@ cd hydra-ext
 
 This will regenerate all Python code (kernel modules and tests) and run the test suite.
 
-For individual regeneration scripts:
+For manual regeneration using `bootstrap-from-json`:
 ```bash
 cd hydra-ext
-
-# Regenerate kernel test data (TestGroup structures)
-./bin/update-python-kernel.sh
-
-# Regenerate generation tests (executable pytest files)
-./bin/update-python-generation-tests.sh
+stack build hydra-ext:exe:bootstrap-from-json
+stack exec bootstrap-from-json -- --target python --include-coders --include-tests --include-gentests +RTS -K256M -A32M -RTS
 ```
-
-Or manually in GHCi:
-```bash
-cd hydra-ext && stack ghci
-```
-```haskell
-import Hydra.Ext.Generation
-import Hydra.Sources.All
-
--- Generate kernel test data
-let allModules = mainModules ++ testModules
-writePython "../hydra-python/src/gen-test/python" allModules baseTestModules
-```
-Note: Generation tests require running `update-python-generation-tests` (or the convenience script) separately.
 
 **Known limitations**: The Python coder does not yet support all literal types (e.g., `float32`), so some generation tests may fail to generate. Run the generation script to see the current status.
 
@@ -489,7 +471,7 @@ Run with: `pytest` in the `hydra-python/` directory
 5. **Run tests** in each language to verify
 
 **See also:**
-- [DSL guide](DSL-guide.md) - Learn the testing DSL syntax (`TestGroup`, `primCase`, etc.)
+- [DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/src/dsl-guide.md) - Learn the testing DSL syntax (`TestGroup`, `primCase`, etc.)
 - [Developer recipes](https://github.com/CategoricalData/hydra/blob/main/docs/src/recipes/index.md) - Step-by-step guides for common tasks
 
 ### Language-Specific Tests

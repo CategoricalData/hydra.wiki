@@ -1,179 +1,307 @@
 # Benchmarking in Hydra
 
-Hydra's benchmarking infrastructure uses the [Common Test Suite](Testing.md#common-test-suite) to measure and compare performance across implementations. By running identical test cases in Haskell, Java, and Python, we can:
+Hydra's benchmarking infrastructure measures and compares performance across all three language implementations (Haskell, Java, and Python) by running identical [kernel tests](Testing.md#common-test-suite) in each. It can:
 
-- **Track performance over time**: Detect regressions and measure improvements
-- **Compare implementations**: Understand relative performance characteristics
+- **Track performance over time**: Detect regressions and measure improvements across commits
+- **Compare implementations**: Understand relative performance characteristics of Haskell, Java, and Python
 - **Identify bottlenecks**: Find expensive operations that need optimization
+- **Reduce noise**: Run multiple repetitions per language and report median timing with standard deviation
 
-## Test Types for Benchmarking
+## Prerequisites
 
-Both [kernel tests and generation tests](Testing.md#kernel-tests-vs-generation-tests) from the Common Test Suite can be benchmarked:
+Before running benchmarks, you need a working development environment for each language you want to benchmark. See the [Developers](Developers.md) guide for general setup, and [Testing](Testing.md#prerequisites) for test-specific requirements.
 
-| Test Type | What It Measures |
-|-----------|------------------|
-| **Kernel tests** | Runtime performance (type inference, reduction, etc.) |
-| **Generation tests** | Generated code execution time |
+| Language | Requirements |
+|----------|-------------|
+| Haskell | [Stack](https://docs.haskellstack.org/) installed; `hydra-haskell` builds and tests pass (`cd hydra-haskell && stack test`) |
+| Java | JDK 17+ and Gradle; tests pass (`./gradlew :hydra-java:test`) |
+| Python | Python 3.12+ with a virtual environment at `hydra-python/.venv`; pytest installed; tests pass (`cd hydra-python && .venv/bin/python -m pytest src/test/python/test_suite_runner.py`) |
 
-## Python Benchmark Tool
+You also need Python 3 available as `python3` (used by the benchmark script and dashboard).
 
-The Python implementation includes a benchmark tool that runs all tests and outputs timing data in CSV format.
+## Quick Start
 
-### Quick Start
-
-```bash
-cd hydra-python
-./bin/benchmark.sh
-```
-
-This runs all tests (kernel and generation) and outputs results to `test_timings.csv`.
-
-### Options
+Run all benchmarks and view the dashboard:
 
 ```bash
-./bin/benchmark.sh [options]
+bin/run-benchmark-tests.sh
 ```
 
-| Option | Description |
-|--------|-------------|
-| `--include-slow` | Include tests tagged as slow (`disabledForPython`) |
-| `--kernel-only` | Only run kernel tests |
-| `--generation-only` | Only run generation tests |
-| `--all` | Run both kernel and generation tests (default) |
-| `-o FILE` | Output CSV filename (default: `test_timings.csv`) |
-
-### Examples
+Run a single language:
 
 ```bash
-# Run all tests (kernel + generation)
-./bin/benchmark.sh
-
-# Include slow tests (takes longer)
-./bin/benchmark.sh --include-slow
-
-# Run kernel tests only (faster)
-./bin/benchmark.sh --kernel-only
+bin/run-benchmark-tests.sh java
 ```
 
-### Manual Invocation
-
-You can also run the benchmark script directly:
+Run multiple repetitions for more stable results (reports median with standard deviation):
 
 ```bash
-cd hydra-python
-PYTHONPATH=src/main/python:src/gen-main/python:src/gen-test/python:src/test/python \
-    python3 src/test/python/benchmark_pytest.py [options]
+bin/run-benchmark-tests.sh java --repeat 5
+bin/run-benchmark-tests.sh all --repeat 3
 ```
 
-### Output Format
-
-The benchmark produces a CSV file with:
-
-| Column | Description | Example |
-|--------|-------------|---------|
-| `test_type` | Test category | `kernel` or `generation` |
-| `hydra_path` | Cross-language test identifier | `common/inference/Fundamentals/Let terms/Nested let/#3` |
-| `python_name` | Python pytest test name | `test_common_inference_fundamentals_let_terms_nested_let_case_3` |
-| `status` | Test result | `passed`, `failed`, `skipped` |
-| `duration_ms` | Duration in milliseconds | `9330.00` |
-
-The `hydra_path` column preserves the original test hierarchy from the [test sources](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test) and can be used to correlate results across Hydra implementations.
-
-### Example Output
-
-```
-=== SUMMARY ===
-
-KERNEL TESTS:
-  Total: 1857
-  Passed: 1647, Failed: 63, Skipped: 147
-  Total time: 602.2s
-
-Top 10 slowest tests:
-   112320.00ms  common/inference/Fundamentals/Let terms/Let-polymorphism/#2
-    83710.00ms  common/checking/Nominal types/.../Using kernel types/...
-    45150.00ms  common/checking/Nominal types/.../case Either with polymorphic let bindings
-    ...
-```
-
-## Cross-Language Comparison
-
-The benchmark is designed to support cross-language comparison (see [Issue #234](https://github.com/CategoricalData/hydra/issues/234)). The `hydra_path` column provides a language-agnostic test identifier that can be matched across implementations:
-
-```
-# Python
-common/inference/Fundamentals/Let terms/Nested let/#3 -> 9330ms
-
-# Haskell (future)
-common/inference/Fundamentals/Let terms/Nested let/#3 -> 15ms
-
-# Java (future)
-common/inference/Fundamentals/Let terms/Nested let/#3 -> 45ms
-```
-
-## Performance Tracking
-
-### Detecting Regressions
-
-Compare benchmark results before and after changes:
+Tag a run for easier identification later:
 
 ```bash
-# Before changes
-python3 benchmark_pytest.py -o before.csv
-
-# Make changes...
-
-# After changes
-python3 benchmark_pytest.py -o after.csv
-
-# Compare (manually or with diff tools)
+bin/run-benchmark-tests.sh java --tag baseline
 ```
 
-### Known Slow Tests
+This creates a directory like `run_2026-02-26_063120_353_baseline`.
 
-Some tests are intentionally slow due to algorithmic complexity (e.g., complex polymorphic type inference). These are tagged with `disabledForPython` and excluded by default. Use `--include-slow` to benchmark them.
+Just view the dashboard from existing runs (no tests executed):
 
-Tests taking >10 seconds typically involve:
-- Complex let-polymorphism
-- Multi-parameter polymorphic types
-- Nested recursive definitions
-- Large constraint solving
+```bash
+bin/run-benchmark-tests.sh dashboard
+```
+
+The dashboard can also be invoked directly with additional options:
+
+```bash
+python3 bin/benchmark-dashboard.py --dir benchmark/runs
+```
+
+## What Gets Timed
+
+**Kernel tests** are the benchmark target. They form a tree of `TestGroup`/`TestCase` values exercising type inference, type checking, term reduction, and other Hydra runtime logic. These are defined in the [common test suite](Testing.md#common-test-suite) and code-generated into all three languages. Haskell is the source of truth; its test groups define the rows in the dashboard.
+
+**Generation tests** (which verify that generated code compiles correctly) are not benchmarked, as their timing reflects string comparison speed rather than Hydra kernel performance.
+
+For background on how the test suite is structured, see [Testing](Testing.md#kernel-tests-vs-generation-tests).
 
 ## How It Works
 
-The benchmark tool (`benchmark_pytest.py`) works by:
+### Group-Level Wall-Clock Timing
 
-1. **Loading the test hierarchy**: Imports `HYDRA_PATH_MAP` from `test_suite_runner.py`, which maps Python test names to their original Hydra paths (e.g., `test_common_inference_fundamentals_...` → `common/inference/Fundamentals/...`)
+The test runners measure **wall-clock time around each test group** rather than timing individual tests. When entering a group, the runner records the current time; when the last test in that group finishes, it records the time again. This avoids the resolution problem of per-test timing (where most individual tests report 0ms at the framework's timer resolution floor). Even a group of trivially fast tests produces a measurable total that is meaningful for cross-language comparison.
 
-2. **Running pytest with timing**: Executes pytest with `--durations=0` to capture timing for every test, and `-v` to capture pass/fail status
+Each test runner checks the `HYDRA_BENCHMARK_OUTPUT` environment variable:
+- **When unset**: the runner behaves identically to a normal test run
+- **When set**: the runner additionally records group-level timing and writes a JSON file to the specified path
 
-3. **Parsing output**: Extracts test names, durations, and status from pytest's output
+You do not normally need to set this variable yourself; the `bin/run-benchmark-tests.sh` script handles it.
 
-4. **Correlating paths**: Uses `HYDRA_PATH_MAP` to convert Python test names back to Hydra paths
+### Repetitions and Aggregation
 
-5. **Writing CSV**: Outputs results sorted by duration (slowest first)
+With `--repeat N`, each language's tests are run N times in separate processes. Each process is independent (no shared JVM, no warm-start effects between runs). The dashboard computes the **median** timing across repetitions for each group and reports the **standard deviation** alongside it. The median is robust to outliers from OS-level noise (CPU scheduling, filesystem cache state, background load) without needing to manually discard runs.
 
-### Path Mapping
+### Instrumentation by Language
 
-The `test_suite_runner.py` module builds `HYDRA_PATH_MAP` by traversing the `TestGroup` hierarchy from the generated test suite:
+**Haskell** (`hydra-haskell/src/test/haskell/Hydra/TestSuiteSpec.hs`): Uses HSpec `beforeAll_`/`afterAll_` hooks around each `describe` block with `Data.Time.Clock.POSIX.getPOSIXTime` for timing. Results accumulate in `IORef` maps and are written as JSON in an `afterAll_` hook.
 
-```python
-# In test_suite_runner.py
-HYDRA_PATH_MAP: dict[str, str] = {
-    "test_common_inference_fundamentals_let_terms_nested_let_case_3":
-        "common/inference/Fundamentals/Let terms/Nested let/#3",
-    # ... 1800+ mappings
+**Java** (`hydra-java/src/test/java/hydra/TestSuiteRunner.java`): Inserts sentinel `DynamicTest` nodes (`000_TIMER_START`/`999_TIMER_END`) at group boundaries using `System.nanoTime()`. Results are written via a JVM shutdown hook.
+
+**Python** (`hydra-python/src/test/python/hydra/test_suite_runner.py`): Inserts sentinel test functions (`000_TIMER_START`/`999_TIMER_END`) at group boundaries using `time.perf_counter_ns()`. Results are written via `atexit`.
+
+## The Dashboard
+
+The dashboard reads JSON benchmark files from `benchmark/runs/` and displays results in the terminal. Columns are separated by `|` for readability.
+
+### Latest Comparison (default)
+
+Shows the most recent run for each language, side by side. Haskell is always the first column (as the source of truth for the test suite):
+
+```bash
+python3 bin/benchmark-dashboard.py --dir benchmark/runs
+```
+
+```
+Latest runs:
+  Haskell    2026-02-20T00:04 (54610c423, feature_254) "WIP" x5
+  Java       2026-02-20T00:05 (54610c423, feature_254) "WIP" x5
+  Python     2026-02-20T00:04 (54610c423, feature_254) "WIP" x5
+
+Group                                    | Haskell                        | Java                           | Python
+-------------------------------------------------------------------------------------------------------------------------------------------
+hydra.lib.chars primitives               |   20             0.70    ±0.00 |   20            35.2   ±16.9   |   20              127     ±306
+hydra.lib.lists primitives               |  180             6.20    ±0.20 |  180            57.2    ±2.70  |  180             93.2    ±1.10
+checking                                 |  335             33.6    ±0.00 |  335              478    ±0.00 |  334    1         1550    ±0.00
+  Fundamentals                           |  103             6.90    ±0.00 |  103              102    ±0.00 |  103              434     ±0.00
+  Nominal types                          |  131             11.0    ±0.00 |  131              147    ±0.00 |  131              585     ±0.00
+inference                                |  297        3     408    ±0.00 |  297        3     279    ±0.00 |  297        3    1232     ±0.00
+  Expected failures                      |  113              379    ±0.00 |  113            53.1    ±0.00  |  113              258     ±0.00
+rewriting                                |  176             42.8    ±1.50 |  176            34.4    ±3.00  |  176             50.5    ±0.20
+  unshadowVariables                      |   31             1.20    ±0.00 |   --         --                |   31             13.0    ±0.00
+...
+-------------------------------------------------------------------------------------------------------------------------------------------
+TOTAL                                    | 2133       21     663   ±44.4  | 2133       21    1278   ±33.0  | 2028     126     4398     ±307
+```
+
+Each row shows:
+- **Passed** count (blank if 0)
+- **Failed** count in red (blank if 0)
+- **Skipped** count in gray (blank if 0)
+- **Median time** in milliseconds
+- **Standard deviation** in gray (±0.00 for single runs)
+
+Visual cues:
+- Groups missing from an implementation show `--`
+- Times exceeding 10x the Haskell time are highlighted in **red**
+- Times faster than Haskell are highlighted in **green**
+
+### Controlling Depth
+
+By default, subgroups are shown one level deep. Use `--depth` to control this:
+
+```bash
+# Top-level groups only
+python3 bin/benchmark-dashboard.py --dir benchmark/runs --depth 1
+
+# Two levels (default)
+python3 bin/benchmark-dashboard.py --dir benchmark/runs --depth 2
+
+# Three levels
+python3 bin/benchmark-dashboard.py --dir benchmark/runs --depth 3
+```
+
+### Filtering
+
+```bash
+# Show only a specific group and its subgroups
+python3 bin/benchmark-dashboard.py --dir benchmark/runs --group rewriting
+
+# Show only one language
+python3 bin/benchmark-dashboard.py --dir benchmark/runs --lang java
+```
+
+### Run Diff
+
+Compare the two most recent runs for each language (useful for before/after comparisons):
+
+```bash
+python3 bin/benchmark-dashboard.py diff
+python3 bin/benchmark-dashboard.py diff --lang python
+```
+
+Use `--old` and `--new` to select specific runs by directory name, tag, or substring:
+
+```bash
+python3 bin/benchmark-dashboard.py diff --old baseline --new optimized
+python3 bin/benchmark-dashboard.py diff --new baseline
+```
+
+When `--new` is provided without `--old`, the "old" run is the one immediately preceding it in chronological order.
+
+Shows previous and current times with percentage deltas. Groups exceeding the threshold (default 10%) are marked with `<-`.
+
+### Branch Comparison
+
+Compare the latest run on two branches:
+
+```bash
+python3 bin/benchmark-dashboard.py compare main feature_x
+```
+
+### Commit History
+
+Show how a specific group's timing evolved across commits:
+
+```bash
+python3 bin/benchmark-dashboard.py history --group inference
+```
+
+### Dashboard Options
+
+| Option | Description |
+|--------|-------------|
+| `--dir DIR` | Benchmark runs directory (default: `benchmark/runs`) |
+| `--lang LANG` | Show only one language (`haskell`, `java`, `python`) |
+| `--group GROUP` | Filter to a specific group |
+| `--depth N` | How many levels deep to display (default: 2) |
+| `--threshold N` | Highlight deltas exceeding N percent (default: 10) |
+| `--slowdown N` | Highlight times exceeding Nx Haskell's in red (default: 10) |
+| `--old RUN` | Run directory for "previous" in diff mode (default: run before `--new`) |
+| `--new RUN` | Run directory for "current" in diff mode (default: latest) |
+| `--last N` | Show only N most recent runs (history mode) |
+
+## Run Log
+
+Benchmark results are stored in timestamped directories under `benchmark/runs/`:
+
+```
+benchmark/runs/
+  run_2026-02-19_202116_746/              # Single run (no --repeat)
+    haskell.json
+    java.json
+    python.json
+  run_2026-02-20_000451_332_baseline/     # --tag baseline, --repeat 3
+    haskell_1.json
+    haskell_2.json
+    haskell_3.json
+    java_1.json
+    java_2.json
+    java_3.json
+    python_1.json
+    python_2.json
+    python_3.json
+```
+
+Each directory represents one benchmark session. Without `--repeat`, each language produces a single file (e.g., `haskell.json`). With `--repeat N`, each language produces N files (e.g., `haskell_1.json` through `haskell_N.json`). The dashboard automatically detects multiple files and aggregates them.
+
+Run directories can be renamed with a tag suffix for easier tracking (e.g. renaming `run_2026-02-20_000451_332` to `run_2026-02-20_000451_332_baseline`), or tagged at creation time with `--tag`. Chronological ordering uses only the timestamp portion, so tags do not affect sort order.
+
+The `benchmark/runs/` directory is gitignored. It is an append-only local log; old runs can be deleted manually when no longer needed.
+
+## JSON Output Format
+
+Each benchmark file follows this schema:
+
+```json
+{
+  "metadata": {
+    "timestamp": "2026-02-19T20:21:00Z",
+    "language": "haskell",
+    "branch": "feature_254_bootstrapping_demo",
+    "commit": "44730e270",
+    "commitMessage": "WIP (stable)"
+  },
+  "groups": [
+    {
+      "path": "common/hydra.lib.chars primitives",
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "totalTimeMs": 0.8,
+      "subgroups": [
+        {
+          "path": "common/hydra.lib.chars primitives/isAlphaNum",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "totalTimeMs": 0.3
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "totalPassed": 2133,
+    "totalFailed": 0,
+    "totalSkipped": 21,
+    "totalTimeMs": 655.0
+  }
 }
 ```
 
-This mapping preserves the original test names from the [test sources](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test), enabling cross-language correlation.
+The `path` field is the cross-language join key, derived from the `TestGroup.name` values in the [common test suite](Testing.md#common-test-suite).
 
-### Performance Optimizations
+## The Benchmark Script
 
-The Python implementation includes short-circuit optimizations for type substitution that significantly improve performance on complex tests. See [python-test-performance.md](../docs/work/python-test-performance.md) for details.
+`bin/run-benchmark-tests.sh` orchestrates benchmark runs:
+
+```bash
+bin/run-benchmark-tests.sh                      # Run all (Haskell + Java + Python)
+bin/run-benchmark-tests.sh haskell              # Run Haskell only
+bin/run-benchmark-tests.sh python               # Run Python only
+bin/run-benchmark-tests.sh java                 # Run Java only
+bin/run-benchmark-tests.sh dashboard            # Just show the dashboard
+bin/run-benchmark-tests.sh java --repeat 5      # Run Java 5 times (median + stddev)
+bin/run-benchmark-tests.sh all --repeat 3       # Run everything 3 times each
+bin/run-benchmark-tests.sh java --tag baseline  # Tag the run directory for easy reference
+```
+
+The script creates a timestamped directory under `benchmark/runs/` (with an optional tag suffix), sets `HYDRA_BENCHMARK_OUTPUT` for each language's test runner, and displays the dashboard when complete.
 
 ## See Also
 
-- [Testing](Testing.md) - Complete testing documentation
-- [Common Test Suite](Testing.md#common-test-suite) - Test suite architecture
-- [Issue #234](https://github.com/CategoricalData/hydra/issues/234) - Cross-language benchmarking proposal
+- [Testing](Testing.md) - Test suite architecture, how to run tests, and how to add new test cases
+- [Developers](Developers.md) - Environment setup and source code organization
+- [Issue #234](https://github.com/CategoricalData/hydra/issues/234) - Cross-language benchmarking design and implementation history
