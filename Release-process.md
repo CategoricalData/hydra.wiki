@@ -1,7 +1,7 @@
 All official Hydra implementations are maintained in a single repository, and their releases are synchronized, so that compatibility of different Hydra artifacts can be understood on the basis of their version numbers alone, regardless of the implementation language.
 However, this makes it very important to maintain a unified and consistent release process.
 
-As of February 2026, all three implementations (Haskell, Java, Python) are complete and pass the common test suite.
+As of February 2026, there are three complete Hydra implementations -- Hydra-Haskell, Hydra-Java, and Hydra-Python which pass the common test suite.
 
 ## Release workflow
 
@@ -11,7 +11,7 @@ Releases are currently performed from the `main` branch and involve the followin
 1. Bump the version number using `bin/bump-version.sh` (see "Version synchronization" below). This must happen before syncing so that the new version appears in all generated code, documentation, and packages.
 1. Regenerate all implementations using `bin/sync-all.sh` (see "Synchronizing all implementations" below).
 1. Run `./bin/verify-release.sh` from the repository root to confirm all implementations are consistent and passing (see "Pre-release verification" below).
-1. Update `CHANGELOG.md`.
+1. Update `CHANGELOG.md` (see "Updating the changelog" below).
 1. Commit all changes and tag the release (e.g. `git tag 0.13.0 -m '0.13.0 release' HEAD`, then `git push && git push --tags`).
 1. Publish implementation-specific code artifacts (see the Haskell, Java, and Python sections below).
 
@@ -99,6 +99,22 @@ This script checks:
 
 The script produces log files (`verify-haskell.log`, `verify-ext.log`, `verify-java.log`, `verify-python.log`) and a summary with pass/fail status. All checks must pass before proceeding with the release.
 
+## Updating the changelog
+
+Update `CHANGELOG.md` before committing and tagging the release. The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Each release entry should include:
+
+- A **version header** with the release date: `## [0.13.0] - 2026-02-27`
+- A brief **summary paragraph** describing the theme of the release.
+- A **Highlights** section with 3-4 bullet points calling out the most important changes.
+- Categorized subsections as applicable:
+  - **Breaking Changes** — API changes, renames, removed modules, minimum version bumps. Reference GitHub issue numbers with `#NNN`.
+  - **New Features** — new capabilities, grouped by area (e.g. "Either Type Support", "New Primitives"). Include all three implementations when a feature spans them.
+  - **Improvements** — enhancements to existing functionality, grouped by area (e.g. "Type System", "Code Generation", "Kernel Improvements").
+  - **Bug Fixes** — corrected behavior, with enough detail to identify the issue.
+  - **Documentation** — new or updated docs.
+
+Reference GitHub issues with `#NNN` where applicable. List changes across all implementations, not just Haskell. See previous entries in `CHANGELOG.md` for examples.
+
 ## Haskell releases
 
 We have Haskell code in two top-level directories: `hydra-haskell` and `hydra-ext`. The following are Haskell-specific release steps:
@@ -119,15 +135,32 @@ We have Java code in two top-level directories: `hydra-java` and `hydra-ext`, wi
 * Update the JavaDocs.
   * JavaDocs are automatically generated and deployed to GitHub Pages when a new tag is pushed (via the `pages.yml` GitHub Actions workflow). No manual steps are needed for JavaDoc publishing.
   * Check the updated hydra-java JavaDocs [here](https://categoricaldata.net/hydra/hydra-java/javadoc) and the updated hydra-ext JavaDocs [here](https://categoricaldata.net/hydra/hydra-ext/javadoc/) after the tag is pushed.
-* Publish `hydra-java` and `hydra-ext` to Sonatype.
-  * Add Sonatype credentials to the file `gradle.properties` in the root directory (do NOT check this file in), e.g. `sonatypeUserName=XXXyyyZZZ\nsonatypePassword=ABCDEF`.
-  * Run `./gradlew :hydra-java:publishToSonatype`.
-  * Run `./gradlew :hydra-ext:publishToSonatype`.
-  * Log in to [Nexus](https://oss.sonatype.org/index.html).
-  * Find the repository (under "Staging Repositories"), and "close".
-  * Wait for completion of the previous step, then "release". Do *not* "drop" your repository.
+* Publish `hydra-java` and `hydra-ext` to Maven Central via the [Central Portal](https://central.sonatype.com).
+  * **One-time setup:** Generate a user token at [Central Portal → Account](https://central.sonatype.com/account) and add credentials to `gradle.properties` in the root directory (do NOT check this file in):
+    ```
+    sonatypeUsername=<token-username>
+    sonatypePassword=<token-password>
+    ```
+  * **Publish both subprojects and close in a single invocation** (important — running publish and close in separate invocations will fail because the plugin loses track of the staging repository):
+    ```bash
+    ./gradlew :hydra-java:publishToSonatype :hydra-ext:publishToSonatype closeAndReleaseSonatypeStagingRepository
+    ```
+  * If you already published in separate invocations and need to close manually, you can use the staging API directly:
+    ```bash
+    # List open staging repositories
+    TOKEN=$(echo -n "<username>:<password>" | base64)
+    curl -s -H "Authorization: Bearer $TOKEN" \
+      "https://ossrh-staging-api.central.sonatype.com/manual/search/repositories"
 
-It will take a short time (a couple of minutes) for staging, and a longer time  (as little as 15 minutes, or as much as nearly an hour) for promotion, before you can find the release through [search.maven.org](https://central.sonatype.com). Hydra releases are [here](https://central.sonatype.com/search?q=net.fortytwo.hydra). You will receive email notifications for completion of staging and promotion.
+    # Close them (replace the IDs with the ones from the list)
+    curl -s -X POST -H "Authorization: Bearer $TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '{"data":{"stagedRepositoryIds":["<repo-id-1>","<repo-id-2>"],"description":"Closing for release","autoDropAfterRelease":true}}' \
+      "https://ossrh-staging-api.central.sonatype.com/service/local/staging/bulk/close"
+    ```
+  * Go to [Deployments](https://central.sonatype.com/publishing/deployments) in the Central Portal. Find the deployment(s), verify they have passed validation, then click "Publish".
+
+It will take a short time (a couple of minutes) for validation, and a longer time (as little as 15 minutes, or as much as nearly an hour) for promotion, before you can find the release through [Maven Central](https://central.sonatype.com). Hydra releases are [here](https://central.sonatype.com/search?q=net.fortytwo.hydra).
 
 ## Python releases
 
@@ -156,5 +189,5 @@ all scripts and Stack executables (including internal ones called by the sync sc
 | `update-javadoc.sh` | `bin/` | Regenerate JavaDoc HTML for `hydra-java` and `hydra-ext` |
 | `sync-haskell.sh` | `hydra-haskell/bin/` | Regenerate all Haskell artifacts in the correct order. Supports `--quick`. |
 | `sync-ext.sh` | `hydra-ext/bin/` | Regenerate ext Haskell modules and JSON exports. |
-| `sync-java.sh` | `hydra-ext/bin/` | Regenerate all Java artifacts from Haskell SOT. Supports `--quick`. |
-| `sync-python.sh` | `hydra-ext/bin/` | Regenerate all Python artifacts from Haskell SOT. Supports `--quick`. |
+| `sync-java.sh` | `hydra-ext/bin/` | Regenerate all Java artifacts from JSON SOT. Supports `--quick`. |
+| `sync-python.sh` | `hydra-ext/bin/` | Regenerate all Python artifacts from JSON SOT. Supports `--quick`. |

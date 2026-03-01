@@ -170,7 +170,7 @@ Each language has a test runner that executes the generated test suite:
 - Uses pytest framework
 - Runs: `pytest src/test/python/test_suite_runner.py` in `hydra-python/`
 - Dynamically generates pytest test functions from the test suite
-- Evaluation tests currently skipped (term reduction integration in progress)
+- Includes evaluation tests via term reduction
 
 ### Guaranteeing Parity
 
