@@ -1,6 +1,6 @@
 # Benchmarking in Hydra
 
-Hydra's benchmarking infrastructure measures and compares performance across all three language implementations (Haskell, Java, and Python) by running identical [kernel tests](Testing.md#common-test-suite) in each. It can:
+Hydra's benchmarking infrastructure measures and compares performance across all three language implementations (Haskell, Java, and Python) by running identical [kernel tests](Testing#common-test-suite) in each. It can:
 
 - **Track performance over time**: Detect regressions and measure improvements across commits
 - **Compare implementations**: Understand relative performance characteristics of Haskell, Java, and Python
@@ -9,7 +9,7 @@ Hydra's benchmarking infrastructure measures and compares performance across all
 
 ## Prerequisites
 
-Before running benchmarks, you need a working development environment for each language you want to benchmark. See the [Developers](Developers.md) guide for general setup, and [Testing](Testing.md#prerequisites) for test-specific requirements.
+Before running benchmarks, you need a working development environment for each language you want to benchmark. See the [Developers](Developers) guide for general setup, and [Testing](Testing#prerequisites) for test-specific requirements.
 
 | Language | Requirements |
 |----------|-------------|
@@ -62,11 +62,11 @@ python3 bin/benchmark-dashboard.py --dir benchmark/runs
 
 ## What Gets Timed
 
-**Kernel tests** are the benchmark target. They form a tree of `TestGroup`/`TestCase` values exercising type inference, type checking, term reduction, and other Hydra runtime logic. These are defined in the [common test suite](Testing.md#common-test-suite) and code-generated into all three languages. Haskell is the source of truth; its test groups define the rows in the dashboard.
+**Kernel tests** are the benchmark target. They form a tree of `TestGroup`/`TestCase` values exercising type inference, type checking, term reduction, and other Hydra runtime logic. These are defined in the [common test suite](Testing#common-test-suite) and code-generated into all three languages. Haskell is the source of truth; its test groups define the rows in the dashboard.
 
 **Generation tests** (which verify that generated code compiles correctly) are not benchmarked, as their timing reflects string comparison speed rather than Hydra kernel performance.
 
-For background on how the test suite is structured, see [Testing](Testing.md#kernel-tests-vs-generation-tests).
+For background on how the test suite is structured, see [Testing](Testing#kernel-tests-vs-generation-tests).
 
 ## How It Works
 
@@ -281,7 +281,7 @@ Each benchmark file follows this schema:
 }
 ```
 
-The `path` field is the cross-language join key, derived from the `TestGroup.name` values in the [common test suite](Testing.md#common-test-suite).
+The `path` field is the cross-language join key, derived from the `TestGroup.name` values in the [common test suite](Testing#common-test-suite).
 
 ## The Benchmark Script
 
@@ -302,6 +302,6 @@ The script creates a timestamped directory under `benchmark/runs/` (with an opti
 
 ## See Also
 
-- [Testing](Testing.md) - Test suite architecture, how to run tests, and how to add new test cases
-- [Developers](Developers.md) - Environment setup and source code organization
+- [Testing](Testing) - Test suite architecture, how to run tests, and how to add new test cases
+- [Developers](Developers) - Environment setup and source code organization
 - [Issue #234](https://github.com/CategoricalData/hydra/issues/234) - Cross-language benchmarking design and implementation history

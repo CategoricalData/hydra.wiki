@@ -61,4 +61,4 @@ Primitive functions (built-ins) are implemented natively in each language:
 
 ## Releases
 
-See the [Release process](Release-process.md) page for detailed instructions on releasing Hydra-Haskell, Hydra-Java, and Hydra-Python.
+See the [Release process](Release-process) page for detailed instructions on releasing Hydra-Haskell, Hydra-Java, and Hydra-Python.

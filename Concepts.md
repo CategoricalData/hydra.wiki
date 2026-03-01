@@ -273,7 +273,7 @@ Mappings are expressed as **annotations on source schemas**:
 - `@key`, `@value`: Specifies property keys and values
 
 **See also:**
-- [Property Graphs](Property-graphs.md) - Detailed mapping language, annotation format, and schemas
+- [Property Graphs](Property-graphs) - Detailed mapping language, annotation format, and schemas
 
 ### RDF and semantic web
 
@@ -324,8 +324,8 @@ The codebase follows a clear separation:
 - Python: [src/gen-main/python](https://github.com/CategoricalData/hydra/tree/main/hydra-python/src/gen-main/python)
 
 **See also:**
-- [Code organization](Code-organization.md) - src/main vs src/gen-main pattern explained
-- [Hydra developers](Developers.md) - Source organization and release process
+- [Code organization](Code-organization) - src/main vs src/gen-main pattern explained
+- [Hydra developers](Developers) - Source organization and release process
 - [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/src/implementation.md) - Detailed guide to working with the codebase
 
 ### DSLs for source definitions

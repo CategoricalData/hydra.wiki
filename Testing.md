@@ -18,9 +18,9 @@ The common test suite (`hydra.test.testSuite`) is designed to run identically in
 - Anyone debugging test failures
 
 **See also:**
-- [Test Suite Architecture](../docs/src/test-suite-architecture.md) - Detailed architecture of the test kernel and module structure
+- [Test Suite Architecture](https://github.com/CategoricalData/hydra/blob/main/docs/src/test-suite-architecture.md) - Detailed architecture of the test kernel and module structure
 - [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/src/implementation.md#the-bootstrap-process) - How tests are code-generated
-- [Concepts](Concepts.md#computation) - Understanding Flow and primitives
+- [Concepts](Concepts#computation) - Understanding Flow and primitives
 
 ## Common Test Suite
 
