@@ -363,9 +363,9 @@ def "Person" $
 ## Further reading
 
 - [LambdaGraph paper](https://bit.ly/lg-kgc2024): Formal specification and theoretical foundations
-- [Testing](https://github.com/CategoricalData/hydra/wiki/Testing): Common test suite architecture
-- [Property graphs](https://github.com/CategoricalData/hydra/wiki/Property-graphs): Property graph mappings and annotations
-- [Hydra developers](https://github.com/CategoricalData/hydra/wiki/Hydra-developers): Source code organization and development guide
+- [[Testing]]: Common test suite architecture
+- [[Property graphs]]: Property graph mappings and annotations
+- [[Developers]]: Source code organization and development guide
 - [Main README](https://github.com/CategoricalData/hydra): Project overview and use cases
 - [Demo video](https://drive.google.com/file/d/1p2R6WWc1cW02eb7O8l-4cV1htDb84Y43/view): Visual walkthrough of Hydra features
 - [Design document](https://bit.ly/hydra-design-doc): Original design rationale
