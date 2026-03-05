@@ -159,21 +159,20 @@ Constraints are tracked in the `InferenceContext` and propagated through substit
 
 ## Computation
 
-### The Flow Monad
+### Error Handling and Context
 
-Computation in Hydra is represented using the `Flow` monad:
+Computation in Hydra uses `Either (InContext OtherError) a` for error handling:
 
 ```haskell
-Flow s a  -- A computation in state s producing value a
+Either (InContext OtherError) a  -- A computation that may fail with an error in context
 ```
 
-The Flow monad provides:
-- **State management**: Tracking the current graph context
-- **Error handling**: Propagating failures through computations
-- **Logging**: Recording traces of evaluation
-- **Memoization**: Caching intermediate results
+This provides:
+- **Error handling**: Propagating failures through computations with short-circuit semantics
+- **Debug traces**: The `Context` type carries a stack of trace messages and metadata
+- **Explicit state**: Graph and Context are passed as explicit parameters, not hidden in a monad
 
-All core Hydra operations (term reduction, type inference, encoding, decoding) operate within the Flow monad.
+All core Hydra operations (term reduction, type inference, encoding, decoding) use this pattern.
 
 ### Primitives
 
@@ -219,8 +218,8 @@ Where:
 - `v1`, `v2`: Source and target value representations
 
 A coder consists of:
-- **Encoder**: `v1 → Flow s2 v2` (maps values from source to target)
-- **Decoder**: `v2 → Flow s1 v1` (maps values from target to source)
+- **Encoder**: `v1 → Context → Graph → Either (InContext OtherError) v2` (maps values from source to target)
+- **Decoder**: `v2 → Context → Graph → Either (InContext OtherError) v1` (maps values from target to source)
 
 Coders enable data transformation pipelines. For example:
 - Avro ↔ Hydra ↔ Protobuf

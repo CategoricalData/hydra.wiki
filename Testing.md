@@ -194,13 +194,13 @@ The `TestGenerator` type (defined in [Generation/Generate.hs](https://github.com
 ```haskell
 data TestGenerator a = TestGenerator {
   -- Build namespaces for a module, resolving imports and primitives
-  testGenNamespacesForModule :: Module -> Flow Graph (Namespaces a),
+  testGenNamespacesForModule :: Module -> Graph -> Either String (Namespaces a),
 
   -- Create a test codec from resolved namespaces
   testGenCreateCodec :: Namespaces a -> TestCodec,
 
   -- Generate a complete test file for a module and test group
-  testGenGenerateTestFile :: Module -> TestGroup -> Flow Graph (FilePath, String)
+  testGenGenerateTestFile :: Module -> TestGroup -> Graph -> Either String (FilePath, String)
 }
 ```
 

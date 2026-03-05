@@ -153,6 +153,21 @@ python3 bin/benchmark-dashboard.py --dir benchmark/runs --depth 2
 python3 bin/benchmark-dashboard.py --dir benchmark/runs --depth 3
 ```
 
+### Selecting a Specific Run
+
+By default, the `latest` view shows the most recent run. Use `--run` to display a specific run by directory name, tag, or substring:
+
+```bash
+# By tag
+python3 bin/benchmark-dashboard.py --run baseline
+
+# By full directory name
+python3 bin/benchmark-dashboard.py --run run_2026-02-26_063120_353_baseline
+
+# Combined with other options
+python3 bin/benchmark-dashboard.py --run baseline --depth 1 --lang java
+```
+
 ### Filtering
 
 ```bash
@@ -207,6 +222,7 @@ python3 bin/benchmark-dashboard.py history --group inference
 | `--lang LANG` | Show only one language (`haskell`, `java`, `python`) |
 | `--group GROUP` | Filter to a specific group |
 | `--depth N` | How many levels deep to display (default: 2) |
+| `--run RUN` | Show a specific run directory in latest mode (accepts exact name, tag, or substring) |
 | `--threshold N` | Highlight deltas exceeding N percent (default: 10) |
 | `--slowdown N` | Highlight times exceeding Nx Haskell's in red (default: 10) |
 | `--old RUN` | Run directory for "previous" in diff mode (default: run before `--new`) |
