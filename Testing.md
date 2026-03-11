@@ -18,8 +18,8 @@ The common test suite (`hydra.test.testSuite`) is designed to run identically in
 - Anyone debugging test failures
 
 **See also:**
-- [Test Suite Architecture](https://github.com/CategoricalData/hydra/blob/main/docs/src/test-suite-architecture.md) - Detailed architecture of the test kernel and module structure
-- [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/src/implementation.md#the-bootstrap-process) - How tests are code-generated
+- [Test Suite Architecture](https://github.com/CategoricalData/hydra/blob/main/docs/test-suite-architecture.md) - Detailed architecture of the test kernel and module structure
+- [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md#the-bootstrap-process) - How tests are code-generated
 - [Concepts](Concepts#computation) - Understanding Flow and primitives
 
 ## Common Test Suite
@@ -471,8 +471,8 @@ Run with: `pytest` in the `hydra-python/` directory
 5. **Run tests** in each language to verify
 
 **See also:**
-- [DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/src/dsl-guide.md) - Learn the testing DSL syntax (`TestGroup`, `primCase`, etc.)
-- [Developer recipes](https://github.com/CategoricalData/hydra/blob/main/docs/src/recipes/index.md) - Step-by-step guides for common tasks
+- [DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide.md) - Learn the testing DSL syntax (`TestGroup`, `primCase`, etc.)
+- [Developer recipes](https://github.com/CategoricalData/hydra/blob/main/docs/recipes/index.md) - Step-by-step guides for common tasks
 
 ### Language-Specific Tests
 

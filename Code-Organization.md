@@ -152,6 +152,6 @@ See [Hydra-Python README](https://github.com/CategoricalData/hydra/blob/main/hyd
 
 ## Related topics
 
-- [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/src/implementation.md) - Detailed implementation guide including the bootstrap process
+- [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md) - Detailed implementation guide including the bootstrap process
 - [Testing](Testing) - Common test suite and language-specific testing
 - [Concepts](Concepts) - Core concepts and design principles

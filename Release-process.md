@@ -179,7 +179,7 @@ The following are Python-specific release steps:
 
 The scripts below are the ones you directly invoke during a release. For a complete inventory of
 all scripts and Stack executables (including internal ones called by the sync scripts), see the
-[Implementation appendix](https://github.com/CategoricalData/hydra/blob/main/docs/src/implementation.md#appendix-build-scripts-and-executables).
+[Implementation appendix](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md#appendix-build-scripts-and-executables).
 
 | Script | Location | Purpose |
 |--------|----------|---------|

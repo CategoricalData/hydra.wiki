@@ -1,7 +1,7 @@
 This page is for developers of Hydra itself. See [Contributors](https://github.com/CategoricalData/hydra/graphs/contributors).
 
 **See also:**
-- [Developer Recipes](https://github.com/CategoricalData/hydra/tree/main/docs/src/recipes) - Step-by-step guides for common development tasks, including creating new Hydra implementations
+- [Developer Recipes](https://github.com/CategoricalData/hydra/tree/main/docs/recipes) - Step-by-step guides for common development tasks, including creating new Hydra implementations
 
 ## Source code organization
 

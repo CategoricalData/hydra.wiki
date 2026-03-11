@@ -45,8 +45,8 @@ Types are defined in [Hydra/Sources/Kernel/Types/Core.hs](https://github.com/Cat
 **Key insight**: In Hydra, types can themselves be represented as terms (using the "types as terms" encoding), allowing type-level computation and metaprogramming.
 
 **See also:**
-- [DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/src/dsl-guide.md) - How to construct types using the Types DSL
-- [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/src/implementation.md#type-modules) - Type module organization details
+- [DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide.md) - How to construct types using the Types DSL
+- [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md#type-modules) - Type module organization details
 
 ### Term
 
@@ -72,8 +72,8 @@ A `Term` represents data or computation. It is the fundamental value type in Hyd
 The complete definition is in the `Term` union type in [Core.hs:427](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types/Core.hs#L427).
 
 **See also:**
-- [DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/src/dsl-guide.md) - How to construct terms using the Terms DSL
-- [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/src/implementation.md#primitives) - Writing terms with primitive functions
+- [DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide.md) - How to construct terms using the Terms DSL
+- [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md#primitives) - Writing terms with primitive functions
 
 ### Element
 
@@ -282,7 +282,7 @@ Hydra also supports RDF triples and SHACL shapes, providing an alternative graph
 - **Literals vs. IRIs**: LambdaGraph's richer type system extends RDF's simple literal types
 - **Named graphs**: Hydra's modules correspond to named graphs in RDF
 
-RDF support is in [Hydra/Ext/Sources/Rdf](https://github.com/CategoricalData/hydra/tree/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Rdf).
+See [[RDF]] for details on the type-to-SHACL and term-to-RDF mappings.
 
 ## Implementation architecture
 
@@ -325,7 +325,7 @@ The codebase follows a clear separation:
 **See also:**
 - [Code organization](Code-organization) - src/main vs src/gen-main pattern explained
 - [Hydra developers](Developers) - Source organization and release process
-- [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/src/implementation.md) - Detailed guide to working with the codebase
+- [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md) - Detailed guide to working with the codebase
 
 ### DSLs for source definitions
 

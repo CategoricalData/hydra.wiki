@@ -4,10 +4,11 @@ Welcome to the Hydra wiki!
 
 - **[Main README](https://github.com/CategoricalData/hydra)** - Project overview and getting started
 - **[[Concepts]]** - Core concepts, type system, and design principles
-- **[DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/src/dsl-guide.md)** - Comprehensive guide to Hydra's domain-specific languages
-- **[Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/src/implementation.md)** - Detailed implementation guide covering type modules, DSLs, primitives, and coders
+- **[DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide.md)** - Comprehensive guide to Hydra's domain-specific languages
+- **[Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md)** - Detailed implementation guide covering type modules, DSLs, primitives, and coders
 - **[[Code organization]]** - The src/main vs src/gen-main pattern used across Hydra packages
-- **[Developer Recipes](https://github.com/CategoricalData/hydra/blob/main/docs/src/recipes/index.md)** - Step-by-step guides for common development tasks
+- **[Developer Recipes](https://github.com/CategoricalData/hydra/blob/main/docs/recipes/index.md)** - Step-by-step guides for common development tasks
+- **[[RDF]]** - RDF, SHACL, and OWL support
 - **[[Testing]]** - Common test suite and language-specific testing
 - **Wiki pages** (see sidebar) - Release process and feature documentation
 
