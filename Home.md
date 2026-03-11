@@ -8,6 +8,7 @@ Welcome to the Hydra wiki!
 - **[Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md)** - Detailed implementation guide covering type modules, DSLs, primitives, and coders
 - **[[Code organization]]** - The src/main vs src/gen-main pattern used across Hydra packages
 - **[Developer Recipes](https://github.com/CategoricalData/hydra/blob/main/docs/recipes/index.md)** - Step-by-step guides for common development tasks
+- **[[Property graphs]]** - Property graph data model, GraphSON, GQL, mapping language
 - **[[RDF]]** - RDF, SHACL, and OWL support
 - **[[Testing]]** - Common test suite and language-specific testing
 - **Wiki pages** (see sidebar) - Release process and feature documentation

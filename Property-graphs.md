@@ -1,89 +1,224 @@
 # Property graphs in Hydra
 
-Hydra traces its origins to [Algebraic Property Graphs](https://arxiv.org/abs/1909.04881) (APG), and the [Dragon](https://eng.uber.com/dragon-schema-integration-at-uber-scale) implementation of APG.
-There is significant [potential](https://www.slideshare.net/joshsh/tinkerpop-2020) to apply the APG approach to TinkerPop now that there is open-source tooling available.
+Hydra traces its origins to [Algebraic Property Graphs](https://arxiv.org/abs/1909.04881) (APG)
+and the [Dragon](https://eng.uber.com/dragon-schema-integration-at-uber-scale) implementation of APG at Uber.
+APG, like Hydra's formal model, is a hypergraph data model which generalizes property graphs
+from loosely-typed vertices and binary edges to strongly-typed vertices and hyperedges
+(i.e. edges which may have other projections apart from "out" and "in").
+This helps bridge the gap between typical record-shaped enterprise data
+(expressed in languages like SQL, Avro, or Protobuf) and graphs,
+with a minimum of domain-specific mapping.
 
-APG, like Hydra's formal model, is a hypergraph data model which generalizes property graphs from loosely-typed vertices and binary edges to strongly-typed vertices and hyperedges (i.e. edges which may have other projections apart from "out" and "in").
-This helps it bridge the gap between typical record-shaped enterprise data (expressed in languages like SQL, Avro, or Protobuf) and graphs with a minimum of domain-specific mapping.
+Hydra's property graph support includes:
+- A core data model for typed property graphs (vertices, edges, properties, schemas)
+- A mapping language for transforming record-shaped data into property graphs
+- GraphSON serialization for TinkerPop-compatible graph databases
+- A GQL (Graph Query Language) syntax model
+- Graph validation against schemas
+- Conversion from property graphs to RDF
 
-However, in order to support typical property graphs including those supported by the current version of Apache TinkerPop, we do need a mapping language; n-ary records need to be mapped down to binary edges.
-Such a mapping language is available for Hydra, and is captured in [hydra/pg/mapping](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Mapping.hs).
-The main design considerations have been that:
-* Mappings are expressed as annotations on source schemas
-* Elements in the source shall be treated as property graph elements in the target
-I.e. we avoid complicated n-to-n mappings of source types to target types, instead treating the source data as if it were already a property graph as in APG.
+## Core data model
 
-An example of these annotations in the context of an Avro schema can be seen [here](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/test/avro/aviationdemo/AirplaneInfo.avsc), and example JSON data is [here](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/test/json/aviationdemo/exampleAirplaneInfo.json).
+The property graph data model is defined in
+[Pg/Model.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Model.hs)
+and code-generated into Haskell, Java, and Python.
+The key types are parameterized by the value types for ids and properties,
+allowing the same model to be used with different concrete representations:
 
-## Annotation keys
+- **Vertex**: A labeled vertex with an id and a map of properties
+- **Edge**: A labeled edge with an id, out-vertex id, in-vertex id, and properties
+- **Element**: A union of vertex or edge
+- **Graph**: A collection of vertices and edges, indexed by id
+- **LazyGraph**: An alternative list-based representation for mapping scenarios
+  where id uniqueness may not hold initially
 
-There are several annotation keys, and their names are configurable. The default names are as follows:
-* `@label` (vertex): provides the label for the annotated element as a vertex
-* `@label` (edge): provides the label for the annotated element as an edge. The presence of other properties is used to distinguish edges from vertices if the `@label` keys are the same, as they are by default.
-* `@id` (vertex): provides a value specification (see below) for the id of the annotated element as a vertex
-* `@id` (edge): provides a value specification (see below) for the id of the annotated element as an edge
-* `@key`: provides the key for an annotated field as a property
-* `@value`: provides a value specification for an annotated field as a property
-* `@outVertex`: provides an incident vertex specification (see below) for the out-vertex of the annotated element as an edge
-* `@inVertex`: provides an incident vertex specification for the in-vertex of the annotated element as an edge
-* `@outEdge`: provides an incident edge specification for an out-edge of the annotated element as a vertex
-* `@inEdge`: provides an incident edge specification for an in-edge of the annotated element as a vertex
-* `@outVertexLabel`: provides a label for the out-vertex of an edge where this cannot be inferred
-* `@inVertexLabel`: provides a label for the in-vertex of an edge where this cannot be inferred
-* `@outEdgeLabel`: provides a label for an out-edge from a vertex
-* `@inEdgeLabel`: provides a label for an in-edge to a vertex
-* `@ignore`: specifies that an annotated field should be ignored, rather than treated as a property
+The model also defines schema types for describing graph structure:
 
-## Annotation format
+- **GraphSchema**: Vertex type and edge type definitions for a graph
+- **VertexType** / **EdgeType**: Type-level descriptions of vertices and edges, including id type and property types
+- **PropertyType**: A property's key, value type, and whether it is required
 
-### Values
+Additional types support adjacency-list views (`VertexWithAdjacentEdges`),
+hierarchical dependency tracking (`ElementTree`, `ElementTypeTree`),
+and edge direction (`Direction`: out, in, both, undirected).
 
-Vertex and edge ids are given by *patterns* like the following:
-* `${}`: the value of the annotated field
-* `${path/to/value}`: a simple path pattern, the steps of which are field names
-* `prefix[pattern]suffix`: a prefix or suffix appended to another pattern
+## Mapping language
 
-For example, if a string-valued Avro field `airportId` is annotated with `"@outVertex": "${}"`, this means that the entire value of `airportId` for a given record, like `"KSJC"`, is the out-vertex id. If the field is annotated with `"@outVertex": "airport-${}", then the out-id is `"airport-KSJC"`. If the field is annotated with `"@outVertex": "airport-${info/identifiers/icao}", then we expect there to be a field named `info` under the annotated field, whose type has a field named `identifiers`, whose type has a field named `icao`, which we use to construct the out-vertex id.
+In order to support typical property graphs -- including those supported by
+[Apache TinkerPop](https://tinkerpop.apache.org) -- n-ary records need to be mapped down
+to binary edges.
+Hydra provides an annotation-based mapping language, defined in
+[Pg/Mapping.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Mapping.hs).
+The main design considerations are:
+- Mappings are expressed as annotations on source schemas
+- Source elements are treated as property graph elements in the target
 
-The `${}` pattern produces a native Hydra term according to the source schema, which might be a string value, an integer value, or even a record or other complex term.
-The property graph schema (see below) which you supply in your application determines how these terms are converted to the appropriate data type for the application.
-When a pattern includes a prefix or suffix, the resulting term is always a string, and the terms produced by `${...}` are converted to strings in a canonical way, based on JSON serialization.
+The mapping is implemented by the property graph coder in
+[Staging/Pg/Coder.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Staging/Pg/Coder.hs).
+
+### Annotation keys
+
+Annotation keys are configurable; the default names are:
+
+| Key | Purpose |
+|-----|---------|
+| `@label` | Vertex or edge label (distinguished by context) |
+| `@id` | Value specification for vertex or edge id |
+| `@key` | Property key for an annotated field |
+| `@value` | Value specification for a property |
+| `@outVertex` / `@inVertex` | Incident vertex specifications for edges |
+| `@outEdge` / `@inEdge` | Incident edge specifications for vertices |
+| `@outVertexLabel` / `@inVertexLabel` | Label for incident vertex when it cannot be inferred |
+| `@outEdgeLabel` / `@inEdgeLabel` | Label for incident edge |
+| `@ignore` | Skip a field rather than treating it as a property |
+
+### Value patterns
+
+Vertex and edge ids are given by patterns:
+- `${}`: the value of the annotated field
+- `${path/to/value}`: a path pattern, where the steps are field names
+- `prefix[pattern]suffix`: a prefix or suffix appended to another pattern
+
+For example, if a string-valued field `airportId` is annotated with `"@outVertex": "${}"`,
+the entire value (e.g. `"KSJC"`) becomes the out-vertex id.
+With `"@outVertex": "airport-${}"`, the id becomes `"airport-KSJC"`.
+
+When a pattern includes a prefix or suffix, the result is always a string.
+Otherwise, the `${}` pattern produces a native Hydra term according to the source schema.
 
 ### Vertices and edges
 
-Any record type annotated with `@id` is taken to the the source type for a vertex or edge type.
-The TinkerPop coder looks for additional annotations (indicating incident vertices or edges) to determine whether the records of that type should be treated as vertices or edges.
-While `@id` is mandatory, `@label` may be omitted, in which case the vertex or edge label is taken from the name of the source type.
-
-### Incident vertices
-
-Incident vertex (out-vertex or in-vertex) specifications are simply value specifications for the vertex ids. If a plain path (like `${}` or `${nearestCity}`) is provided, then Hydra will resolve the path and see whether the type it resolves to is annotated as a vertex (with `@id` or `@label`). If so, then it will pick up the id and label from the annotations. If not, then it will treat the whole type as an id, and look for `@outVertexLabel` or `@inVertexLabel` as the label of the incident vertex.
-
-### Incident edges
-
-Incident edge (out-edge or in-edge) specifications are handled similarly to incident vertex specifications.
-An out-edge specification starts with a known out-vertex and parses the value specification for the in-vertex, picking up the `@id` and `@label` annotations from the source type of the vertex if they are available, or looking for `@inVertexLabel` (for an out-edge) or `@outVertexLabel` (for an in-edge) if the value resolves to an id value rather than an annotated record type.
-There is currently no specification for properties of such edges.
+Any record type annotated with `@id` is a source type for a vertex or edge.
+The coder looks for additional annotations (incident vertices or edges) to determine
+whether records should be treated as vertices or edges.
+`@label` may be omitted, in which case the label is taken from the source type name.
 
 ### Properties
 
-By default, all of the fields of a record type which are not annotated with the keys given above, are assumed to be vertex or edge properties. Similar to vertex and edge labels with respect to the `@label` annotation key, the property key is based on the name on the field unless `@key` is provided explicitly.
-For example, a field named `airportCode` might be annotated with `"@key": "icao"` to indicate that the resulting property should be called `icao`, not `airportCode`.
+By default, all fields not annotated with the keys above are treated as properties.
+The property key is based on the field name unless `@key` is provided explicitly.
+The `@value` annotation applies a value specification to a property value.
+The `@ignore` annotation causes a field to be skipped.
 
-The `@value` annotation allows the value of a field to be turned into a property value in the same way that identity-giving fields are turned into ids (using a value specification).
+### Schemas
 
-The `@ignore` annotation (with any value) tells the coder to ignore a given field, rather than treating it as a property.
+A `Schema` is a helper object that configures the mapping with:
+- Application-specific names for annotation keys
+- Coders for vertex and edge ids
+- Coders for property types and values
 
-## Schemas
+An example of mapping annotations in an Avro schema can be seen
+[here](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/test/avro/aviationdemo/AirplaneInfo.avsc),
+with corresponding JSON data
+[here](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/test/json/aviationdemo/exampleAirplaneInfo.json).
 
-A `schema`, in this limited context of property graph mappings, is a helper object which provides the following information:
-* Application-specific names for each of the annotation keys described above
-* A coder (bidirectional encoder/decoder) for vertex ids, mapping Hydra terms to and from application-specific ids
-* A coder for edge ids (analogous to vertex ids)
-* A coder for property types, mapping Hydra types to and from application-specific property types
-* A coder for property values, mapping Hydra terms to and from application-specific property values
+## GraphSON
 
-The definition of the `Schema` type can be seen in the property graph [mapping module](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Mapping.hs). The generated Haskell code is available [here](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/gen-main/haskell/Hydra/Pg/Mapping.hs), and Java code [here](https://github.com/CategoricalData/hydra/tree/main/hydra-java/src/gen-main/java/hydra/pg/mapping).
+Hydra supports [GraphSON](https://github.com/apache/tinkerpop/blob/master/docs/src/dev/io/graphson.asciidoc),
+Apache TinkerPop's JSON-based graph serialization format.
+The syntax model in
+[Pg/Graphson/Syntax.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Graphson/Syntax.hs)
+is designed to be inclusive, supporting GraphSON 4.0 as well as earlier versions.
 
+The model includes:
+- **Vertex**: Id, label, in-edges, out-edges, and properties
+- **AdjacentEdge**: Simplified edge representation for adjacency lists
+- **Value**: A union of 23+ types including primitives (boolean, byte, short, integer, long, float, double, string),
+  collections (list, set, map), and special types (bigDecimal, bigInteger, uuid, dateTime, duration, binary, null)
+- **PrimitiveTypedValue** / **CompositeTypedValue**: Typed value representations using `@type` / `@value` fields
 
+The GraphSON coder in
+[Pg/Graphson/Coder.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Graphson/Coder.hs)
+provides bidirectional encoding between GraphSON and JSON.
 
+GraphSON output is compatible with TinkerPop-based graph databases including
+Apache TinkerPop / Gremlin Server, JanusGraph, and Amazon Neptune.
+
+## GQL
+
+Hydra includes a syntax model for the ISO/IEC [GQL](https://en.wikipedia.org/wiki/Graph_Query_Language)
+(Graph Query Language) standard, defined in
+[Gql/OpenGql.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Gql/OpenGql.hs).
+This is a comprehensive model based on the ANTLR grammar, covering:
+- Data modification (INSERT, SET, REMOVE, DELETE)
+- Pattern matching queries with filtering and projection
+- Graph operations (CREATE/DROP SCHEMA, GRAPH, GRAPH TYPE)
+- Composite queries (UNION, EXCEPT, INTERSECT)
+- Expressions, operators, and function calls
+
+This is currently a syntax model only; there is no GQL execution layer.
+
+Hydra also defines a simpler, Hydra-native query model in
+[Pg/Query.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Query.hs)
+for pattern-matching queries over property graphs,
+including vertex/edge patterns, projections, and binary/unary expressions.
+
+## Validation
+
+The validation module in
+[Pg/Validation.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Validation.hs)
+provides functions for validating property graphs against schemas:
+- `validateGraph`: Validates an entire graph
+- `validateVertex` / `validateEdge`: Validates individual elements
+- `validateProperties`: Validates property types and values
+
+## Conversion to RDF
+
+Property graphs can be converted to RDF using the
+[PropertyGraphToRdf](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Tools/PropertyGraphToRdf.hs) tool:
+- Vertices become RDF subjects with an `rdf:type` triple (from the vertex label)
+- Vertex properties become property triples
+- Edges become predicate triples (the edge label becomes the predicate)
+
+Note that edge properties and edge ids are discarded in this conversion,
+as standard RDF does not support properties on edges (RDF-star would be needed for this).
+
+See [[RDF]] for more on Hydra's RDF support.
+
+## Demos
+
+### GenPG
+
+The [GenPG demo](https://github.com/CategoricalData/hydra/tree/main/hydra-ext/demos/genpg)
+provides an end-to-end pipeline from CSV data to GraphSON property graphs.
+It reads CSV files, decodes string values to typed terms,
+applies mapping specifications, and outputs GraphSON (JSONL) suitable for graph database import.
+The demo includes example datasets (sales, health) and supports an LLM-assisted workflow
+for generating custom schemas.
+See the [GenPG README](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/demos/genpg/README.md) for details.
+
+### Avro to property graphs
+
+The [Avro to property graphs demo](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Demos/AvroToPropertyGraphs.hs)
+transforms Avro-schema'd JSON data into either GraphSON property graphs or SHACL RDF,
+demonstrating Hydra's ability to target multiple graph formats from the same source.
+
+## Printing
+
+The printing module in
+[Staging/Pg/Printing.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Staging/Pg/Printing.hs)
+provides human-readable formatting:
+- Vertices: `id: (label: {key: value, ...})`
+- Edges: `id: (out-id)-[:label {properties}]->(in-id)`
+
+## Source files
+
+| Component | Source |
+|-----------|--------|
+| Core data model | [Pg/Model.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Model.hs) |
+| Mapping language | [Pg/Mapping.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Mapping.hs) |
+| GraphSON syntax | [Pg/Graphson/Syntax.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Graphson/Syntax.hs) |
+| GraphSON coder | [Pg/Graphson/Coder.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Graphson/Coder.hs) |
+| Query model | [Pg/Query.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Query.hs) |
+| Validation | [Pg/Validation.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Validation.hs) |
+| GQL syntax | [Gql/OpenGql.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Gql/OpenGql.hs) |
+| PG coder | [Staging/Pg/Coder.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Staging/Pg/Coder.hs) |
+| PG to RDF | [Tools/PropertyGraphToRdf.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Tools/PropertyGraphToRdf.hs) |
+
+## See also
+
+- [[Concepts]] - Core Hydra concepts including the LambdaGraph data model
+- [[RDF]] - RDF, SHACL, and OWL support
+- [Hydra-Ext README](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/README.md) - Complete coder reference
+- [APG paper](https://arxiv.org/abs/1909.04881) - Algebraic Property Graphs
+- [TinkerPop integration slides](https://www.slideshare.net/joshsh/tinkerpop-2020) - Applying the APG approach to TinkerPop
