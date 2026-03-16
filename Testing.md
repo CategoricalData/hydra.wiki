@@ -9,7 +9,7 @@ The common test suite (`hydra.test.testSuite`) is designed to run identically in
 **To run tests**, you need:
 - Hydra built locally (see main [README](https://github.com/CategoricalData/hydra))
 - For Haskell: Stack installed
-- For Java: JDK 17+ and Gradle
+- For Java: JDK 11+ and Gradle
 - For Python: Python 3.12+ and pytest
 
 **This guide is for:**

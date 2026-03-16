@@ -14,7 +14,7 @@ Before running benchmarks, you need a working development environment for each l
 | Language | Requirements |
 |----------|-------------|
 | Haskell | [Stack](https://docs.haskellstack.org/) installed; `hydra-haskell` builds and tests pass (`cd hydra-haskell && stack test`) |
-| Java | JDK 17+ and Gradle; tests pass (`./gradlew :hydra-java:test`) |
+| Java | JDK 11+ and Gradle; tests pass (`./gradlew :hydra-java:test`) |
 | Python | Python 3.12+ with a virtual environment at `hydra-python/.venv`; pytest installed; tests pass (`cd hydra-python && .venv/bin/python -m pytest src/test/python/test_suite_runner.py`) |
 
 You also need Python 3 available as `python3` (used by the benchmark script and dashboard).

@@ -128,7 +128,7 @@ We have Haskell code in two top-level directories: `hydra-haskell` and `hydra-ex
 
 ## Java releases
 
-Hydra-Java is a **complete Hydra implementation** that passes all tests in the common test suite. It requires Java 17 or later.
+Hydra-Java is a **complete Hydra implementation** that passes all tests in the common test suite. It requires Java 11 or later.
 
 We have Java code in two top-level directories: `hydra-java` and `hydra-ext`, with a master Gradle build in the root directory (see [build.gradle](https://github.com/CategoricalData/hydra/blob/main/build.gradle) and [settings.gradle](https://github.com/CategoricalData/hydra/blob/main/settings.gradle)). The following are Java-specific release steps:
 * Set up your Java environment as described in the [Hydra-Java README](https://github.com/CategoricalData/hydra/blob/main/hydra-java/README.md).
