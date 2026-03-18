@@ -30,20 +30,20 @@ bin/run-benchmark-tests.sh
 Run a single language:
 
 ```bash
-bin/run-benchmark-tests.sh java
+bin/run-benchmark-tests.sh --hosts java
 ```
 
 Run multiple repetitions for more stable results (reports median with standard deviation):
 
 ```bash
-bin/run-benchmark-tests.sh java --repeat 5
-bin/run-benchmark-tests.sh all --repeat 3
+bin/run-benchmark-tests.sh --hosts java --repeat 5
+bin/run-benchmark-tests.sh --hosts all --repeat 3
 ```
 
 Tag a run for easier identification later:
 
 ```bash
-bin/run-benchmark-tests.sh java --tag baseline
+bin/run-benchmark-tests.sh --hosts java --tag baseline
 ```
 
 This creates a directory like `run_2026-02-26_063120_353_baseline`.
@@ -304,14 +304,16 @@ The `path` field is the cross-language join key, derived from the `TestGroup.nam
 `bin/run-benchmark-tests.sh` orchestrates benchmark runs:
 
 ```bash
-bin/run-benchmark-tests.sh                      # Run all (Haskell + Java + Python)
-bin/run-benchmark-tests.sh haskell              # Run Haskell only
-bin/run-benchmark-tests.sh python               # Run Python only
-bin/run-benchmark-tests.sh java                 # Run Java only
-bin/run-benchmark-tests.sh dashboard            # Just show the dashboard
-bin/run-benchmark-tests.sh java --repeat 5      # Run Java 5 times (median + stddev)
-bin/run-benchmark-tests.sh all --repeat 3       # Run everything 3 times each
-bin/run-benchmark-tests.sh java --tag baseline  # Tag the run directory for easy reference
+bin/run-benchmark-tests.sh                               # Run default (Haskell + Java + Python)
+bin/run-benchmark-tests.sh --hosts haskell               # Run Haskell only
+bin/run-benchmark-tests.sh --hosts python                # Run Python only
+bin/run-benchmark-tests.sh --hosts java                  # Run Java only
+bin/run-benchmark-tests.sh --hosts all                   # Run all 7 implementations
+bin/run-benchmark-tests.sh --hosts lisp                  # Run all four Lisp dialects
+bin/run-benchmark-tests.sh dashboard                     # Just show the dashboard
+bin/run-benchmark-tests.sh --hosts java --repeat 5       # Run Java 5 times (median + stddev)
+bin/run-benchmark-tests.sh --hosts all --repeat 3        # Run everything 3 times each
+bin/run-benchmark-tests.sh --hosts java --tag baseline   # Tag the run directory for easy reference
 ```
 
 The script creates a timestamped directory under `benchmark/runs/` (with an optional tag suffix), sets `HYDRA_BENCHMARK_OUTPUT` for each language's test runner, and displays the dashboard when complete.
