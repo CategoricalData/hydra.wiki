@@ -53,6 +53,9 @@ To write source definitions, use the DSLs in [Hydra/Dsl](https://github.com/Cate
 * [Types.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/Types.hs) - Type construction DSL
 * [Terms.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/Terms.hs) - Term construction DSL
 * [Expect.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/Expect.hs) - Term decoding DSL
+* Generated DSL modules ([Hydra/Dsl](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/gen-main/haskell/Hydra/Dsl) in gen-main) - Auto-generated constructors, accessors, and updaters for all Hydra types. Also generated into Java (`hydra.dsl.*`) and Python (`hydra.dsl.*`).
+
+See the [DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide.md) for comprehensive documentation.
 
 Primitive functions (built-ins) are implemented natively in each language:
 * Haskell: [Hydra/Lib](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Lib)

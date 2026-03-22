@@ -38,6 +38,7 @@ A `Type` represents the structure and constraints of data. Hydra's type system i
 - **Application types**: Type-level application for higher-kinded types
 - **Forall types**: Universal quantification `∀α.T` (System F polymorphism)
 - **Collection types**: Lists, sets, optional values, maps
+- **Special types**: Unit (inhabited by a single value) and Void (uninhabited / bottom type)
 - **Nominal types**: Named type references
 
 Types are defined in [Hydra/Sources/Kernel/Types/Core.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types/Core.hs) and code-generated into all implementations.

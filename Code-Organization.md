@@ -76,14 +76,15 @@ Each Hydra package adapts this pattern to its language and purpose:
 The Haskell implementation serves as the **bootstrapping implementation** for the entire Hydra project.
 
 - **src/main/haskell/** contains:
-  - DSL syntax definitions (`Hydra/Dsl/`)
+  - DSL helpers and wrappers (`Hydra/Dsl/Meta/`)
   - Kernel specifications written in DSL (`Hydra/Sources/`)
   - Native primitive implementations (`Hydra/Lib/`)
   - Code generation utilities (`Hydra/Generation.hs`)
 
 - **src/gen-main/haskell/** contains:
   - Complete generated kernel implementation
-  - Generated from DSL sources via `writeHaskell`
+  - Generated DSL modules (`Hydra/Dsl/`) with constructors, accessors, and updaters for all Hydra types
+  - Generated from DSL sources via `writeHaskell` and `writeDslHaskell`
 
 See [Hydra-Haskell README](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/README.md) for details.
 
