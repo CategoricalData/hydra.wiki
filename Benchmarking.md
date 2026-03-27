@@ -1,15 +1,20 @@
 # Benchmarking in Hydra
 
-Hydra's benchmarking infrastructure measures and compares performance across all three language implementations (Haskell, Java, and Python) by running identical [kernel tests](Testing#common-test-suite) in each. It can:
+Hydra's benchmarking infrastructure measures and compares performance across language implementations
+by running identical [kernel tests](Testing#common-test-suite) in each.
+Currently benchmarking supports Haskell, Java, and Python, with Scala and Lisp support planned. It can:
 
 - **Track performance over time**: Detect regressions and measure improvements across commits
-- **Compare implementations**: Understand relative performance characteristics of Haskell, Java, and Python
+- **Compare implementations**: Understand relative performance characteristics across supported languages
 - **Identify bottlenecks**: Find expensive operations that need optimization
 - **Reduce noise**: Run multiple repetitions per language and report median timing with standard deviation
 
 ## Prerequisites
 
-Before running benchmarks, you need a working development environment for each language you want to benchmark. See the [Developers](Developers) guide for general setup, and [Testing](Testing#prerequisites) for test-specific requirements.
+Before running benchmarks, you need a working development environment
+for each language you want to benchmark.
+See the [Developers](Developers) guide for general setup,
+and [Testing](Testing#prerequisites) for test-specific requirements.
 
 | Language | Requirements |
 |----------|-------------|
@@ -19,7 +24,7 @@ Before running benchmarks, you need a working development environment for each l
 
 You also need Python 3 available as `python3` (used by the benchmark script and dashboard).
 
-## Quick Start
+## Quick start
 
 Run all benchmarks and view the dashboard:
 
@@ -60,19 +65,32 @@ The dashboard can also be invoked directly with additional options:
 python3 bin/benchmark-dashboard.py --dir benchmark/runs
 ```
 
-## What Gets Timed
+## What gets timed
 
-**Kernel tests** are the benchmark target. They form a tree of `TestGroup`/`TestCase` values exercising type inference, type checking, term reduction, and other Hydra runtime logic. These are defined in the [common test suite](Testing#common-test-suite) and code-generated into all three languages. Haskell is the source of truth; its test groups define the rows in the dashboard.
+**Kernel tests** are the benchmark target.
+They form a tree of `TestGroup`/`TestCase` values exercising type inference,
+type checking, term reduction, and other Hydra runtime logic.
+These are defined in the [common test suite](Testing#common-test-suite)
+and code-generated into all three languages.
+Haskell is the source of truth; its test groups define the rows in the dashboard.
 
-**Generation tests** (which verify that generated code compiles correctly) are not benchmarked, as their timing reflects string comparison speed rather than Hydra kernel performance.
+**Generation tests** (which verify that generated code compiles correctly) are not benchmarked,
+as their timing reflects string comparison speed rather than Hydra kernel performance.
 
 For background on how the test suite is structured, see [Testing](Testing#kernel-tests-vs-generation-tests).
 
-## How It Works
+## How it works
 
-### Group-Level Wall-Clock Timing
+### Group-level wall-clock timing
 
-The test runners measure **wall-clock time around each test group** rather than timing individual tests. When entering a group, the runner records the current time; when the last test in that group finishes, it records the time again. This avoids the resolution problem of per-test timing (where most individual tests report 0ms at the framework's timer resolution floor). Even a group of trivially fast tests produces a measurable total that is meaningful for cross-language comparison.
+The test runners measure **wall-clock time around each test group**
+rather than timing individual tests.
+When entering a group, the runner records the current time;
+when the last test in that group finishes, it records the time again.
+This avoids the resolution problem of per-test timing
+(where most individual tests report 0ms at the framework's timer resolution floor).
+Even a group of trivially fast tests produces a measurable total
+that is meaningful for cross-language comparison.
 
 Each test runner checks the `HYDRA_BENCHMARK_OUTPUT` environment variable:
 - **When unset**: the runner behaves identically to a normal test run
@@ -80,25 +98,43 @@ Each test runner checks the `HYDRA_BENCHMARK_OUTPUT` environment variable:
 
 You do not normally need to set this variable yourself; the `bin/run-benchmark-tests.sh` script handles it.
 
-### Repetitions and Aggregation
+### Repetitions and aggregation
 
-With `--repeat N`, each language's tests are run N times in separate processes. Each process is independent (no shared JVM, no warm-start effects between runs). The dashboard computes the **median** timing across repetitions for each group and reports the **standard deviation** alongside it. The median is robust to outliers from OS-level noise (CPU scheduling, filesystem cache state, background load) without needing to manually discard runs.
+With `--repeat N`, each language's tests are run N times in separate processes.
+Each process is independent (no shared JVM, no warm-start effects between runs).
+The dashboard computes the **median** timing across repetitions for each group
+and reports the **standard deviation** alongside it.
+The median is robust to outliers from OS-level noise
+(CPU scheduling, filesystem cache state, background load)
+without needing to manually discard runs.
 
-### Instrumentation by Language
+### Instrumentation by language
 
-**Haskell** (`hydra-haskell/src/test/haskell/Hydra/TestSuiteSpec.hs`): Uses HSpec `beforeAll_`/`afterAll_` hooks around each `describe` block with `Data.Time.Clock.POSIX.getPOSIXTime` for timing. Results accumulate in `IORef` maps and are written as JSON in an `afterAll_` hook.
+**Haskell** (`hydra-haskell/src/test/haskell/Hydra/TestSuiteSpec.hs`):
+Uses HSpec `beforeAll_`/`afterAll_` hooks around each `describe` block
+with `Data.Time.Clock.POSIX.getPOSIXTime` for timing.
+Results accumulate in `IORef` maps and are written as JSON in an `afterAll_` hook.
 
-**Java** (`hydra-java/src/test/java/hydra/TestSuiteRunner.java`): Inserts sentinel `DynamicTest` nodes (`000_TIMER_START`/`999_TIMER_END`) at group boundaries using `System.nanoTime()`. Results are written via a JVM shutdown hook.
+**Java** (`hydra-java/src/test/java/hydra/TestSuiteRunner.java`):
+Inserts sentinel `DynamicTest` nodes (`000_TIMER_START`/`999_TIMER_END`)
+at group boundaries using `System.nanoTime()`.
+Results are written via a JVM shutdown hook.
 
-**Python** (`hydra-python/src/test/python/hydra/test_suite_runner.py`): Inserts sentinel test functions (`000_TIMER_START`/`999_TIMER_END`) at group boundaries using `time.perf_counter_ns()`. Results are written via `atexit`.
+**Python** (`hydra-python/src/test/python/hydra/test_suite_runner.py`):
+Inserts sentinel test functions (`000_TIMER_START`/`999_TIMER_END`)
+at group boundaries using `time.perf_counter_ns()`.
+Results are written via `atexit`.
 
-## The Dashboard
+## The dashboard
 
-The dashboard reads JSON benchmark files from `benchmark/runs/` and displays results in the terminal. Columns are separated by `|` for readability.
+The dashboard reads JSON benchmark files from `benchmark/runs/`
+and displays results in the terminal.
+Columns are separated by `|` for readability.
 
-### Latest Comparison (default)
+### Latest comparison (default)
 
-Shows the most recent run for each language, side by side. Haskell is always the first column (as the source of truth for the test suite):
+Shows the most recent run for each language, side by side.
+Haskell is always the first column (as the source of truth for the test suite):
 
 ```bash
 python3 bin/benchmark-dashboard.py --dir benchmark/runs
@@ -138,7 +174,7 @@ Visual cues:
 - Times exceeding 10x the Haskell time are highlighted in **red**
 - Times faster than Haskell are highlighted in **green**
 
-### Controlling Depth
+### Controlling depth
 
 By default, subgroups are shown one level deep. Use `--depth` to control this:
 
@@ -153,9 +189,10 @@ python3 bin/benchmark-dashboard.py --dir benchmark/runs --depth 2
 python3 bin/benchmark-dashboard.py --dir benchmark/runs --depth 3
 ```
 
-### Selecting a Specific Run
+### Selecting a specific run
 
-By default, the `latest` view shows the most recent run. Use `--run` to display a specific run by directory name, tag, or substring:
+By default, the `latest` view shows the most recent run.
+Use `--run` to display a specific run by directory name, tag, or substring:
 
 ```bash
 # By tag
@@ -178,7 +215,7 @@ python3 bin/benchmark-dashboard.py --dir benchmark/runs --group rewriting
 python3 bin/benchmark-dashboard.py --dir benchmark/runs --lang java
 ```
 
-### Run Diff
+### Run diff
 
 Compare the two most recent runs for each language (useful for before/after comparisons):
 
@@ -196,9 +233,10 @@ python3 bin/benchmark-dashboard.py diff --new baseline
 
 When `--new` is provided without `--old`, the "old" run is the one immediately preceding it in chronological order.
 
-Shows previous and current times with percentage deltas. Groups exceeding the threshold (default 10%) are marked with `<-`.
+Shows previous and current times with percentage deltas.
+Groups exceeding the threshold (default 10%) are marked with `<-`.
 
-### Branch Comparison
+### Branch comparison
 
 Compare the latest run on two branches:
 
@@ -206,7 +244,7 @@ Compare the latest run on two branches:
 python3 bin/benchmark-dashboard.py compare main feature_x
 ```
 
-### Commit History
+### Commit history
 
 Show how a specific group's timing evolved across commits:
 
@@ -214,7 +252,7 @@ Show how a specific group's timing evolved across commits:
 python3 bin/benchmark-dashboard.py history --group inference
 ```
 
-### Dashboard Options
+### Dashboard options
 
 | Option | Description |
 |--------|-------------|
@@ -229,7 +267,7 @@ python3 bin/benchmark-dashboard.py history --group inference
 | `--new RUN` | Run directory for "current" in diff mode (default: latest) |
 | `--last N` | Show only N most recent runs (history mode) |
 
-## Run Log
+## Run log
 
 Benchmark results are stored in timestamped directories under `benchmark/runs/`:
 
@@ -251,13 +289,21 @@ benchmark/runs/
     python_3.json
 ```
 
-Each directory represents one benchmark session. Without `--repeat`, each language produces a single file (e.g., `haskell.json`). With `--repeat N`, each language produces N files (e.g., `haskell_1.json` through `haskell_N.json`). The dashboard automatically detects multiple files and aggregates them.
+Each directory represents one benchmark session.
+Without `--repeat`, each language produces a single file (e.g., `haskell.json`).
+With `--repeat N`, each language produces N files
+(e.g., `haskell_1.json` through `haskell_N.json`).
+The dashboard automatically detects multiple files and aggregates them.
 
-Run directories can be renamed with a tag suffix for easier tracking (e.g. renaming `run_2026-02-20_000451_332` to `run_2026-02-20_000451_332_baseline`), or tagged at creation time with `--tag`. Chronological ordering uses only the timestamp portion, so tags do not affect sort order.
+Run directories can be renamed with a tag suffix for easier tracking
+(e.g. renaming `run_2026-02-20_000451_332` to `run_2026-02-20_000451_332_baseline`),
+or tagged at creation time with `--tag`.
+Chronological ordering uses only the timestamp portion, so tags do not affect sort order.
 
-The `benchmark/runs/` directory is gitignored. It is an append-only local log; old runs can be deleted manually when no longer needed.
+The `benchmark/runs/` directory is gitignored.
+It is an append-only local log; old runs can be deleted manually when no longer needed.
 
-## JSON Output Format
+## JSON output format
 
 Each benchmark file follows this schema:
 
@@ -297,9 +343,10 @@ Each benchmark file follows this schema:
 }
 ```
 
-The `path` field is the cross-language join key, derived from the `TestGroup.name` values in the [common test suite](Testing#common-test-suite).
+The `path` field is the cross-language join key,
+derived from the `TestGroup.name` values in the [common test suite](Testing#common-test-suite).
 
-## The Benchmark Script
+## The benchmark script
 
 `bin/run-benchmark-tests.sh` orchestrates benchmark runs:
 
@@ -316,10 +363,14 @@ bin/run-benchmark-tests.sh --hosts all --repeat 3        # Run everything 3 time
 bin/run-benchmark-tests.sh --hosts java --tag baseline   # Tag the run directory for easy reference
 ```
 
-The script creates a timestamped directory under `benchmark/runs/` (with an optional tag suffix), sets `HYDRA_BENCHMARK_OUTPUT` for each language's test runner, and displays the dashboard when complete.
+The script creates a timestamped directory under `benchmark/runs/` (with an optional tag suffix),
+sets `HYDRA_BENCHMARK_OUTPUT` for each language's test runner,
+and displays the dashboard when complete.
 
-## See Also
+## See also
 
-- [Testing](Testing) - Test suite architecture, how to run tests, and how to add new test cases
+- [Testing](Testing) -
+  Test suite architecture, how to run tests, and how to add new test cases
 - [Developers](Developers) - Environment setup and source code organization
-- [Issue #234](https://github.com/CategoricalData/hydra/issues/234) - Cross-language benchmarking design and implementation history
+- [Issue #234](https://github.com/CategoricalData/hydra/issues/234) -
+  Cross-language benchmarking design and implementation history

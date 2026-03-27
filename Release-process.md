@@ -1,18 +1,29 @@
-All official Hydra implementations are maintained in a single repository, and their releases are synchronized, so that compatibility of different Hydra artifacts can be understood on the basis of their version numbers alone, regardless of the implementation language.
+All official Hydra implementations are maintained in a single repository,
+and their releases are synchronized,
+so that compatibility of different Hydra artifacts can be understood
+on the basis of their version numbers alone, regardless of the implementation language.
 However, this makes it very important to maintain a unified and consistent release process.
 
-As of February 2026, there are three complete Hydra implementations -- Hydra-Haskell, Hydra-Java, and Hydra-Python which pass the common test suite.
+As of March 2026, there are five complete Hydra implementations -- Hydra-Haskell, Hydra-Java, Hydra-Python,
+Hydra-Scala, and Hydra-Lisp -- which pass the common test suite.
+Hydra-Lisp has four dialects (Clojure, Scheme, Common Lisp, and Emacs Lisp) sharing a coder and serializer.
 
 ## Release workflow
 
 Releases are currently performed from the `main` branch and involve the following steps:
 
-1. Finalize any changes to the Hydra kernel (whose source of truth is the `Hydra/Sources/Kernel` directory in Hydra-Haskell).
-1. Bump the version number using `bin/bump-version.sh` (see "Version synchronization" below). This must happen before syncing so that the new version appears in all generated code, documentation, and packages.
+1. Finalize any changes to the Hydra kernel
+   (whose source of truth is the `Hydra/Sources/Kernel` directory in Hydra-Haskell).
+1. Bump the version number using `bin/bump-version.sh` (see "Version synchronization" below).
+   This must happen before syncing
+   so that the new version appears in all generated code, documentation, and packages.
 1. Regenerate all implementations using `bin/sync-all.sh` (see "Synchronizing all implementations" below).
-1. Run `./bin/verify-release.sh` from the repository root to confirm all implementations are consistent and passing (see "Pre-release verification" below).
+1. Run `./bin/verify-release.sh` from the repository root
+   to confirm all implementations are consistent and passing
+   (see "Pre-release verification" below).
 1. Update `CHANGELOG.md` (see "Updating the changelog" below).
-1. Commit all changes and tag the release (e.g. `git tag 0.13.0 -m '0.13.0 release' HEAD`, then `git push && git push --tags`).
+1. Commit all changes and tag the release
+   (e.g. `git tag 0.13.0 -m '0.13.0 release' HEAD`, then `git push && git push --tags`).
 1. Publish implementation-specific code artifacts (see the Haskell, Java, and Python sections below).
 
 ```bash
@@ -25,7 +36,9 @@ bin/verify-release.sh              # Pre-release verification
 
 ## Version synchronization
 
-All implementations share a single version number. The canonical version lives in the `VERSION` file at the repository root, and `bin/bump-version.sh` propagates it to all config files.
+All implementations share a single version number.
+The canonical version lives in the `VERSION` file at the repository root,
+and `bin/bump-version.sh` propagates it to all config files.
 
 ### Bumping the version
 
@@ -37,7 +50,8 @@ bin/bump-version.sh 0.13.0
 bin/bump-version.sh
 ```
 
-The script validates the version format (X.Y.Z), writes it to the `VERSION` file (if a version argument is given), and patches all of the following files:
+The script validates the version format (X.Y.Z), writes it to the `VERSION` file
+(if a version argument is given), and patches all of the following files:
 
 | File | Format |
 |------|--------|
@@ -54,7 +68,9 @@ The `./bin/verify-release.sh` script checks that all version strings match.
 
 ## Synchronizing all implementations
 
-The `bin/sync-all.sh` script regenerates every generated artifact in the Hydra repository. This is a long-running operation that runs four phases in order, stopping at the first error. Use `--quick` to skip tests during iterative development.
+The `bin/sync-all.sh` script regenerates every generated artifact in the Hydra repository.
+This is a long-running operation that runs four phases in order, stopping at the first error.
+Use `--quick` to skip tests during iterative development.
 
 **Phase 1: Generate Haskell from DSL** (in `hydra-haskell`)
 1. Generate kernel modules (`update-haskell-kernel`)
@@ -97,55 +113,101 @@ This script checks:
 4. **Python tests** — `pytest` plus `ruff check` and `ruff format --check`
 5. **JSON kernel** — verifies the exported JSON kernel round-trips correctly
 
-The script produces log files (`verify-haskell.log`, `verify-ext.log`, `verify-java.log`, `verify-python.log`) and a summary with pass/fail status. All checks must pass before proceeding with the release.
+The script produces log files
+(`verify-haskell.log`, `verify-ext.log`, `verify-java.log`, `verify-python.log`)
+and a summary with pass/fail status.
+All checks must pass before proceeding with the release.
 
 ## Updating the changelog
 
-Update `CHANGELOG.md` before committing and tagging the release. The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Each release entry should include:
+Update `CHANGELOG.md` before committing and tagging the release.
+The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+Each release entry should include:
 
 - A **version header** with the release date: `## [0.13.0] - 2026-02-27`
 - A brief **summary paragraph** describing the theme of the release.
 - A **Highlights** section with 3-4 bullet points calling out the most important changes.
 - Categorized subsections as applicable:
-  - **Breaking Changes** — API changes, renames, removed modules, minimum version bumps. Reference GitHub issue numbers with `#NNN`.
-  - **New Features** — new capabilities, grouped by area (e.g. "Either Type Support", "New Primitives"). Include all three implementations when a feature spans them.
-  - **Improvements** — enhancements to existing functionality, grouped by area (e.g. "Type System", "Code Generation", "Kernel Improvements").
+  - **Breaking Changes** — API changes, renames, removed modules, minimum version bumps.
+    Reference GitHub issue numbers with `#NNN`.
+  - **New Features** — new capabilities, grouped by area
+    (e.g. "Either Type Support", "New Primitives").
+    Include all three implementations when a feature spans them.
+  - **Improvements** — enhancements to existing functionality, grouped by area
+    (e.g. "Type System", "Code Generation", "Kernel Improvements").
   - **Bug Fixes** — corrected behavior, with enough detail to identify the issue.
   - **Documentation** — new or updated docs.
 
-Reference GitHub issues with `#NNN` where applicable. List changes across all implementations, not just Haskell. See previous entries in `CHANGELOG.md` for examples.
+Reference GitHub issues with `#NNN` where applicable.
+List changes across all implementations, not just Haskell.
+See previous entries in `CHANGELOG.md` for examples.
 
 ## Haskell releases
 
-We have Haskell code in two top-level directories: `hydra-haskell` and `hydra-ext`. The following are Haskell-specific release steps:
-* Set up your Haskell environment as described in the [Hydra-Haskell README](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/README.md).
-* Check for the latest LTS version of Stack [on Stackage](https://www.stackage.org), then bump "resolver: lts-xx.yy" in [hydra-haskell/stack.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/stack.yaml) and [hydra-ext/stack.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/stack.yaml) to this version. The next build may take some time, as a new version of GHC is downloaded and installed.
-* Update dependency versions (starting with 'base') in [hydra-haskell/package.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/package.yaml) and [hydra-ext/package.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/package.yaml) for compatibility with the new Stack LTS version, and also remove any no-longer-needed dependencies.
-* Initiate the release of hydra-haskell to Hackage (note that the Haskell code in hydra-ext is not currently published to Hackage):
+We have Haskell code in two top-level directories: `hydra-haskell` and `hydra-ext`.
+The following are Haskell-specific release steps:
+* Set up your Haskell environment as described in the
+  [Hydra-Haskell README](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/README.md).
+* Check for the latest LTS version of Stack [on Stackage](https://www.stackage.org),
+  then bump "resolver: lts-xx.yy" in
+  [hydra-haskell/stack.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/stack.yaml)
+  and [hydra-ext/stack.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/stack.yaml)
+  to this version.
+  The next build may take some time, as a new version of GHC is downloaded and installed.
+* Update dependency versions (starting with 'base') in
+  [hydra-haskell/package.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/package.yaml)
+  and [hydra-ext/package.yaml](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/package.yaml)
+  for compatibility with the new Stack LTS version,
+  and also remove any no-longer-needed dependencies.
+* Initiate the release of hydra-haskell to Hackage
+  (note that the Haskell code in hydra-ext is not currently published to Hackage):
   * Run `stack sdist`.
-  * Click the Upload link on the [Hackage page](https://hackage.haskell.org/upload), selecting the *.tar.gz which was just built. You will initially see "Documentation|Unavailable" on the published page even though the version is immediately updated; it apparently takes some time for the build to complete. You will see "Build|InstalOk" and "Documentation|Available" once it is done.
+  * Click the Upload link on the [Hackage page](https://hackage.haskell.org/upload),
+    selecting the *.tar.gz which was just built.
+    You will initially see "Documentation|Unavailable" on the published page
+    even though the version is immediately updated;
+    it apparently takes some time for the build to complete.
+    You will see "Build|InstalOk" and "Documentation|Available" once it is done.
   * Check the Hackage release [here](https://hackage.haskell.org/package/hydra) when it is ready.
 
 ## Java releases
 
-Hydra-Java is a **complete Hydra implementation** that passes all tests in the common test suite. It requires Java 11 or later.
+Hydra-Java is a **complete Hydra implementation** that passes all tests in the common test suite.
+It requires Java 11 or later.
 
-We have Java code in two top-level directories: `hydra-java` and `hydra-ext`, with a master Gradle build in the root directory (see [build.gradle](https://github.com/CategoricalData/hydra/blob/main/build.gradle) and [settings.gradle](https://github.com/CategoricalData/hydra/blob/main/settings.gradle)). The following are Java-specific release steps:
-* Set up your Java environment as described in the [Hydra-Java README](https://github.com/CategoricalData/hydra/blob/main/hydra-java/README.md).
+We have Java code in two top-level directories: `hydra-java` and `hydra-ext`,
+with a master Gradle build in the root directory
+(see [build.gradle](https://github.com/CategoricalData/hydra/blob/main/build.gradle)
+and [settings.gradle](https://github.com/CategoricalData/hydra/blob/main/settings.gradle)).
+The following are Java-specific release steps:
+* Set up your Java environment as described in the
+  [Hydra-Java README](https://github.com/CategoricalData/hydra/blob/main/hydra-java/README.md).
 * Update the JavaDocs.
-  * JavaDocs are automatically generated and deployed to GitHub Pages when a new tag is pushed (via the `pages.yml` GitHub Actions workflow). No manual steps are needed for JavaDoc publishing.
-  * Check the updated hydra-java JavaDocs [here](https://categoricaldata.net/hydra/hydra-java/javadoc) and the updated hydra-ext JavaDocs [here](https://categoricaldata.net/hydra/hydra-ext/javadoc/) after the tag is pushed.
-* Publish `hydra-java` and `hydra-ext` to Maven Central via the [Central Portal](https://central.sonatype.com).
-  * **One-time setup:** Generate a user token at [Central Portal → Account](https://central.sonatype.com/account) and add credentials to `gradle.properties` in the root directory (do NOT check this file in):
+  * JavaDocs are automatically generated and deployed to GitHub Pages when a new tag is pushed
+    (via the `pages.yml` GitHub Actions workflow).
+    No manual steps are needed for JavaDoc publishing.
+  * Check the updated hydra-java JavaDocs
+    [here](https://categoricaldata.net/hydra/hydra-java/javadoc)
+    and the updated hydra-ext JavaDocs
+    [here](https://categoricaldata.net/hydra/hydra-ext/javadoc/) after the tag is pushed.
+* Publish `hydra-java` and `hydra-ext` to Maven Central
+  via the [Central Portal](https://central.sonatype.com).
+  * **One-time setup:** Generate a user token at
+    [Central Portal - Account](https://central.sonatype.com/account)
+    and add credentials to `gradle.properties` in the root directory
+    (do NOT check this file in):
     ```
     sonatypeUsername=<token-username>
     sonatypePassword=<token-password>
     ```
-  * **Publish both subprojects and close in a single invocation** (important — running publish and close in separate invocations will fail because the plugin loses track of the staging repository):
+  * **Publish both subprojects and close in a single invocation**
+    (important -- running publish and close in separate invocations will fail
+    because the plugin loses track of the staging repository):
     ```bash
     ./gradlew :hydra-java:publishToSonatype :hydra-ext:publishToSonatype closeAndReleaseSonatypeStagingRepository
     ```
-  * If you already published in separate invocations and need to close manually, you can use the staging API directly:
+  * If you already published in separate invocations and need to close manually,
+    you can use the staging API directly:
     ```bash
     # List open staging repositories
     TOKEN=$(echo -n "<username>:<password>" | base64)
@@ -158,26 +220,39 @@ We have Java code in two top-level directories: `hydra-java` and `hydra-ext`, wi
       -d '{"data":{"stagedRepositoryIds":["<repo-id-1>","<repo-id-2>"],"description":"Closing for release","autoDropAfterRelease":true}}' \
       "https://ossrh-staging-api.central.sonatype.com/service/local/staging/bulk/close"
     ```
-  * Go to [Deployments](https://central.sonatype.com/publishing/deployments) in the Central Portal. Find the deployment(s), verify they have passed validation, then click "Publish".
+  * Go to [Deployments](https://central.sonatype.com/publishing/deployments) in the Central Portal.
+    Find the deployment(s), verify they have passed validation, then click "Publish".
 
-It will take a short time (a couple of minutes) for validation, and a longer time (as little as 15 minutes, or as much as nearly an hour) for promotion, before you can find the release through [Maven Central](https://central.sonatype.com). Hydra releases are [here](https://central.sonatype.com/search?q=net.fortytwo.hydra).
+It will take a short time (a couple of minutes) for validation,
+and a longer time (as little as 15 minutes, or as much as nearly an hour) for promotion,
+before you can find the release through [Maven Central](https://central.sonatype.com).
+Hydra releases are [here](https://central.sonatype.com/search?q=net.fortytwo.hydra).
 
 ## Python releases
 
-Hydra-Python is a **complete Hydra implementation** that passes all tests in the common test suite. It requires Python 3.12 or later and uses [uv](https://github.com/astral-sh/uv) for dependency management.
+Hydra-Python is a **complete Hydra implementation** that passes all tests in the common test suite.
+It requires Python 3.12 or later
+and uses [uv](https://github.com/astral-sh/uv) for dependency management.
 
 The following are Python-specific release steps:
 
-* Set up your Python environment as described in the [Hydra-Python README](https://github.com/CategoricalData/hydra/blob/main/hydra-python/README.md).
+* Set up your Python environment as described in the
+  [Hydra-Python README](https://github.com/CategoricalData/hydra/blob/main/hydra-python/README.md).
 * Publish to conda-forge:
-  * Hydra-Python will be distributed via [conda-forge](https://conda-forge.org) starting with the 0.13 release.
-  * The feedstock is being set up via [staged-recipes PR #30887](https://github.com/conda-forge/staged-recipes/pull/30887).
-  * Once the feedstock is established, new releases are published by updating the version and hash in the feedstock recipe, which triggers an automated build and publish to the `conda-forge` channel.
-  * Users will install with: `conda install -c conda-forge hydra` (or the equivalent `mamba`/`pixi` command).
+  * Hydra-Python will be distributed via [conda-forge](https://conda-forge.org)
+    starting with the 0.13 release.
+  * The feedstock is being set up via
+    [staged-recipes PR #30887](https://github.com/conda-forge/staged-recipes/pull/30887).
+  * Once the feedstock is established, new releases are published by updating the version and hash
+    in the feedstock recipe,
+    which triggers an automated build and publish to the `conda-forge` channel.
+  * Users will install with: `conda install -c conda-forge hydra`
+    (or the equivalent `mamba`/`pixi` command).
 
 ## Script reference
 
-The scripts below are the ones you directly invoke during a release. For a complete inventory of
+The scripts below are the ones you directly invoke during a release.
+For a complete inventory of
 all scripts and Stack executables (including internal ones called by the sync scripts), see the
 [Implementation appendix](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md#appendix-build-scripts-and-executables).
 

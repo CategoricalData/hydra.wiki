@@ -165,7 +165,8 @@ provides functions for validating property graphs against schemas:
 ## Conversion to RDF
 
 Property graphs can be converted to RDF using the
-[PropertyGraphToRdf](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Tools/PropertyGraphToRdf.hs) tool:
+[PropertyGraphToRdf](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Tools/PropertyGraphToRdf.hs)
+tool:
 - Vertices become RDF subjects with an `rdf:type` triple (from the vertex label)
 - Vertex properties become property triples
 - Edges become predicate triples (the edge label becomes the predicate)
@@ -221,4 +222,5 @@ provides human-readable formatting:
 - [[RDF]] - RDF, SHACL, and OWL support
 - [Hydra-Ext README](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/README.md) - Complete coder reference
 - [APG paper](https://arxiv.org/abs/1909.04881) - Algebraic Property Graphs
-- [TinkerPop integration slides](https://www.slideshare.net/joshsh/tinkerpop-2020) - Applying the APG approach to TinkerPop
+- [TinkerPop integration slides](https://www.slideshare.net/joshsh/tinkerpop-2020) -
+  Applying the APG approach to TinkerPop

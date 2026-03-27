@@ -1,10 +1,13 @@
-# Code Organization
+# Code organization
 
 This page describes Hydra's code organization pattern used across multiple language implementations.
 
 ## The src/main vs src/gen-main pattern
 
-Hydra uses a consistent **separation between hand-written and generated code** across its Haskell, Java, and extension packages. This architectural pattern provides clear boundaries between source specifications and generated implementations.
+Hydra uses a consistent **separation between hand-written and generated code** across its Haskell,
+Java, and extension packages.
+This architectural pattern provides clear boundaries
+between source specifications and generated implementations.
 
 ### Directory structure
 
@@ -54,8 +57,10 @@ Or in Haskell:
 
 Generated code should be regenerated whenever DSL sources change. See the specific README files for each package:
 
-- [Hydra-Haskell README](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/README.md#code-generation) - Haskell code generation
-- [Hydra-Ext README](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/README.md#code-generation) - Java and Python code generation
+- [Hydra-Haskell README](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/README.md#code-generation) -
+  Haskell code generation
+- [Hydra-Ext README](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/README.md#code-generation) -
+  Java and Python code generation
 - [Hydra-Java README](https://github.com/CategoricalData/hydra/blob/main/hydra-java/README.md) - Building Java artifacts
 
 ### Test code
@@ -153,6 +158,7 @@ See [Hydra-Python README](https://github.com/CategoricalData/hydra/blob/main/hyd
 
 ## Related topics
 
-- [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md) - Detailed implementation guide including the bootstrap process
+- [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md) -
+  Detailed implementation guide including the bootstrap process
 - [Testing](Testing) - Common test suite and language-specific testing
 - [Concepts](Concepts) - Core concepts and design principles

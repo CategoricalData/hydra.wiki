@@ -133,7 +133,8 @@ They are defined using Hydra's DSL and code-generated into all target languages.
 Several tools in hydra-ext use the RDF/SHACL coder:
 
 - **AvroWorkflows** ([AvroWorkflows.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Tools/AvroWorkflows.hs)):
-  Transforms Avro-schema'd JSON data into SHACL RDF. See the [Avro to property graphs demo](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/demos/AvroToPropertyGraphs.hs).
+  Transforms Avro-schema'd JSON data into SHACL RDF.
+  See the [Avro to property graphs demo](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/demos/AvroToPropertyGraphs.hs).
 - **OsvToRdf** ([OsvToRdf.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Tools/OsvToRdf.hs)):
   Transforms [OSV](https://osv.dev) vulnerability data to RDF.
 - **PropertyGraphToRdf** ([PropertyGraphToRdf.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Tools/PropertyGraphToRdf.hs)):

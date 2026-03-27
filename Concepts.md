@@ -1,6 +1,9 @@
 # Concepts
 
-This page introduces the core concepts and design principles of Hydra. It combines the formal model from the [LambdaGraph paper](https://bit.ly/lg-kgc2024) with practical implementation details from the codebase.
+This page introduces the core concepts and design principles of Hydra.
+It combines the formal model from the
+[LambdaGraph presentation](https://bit.ly/lg-kgc2024)
+with practical implementation details from the codebase.
 
 ## Prerequisites
 
@@ -14,19 +17,31 @@ This page introduces the core concepts and design principles of Hydra. It combin
 - Familiarity with property graphs or RDF
 - Understanding of hypergraphs
 
-**If you're new to these topics**, don't worry - this page explains Hydra's concepts from first principles. You may want to reference external resources on lambda calculus and type theory as needed.
+**If you're new to these topics**, don't worry - this page explains Hydra's concepts from first principles.
+You may want to reference external resources on lambda calculus and type theory as needed.
 
 ## Overview
 
-Hydra is built on a fundamental principle: **programs are graphs, and graphs are programs**. This is made possible through an isomorphism between labeled [hypergraphs](https://en.wikipedia.org/wiki/Hypergraph) and [typed lambda calculus](https://en.wikipedia.org/wiki/Typed_lambda_calculus), formalized in the [LambdaGraph](https://bit.ly/lg-kgc2024) data model.
+Hydra is built on a fundamental principle: **programs are graphs, and graphs are programs**.
+This is made possible through an isomorphism between labeled
+[hypergraphs](https://en.wikipedia.org/wiki/Hypergraph) and
+[typed lambda calculus](https://en.wikipedia.org/wiki/Typed_lambda_calculus),
+formalized in the [LambdaGraph](https://bit.ly/lg-kgc2024) data model.
 
-Unlike traditional graph data models which treat computation and data as separate concerns, Hydra deeply integrates them. You can embed computational elements within a graph (creating what are sometimes called *computational knowledge graphs*), and conversely, represent programs as graph structures that can be queried, transformed, and analyzed like data.
+Unlike traditional graph data models which treat computation and data as separate concerns,
+Hydra deeply integrates them.
+You can embed computational elements within a graph
+(creating what are sometimes called *computational knowledge graphs*),
+and conversely, represent programs as graph structures
+that can be queried, transformed, and analyzed like data.
 
 ## Core data structures
 
 ### Type
 
-A `Type` represents the structure and constraints of data. Hydra's type system is based on [System F](https://en.wikipedia.org/wiki/System_F) (polymorphic lambda calculus) and includes:
+A `Type` represents the structure and constraints of data.
+Hydra's type system is based on
+[System F](https://en.wikipedia.org/wiki/System_F) (polymorphic lambda calculus) and includes:
 
 - **Literal types**: Integers, floats, strings, booleans, binary
 - **Algebraic types**:
@@ -41,13 +56,19 @@ A `Type` represents the structure and constraints of data. Hydra's type system i
 - **Special types**: Unit (inhabited by a single value) and Void (uninhabited / bottom type)
 - **Nominal types**: Named type references
 
-Types are defined in [Hydra/Sources/Kernel/Types/Core.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types/Core.hs) and code-generated into all implementations.
+Types are defined in
+[Hydra/Sources/Kernel/Types/Core.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types/Core.hs)
+and code-generated into all implementations.
 
-**Key insight**: In Hydra, types can themselves be represented as terms (using the "types as terms" encoding), allowing type-level computation and metaprogramming.
+**Key insight**: In Hydra, types can themselves be represented as terms
+(using the "types as terms" encoding),
+allowing type-level computation and metaprogramming.
 
 **See also:**
-- [DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide.md) - How to construct types using the Types DSL
-- [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md#type-modules) - Type module organization details
+- [DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide.md) -
+  How to construct types using the Types DSL
+- [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md#type-modules) -
+  Type module organization details
 
 ### Term
 
@@ -70,11 +91,14 @@ A `Term` represents data or computation. It is the fundamental value type in Hyd
 - **Annotated terms**: Terms with metadata
 - **Wrapped/unwrapped terms**: Nominal type wrappers
 
-The complete definition is in the `Term` union type in [Core.hs:427](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types/Core.hs#L427).
+The complete definition is in the `Term` union type in
+[Core.hs:427](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types/Core.hs#L427).
 
 **See also:**
-- [DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide.md) - How to construct terms using the Terms DSL
-- [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md#primitives) - Writing terms with primitive functions
+- [DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide.md) -
+  How to construct terms using the Terms DSL
+- [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md#primitives) -
+  Writing terms with primitive functions
 
 ### Element
 
@@ -83,7 +107,8 @@ An `Element` is a named binding in a graph, consisting of:
 - A **term** (the data or computation)
 - Optional **metadata** (documentation, annotations)
 
-Elements are the basic units of a graph, representing definitions like type declarations, function definitions, or data instances.
+Elements are the basic units of a graph, representing definitions like type declarations,
+function definitions, or data instances.
 
 ### Graph
 
@@ -107,9 +132,13 @@ Key components:
 - **Primitives**: Built-in functions with native implementations
 - **Schema**: Every graph has an associated schema graph (which may be itself)
 
-Graphs are defined in [Hydra/Sources/Kernel/Types/Graph.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types/Graph.hs).
+Graphs are defined in
+[Hydra/Sources/Kernel/Types/Graph.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types/Graph.hs).
 
-**Relation to hypergraphs**: LambdaGraph formalizes how typed lambda terms map to hypergraphs. Each term becomes a hyperedge with typed ports. Records and tuples become hyperedges with multiple ports, not just binary edges. This is how Hydra generalizes property graphs to support n-ary relationships naturally.
+**Relation to hypergraphs**: LambdaGraph formalizes how typed lambda terms map to hypergraphs.
+Each term becomes a hyperedge with typed ports.
+Records and tuples become hyperedges with multiple ports, not just binary edges.
+This is how Hydra generalizes property graphs to support n-ary relationships naturally.
 
 ### Module
 
@@ -119,18 +148,21 @@ A `Module` is an organizational unit consisting of:
 - **Dependencies** on other modules (term-level and type-level)
 - Optional **description**
 
-Modules provide namespacing and dependency management. The Hydra kernel is organized into modules like `hydra.core`, `hydra.graph`, `hydra.coders`, etc.
+Modules provide namespacing and dependency management.
+The Hydra kernel is organized into modules like `hydra.core`, `hydra.graph`, `hydra.coders`, etc.
 
 ## Type system and inference
 
 ### System F foundation
 
-Hydra's type system is based on **System F** (second-order polymorphic lambda calculus), which extends simply-typed lambda calculus with:
+Hydra's type system is based on **System F** (second-order polymorphic lambda calculus),
+which extends simply-typed lambda calculus with:
 - **Universal quantification**: `∀α.T` allows types to be parameterized by other types
 - **Type abstraction**: `Λα.e` introduces type parameters
 - **Type application**: `e[T]` instantiates type parameters
 
-This provides the foundation for parametric polymorphism (generics), enabling code reuse while maintaining type safety.
+This provides the foundation for parametric polymorphism (generics),
+enabling code reuse while maintaining type safety.
 
 ### Type schemes and Hindley-Milner
 
@@ -142,25 +174,33 @@ For practical type inference, Hydra uses **type schemes** with **Hindley-Milner*
 - **Unification**: Type inference uses Robinson's unification algorithm
 - **Substitution**: Type variables are substituted with concrete types
 
-The inference engine is implemented in [Hydra/Sources/Kernel/Terms/Inference.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Terms/Inference.hs).
+The inference engine is implemented in
+[Hydra/Sources/Kernel/Terms/Inference.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Terms/Inference.hs).
 
-**Key feature**: Hydra supports bidirectional type inference, where type information flows both from the outside in (checking) and inside out (synthesis).
+**Key feature**: Hydra supports bidirectional type inference,
+where type information flows both from the outside in (checking) and inside out (synthesis).
 
 #### Typeclass constraint inference
 
-Hydra implements limited typeclass inference for `Eq` and `Ord` constraints. Rather than requiring manual annotations, the inference engine automatically discovers constraints from usage:
+Hydra implements limited typeclass inference for `Eq` and `Ord` constraints.
+Rather than requiring manual annotations,
+the inference engine automatically discovers constraints from usage:
 
 - **Map keys**: Using a type variable as a `Map` key generates an `Ord` constraint
 - **Set elements**: Using a type variable as a `Set` element generates an `Ord` constraint
 - **Constraint propagation**: When type variables are unified, constraints transfer to the resulting type
 
-For example, a function like `topologicalSort :: [Pair t t] -> TopSortResult t` automatically infers `Ord t` because the implementation uses `Map t` internally.
+For example, a function like `topologicalSort :: [Pair t t] -> TopSortResult t`
+automatically infers `Ord t` because the implementation uses `Map t` internally.
 
-Constraints are tracked in the `InferenceContext` and propagated through substitution in [Hydra/Sources/Kernel/Terms/Unification.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Terms/Unification.hs). The Haskell code generator emits these constraints in function signatures (e.g., `Ord t0 =>`), while other target languages handle them appropriately (Java uses `Comparable<T>` bounds).
+Constraints are tracked in the `InferenceContext` and propagated through substitution in
+[Hydra/Sources/Kernel/Terms/Unification.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Terms/Unification.hs).
+The Haskell code generator emits these constraints in function signatures (e.g., `Ord t0 =>`),
+while other target languages handle them appropriately (Java uses `Comparable<T>` bounds).
 
 ## Computation
 
-### Error Handling and Context
+### Error handling and context
 
 Computation in Hydra uses `Either (InContext OtherError) a` for error handling:
 
@@ -177,7 +217,8 @@ All core Hydra operations (term reduction, type inference, encoding, decoding) u
 
 ### Primitives
 
-**Primitives** are built-in functions with native implementations in each target language. They bridge the gap between Hydra's abstract computation model and concrete execution.
+**Primitives** are built-in functions with native implementations in each target language.
+They bridge the gap between Hydra's abstract computation model and concrete execution.
 
 Each primitive has:
 - A **name** (e.g., `hydra.lib.lists.map`)
@@ -185,23 +226,30 @@ Each primitive has:
 - **Native implementations** in Haskell, Java, Python
 
 Primitives are defined in:
-- **Type definitions**: [Hydra/Sources/Libraries.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Libraries.hs)
-- **Haskell implementation**: [Hydra/Lib](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Lib)
-- **Java implementation**: [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/hydra-java/src/main/java/hydra/lib)
-- **Python implementation**: [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/hydra-python/src/main/python/hydra/lib)
+- **Type definitions**:
+  [Hydra/Sources/Libraries.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Libraries.hs)
+- **Haskell implementation**:
+  [Hydra/Lib](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Lib)
+- **Java implementation**:
+  [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/hydra-java/src/main/java/hydra/lib)
+- **Python implementation**:
+  [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/hydra-python/src/main/python/hydra/lib)
 
-Examples include list operations (`map`, `filter`, `fold`), string operations, arithmetic, comparison, and logical operations.
+Examples include list operations (`map`, `filter`, `fold`), string operations,
+arithmetic, comparison, and logical operations.
 
 ### Reduction and evaluation
 
-**Reduction** (also called evaluation) is the process of simplifying terms to their normal forms. Hydra implements several reduction strategies:
+**Reduction** (also called evaluation) is the process of simplifying terms to their normal forms.
+Hydra implements several reduction strategies:
 
 - **Beta reduction**: `(λx.e) v → e[x := v]` (function application)
 - **Let reduction**: Substituting let-bound variables
 - **Primitive application**: Invoking native functions
 - **Eliminations**: Record projection, case analysis, tuple projection
 
-The reduction engine is in [Hydra/Sources/Kernel/Terms/Reduction.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Terms/Reduction.hs).
+The reduction engine is in
+[Hydra/Sources/Kernel/Terms/Reduction.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Terms/Reduction.hs).
 
 ## Transformations
 
@@ -227,7 +275,8 @@ Coders enable data transformation pipelines. For example:
 - JSON ↔ Hydra ↔ RDF
 - Haskell ↔ Hydra ↔ Java
 
-Coders are defined in [Hydra/Sources/Kernel/Types/Coders.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types/Coders.hs).
+Coders are defined in
+[Hydra/Sources/Kernel/Types/Coders.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types/Coders.hs).
 
 ### Adapters: type-aware transformations
 
@@ -242,13 +291,17 @@ Unlike coders, adapters can change the structure of types, not just serialize va
 - **Language mapping**: Translating between type systems with different features
 - **Data integration**: Combining data from heterogeneous sources
 
-**Symmetry**: A `SymmetricAdapter s t v` is a special case where source and target use the same state, type, and value representations.
+**Symmetry**: A `SymmetricAdapter s t v` is a special case where source and target use the same state,
+type, and value representations.
 
 ### Conformance preservation
 
-An important property of transformations in Hydra is **conformance preservation**: if a term `t` has type `T`, then encoding and decoding `t` through a coder produces a term that still conforms to the transformed type.
+An important property of transformations in Hydra is **conformance preservation**:
+if a term `t` has type `T`, then encoding and decoding `t` through a coder produces a term
+that still conforms to the transformed type.
 
-This ensures type safety is maintained across language boundaries, which is critical for heterogeneous environments like Apache TinkerPop.
+This ensures type safety is maintained across language boundaries,
+which is critical for heterogeneous environments like Apache TinkerPop.
 
 ## Property graphs and hypergraphs
 
@@ -260,11 +313,15 @@ Hydra traces its origins to **Algebraic Property Graphs** (APG), which generaliz
 - **Hypergraph**: Vertices and n-ary hyperedges with typed ports
 - **Algebraic Property Graph**: Strongly-typed hypergraph where records naturally map to hyperedges
 
-In Hydra/APG, a record type with fields maps to a hyperedge with ports. This bridges enterprise data formats (SQL, Avro, Protobuf) with graphs naturally, without artificial decomposition into binary edges.
+In Hydra/APG, a record type with fields maps to a hyperedge with ports.
+This bridges enterprise data formats (SQL, Avro, Protobuf) with graphs naturally,
+without artificial decomposition into binary edges.
 
 ### Property graph mappings
 
-For compatibility with systems like Apache TinkerPop that use binary edges, Hydra provides a **property graph mapping** language defined in [hydra/pg/mapping](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Mapping.hs).
+For compatibility with systems like Apache TinkerPop that use binary edges,
+Hydra provides a **property graph mapping** language defined in
+[hydra/pg/mapping](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Mapping.hs).
 
 Mappings are expressed as **annotations on source schemas**:
 - `@id`: Specifies vertex/edge identity
@@ -277,7 +334,8 @@ Mappings are expressed as **annotations on source schemas**:
 
 ### RDF and semantic web
 
-Hydra also supports RDF triples and SHACL shapes, providing an alternative graph representation. The relationship between LambdaGraph and RDF is formalized in the paper:
+Hydra also supports RDF triples and SHACL shapes, providing an alternative graph representation.
+The relationship between LambdaGraph and RDF is formalized in the paper:
 
 - **RDF as a special case**: RDF triples are hyperedges with three ports (subject, predicate, object)
 - **Literals vs. IRIs**: LambdaGraph's richer type system extends RDF's simple literal types
@@ -306,34 +364,48 @@ This ensures:
 The codebase follows a clear separation:
 
 **Kernel sources** (DSL-based, code-generated):
-- [Hydra/Sources/Kernel/Types](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types): Core type system
-- [Hydra/Sources/Kernel/Terms](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Terms): Term operations (inference, reduction, rewriting)
-- [Hydra/Sources/Test](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test): Common test suite
+- [Hydra/Sources/Kernel/Types](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types):
+  Core type system
+- [Hydra/Sources/Kernel/Terms](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Terms):
+  Term operations (inference, reduction, rewriting)
+- [Hydra/Sources/Test](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test):
+  Common test suite
 
 **Extended sources** (DSL-based, code-generated):
-- [Hydra/Ext/Sources](https://github.com/CategoricalData/hydra/tree/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources): Language coders, models, tools
+- [Hydra/Ext/Sources](https://github.com/CategoricalData/hydra/tree/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources):
+  Language coders, models, tools
 
 **Native implementations**:
-- [Hydra/Lib](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Lib) (Haskell primitives)
-- [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/hydra-java/src/main/java/hydra/lib) (Java primitives)
-- [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/hydra-python/src/main/python/hydra/lib) (Python primitives)
+- [Hydra/Lib](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Lib)
+  (Haskell primitives)
+- [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/hydra-java/src/main/java/hydra/lib)
+  (Java primitives)
+- [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/hydra-python/src/main/python/hydra/lib)
+  (Python primitives)
 
 **Generated code**:
-- Haskell: [src/gen-main/haskell](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/gen-main/haskell)
+- Haskell:
+  [src/gen-main/haskell](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/gen-main/haskell)
 - Java: [src/gen-main/java](https://github.com/CategoricalData/hydra/tree/main/hydra-java/src/gen-main/java)
 - Python: [src/gen-main/python](https://github.com/CategoricalData/hydra/tree/main/hydra-python/src/gen-main/python)
 
 **See also:**
-- [Code organization](Code-organization) - src/main vs src/gen-main pattern explained
-- [Hydra developers](Developers) - Source organization and release process
-- [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md) - Detailed guide to working with the codebase
+- [Code organization](Code-organization) -
+  src/main vs src/gen-main pattern explained
+- [Hydra developers](Developers) -
+  Source organization and release process
+- [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md) -
+  Detailed guide to working with the codebase
 
 ### DSLs for source definitions
 
 Writing Hydra code in the DSL uses builder functions from:
-- [Hydra/Dsl/Types.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/Types.hs): Type construction
-- [Hydra/Dsl/Terms.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/Terms.hs): Term construction
-- [Hydra/Dsl/Expect.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/Expect.hs): Term decoding
+- [Hydra/Dsl/Types.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/Types.hs):
+  Type construction
+- [Hydra/Dsl/Terms.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/Terms.hs):
+  Term construction
+- [Hydra/Dsl/Expect.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Dsl/Expect.hs):
+  Term decoding
 
 Example type definition:
 ```haskell
@@ -346,26 +418,34 @@ def "Person" $
 
 ## Key design principles
 
-1. **Graphs are programs, programs are graphs**: The fundamental isomorphism that enables computational knowledge graphs and graph-structured code
+1. **Graphs are programs, programs are graphs**: The fundamental isomorphism that enables
+   computational knowledge graphs and graph-structured code
 
-2. **Strong typing everywhere**: System F polymorphism with Hindley-Milner inference ensures type safety while enabling generic programming
+2. **Strong typing everywhere**: System F polymorphism with Hindley-Milner inference
+   ensures type safety while enabling generic programming
 
-3. **Bidirectionality**: Transformations (coders/adapters) work in both directions, enabling round-tripping
+3. **Bidirectionality**: Transformations (coders/adapters) work in both directions,
+   enabling round-tripping
 
-4. **Language parity**: The bootstrapping architecture ensures identical behavior across Haskell, Java, Python implementations
+4. **Language parity**: The bootstrapping architecture ensures identical behavior
+   across Haskell, Java, Python implementations
 
 5. **Hypergraph generalization**: N-ary records map naturally to hyperedges, avoiding artificial decomposition
 
 6. **Primitives as bridges**: Built-in functions connect abstract computation to concrete execution
 
-7. **Metadata and annotations**: Types and terms carry rich metadata for documentation, validation, and transformation hints
+7. **Metadata and annotations**: Types and terms carry rich metadata for documentation,
+   validation, and transformation hints
 
 ## Further reading
 
-- [LambdaGraph paper](https://bit.ly/lg-kgc2024): Formal specification and theoretical foundations
+- [Graphs, logic, and lambda calculus](https://bit.ly/lg-kgc2024): KGC 2024 presentation on the LambdaGraph data model
 - [[Testing]]: Common test suite architecture
 - [[Property graphs]]: Property graph mappings and annotations
 - [[Developers]]: Source code organization and development guide
 - [Main README](https://github.com/CategoricalData/hydra): Project overview and use cases
-- [Demo video](https://drive.google.com/file/d/1p2R6WWc1cW02eb7O8l-4cV1htDb84Y43/view): Visual walkthrough of Hydra features
+- [Introductory blog post](https://gdotv.com/blog/introducing-hydra/):
+  "Game changer? A first look at the Hydra project" (G.V, August 2025)
+- [Bootstrapping demo](https://www.linkedin.com/posts/joshuashinavier_graph-programming-in-any-language-hydra-activity-7436798538312851456-kvN0):
+  "Graph programming in any language" (7 min, March 2026)
 - [Design document](https://bit.ly/hydra-design-doc): Original design rationale

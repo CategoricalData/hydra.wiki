@@ -47,7 +47,8 @@ that it can be generalized to other languages in the future.
 - Avoid idioms that are deeply tied to one language's runtime (e.g., Java-specific exception hierarchies,
   Python-specific dynamic dispatch patterns) when writing kernel-level code.
 - When adding primitives, implement the same semantics across all five implementations.
-  See the [adding primitives](https://github.com/CategoricalData/hydra/blob/main/docs/recipes/adding-primitives.md) recipe.
+  See the
+  [adding primitives](https://github.com/CategoricalData/hydra/blob/main/docs/recipes/adding-primitives.md) recipe.
 
 ### Standardization and consistency
 
