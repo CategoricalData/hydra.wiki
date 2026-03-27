@@ -6,6 +6,7 @@ Welcome to the Hydra wiki!
 - **[[Concepts]]** - Core concepts, type system, and design principles
 - **[DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide.md)** - Comprehensive guide to Hydra's domain-specific languages
 - **[Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md)** - Detailed implementation guide covering type modules, DSLs, primitives, and coders
+- **[[Coding style]]** - Guiding principles and coding conventions
 - **[[Code organization]]** - The src/main vs src/gen-main pattern used across Hydra packages
 - **[Developer Recipes](https://github.com/CategoricalData/hydra/blob/main/docs/recipes/index.md)** - Step-by-step guides for common development tasks
 - **[[Property graphs]]** - Property graph data model, GraphSON, GQL, mapping language
