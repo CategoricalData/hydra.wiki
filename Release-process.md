@@ -4,9 +4,10 @@ so that compatibility of different Hydra artifacts can be understood
 on the basis of their version numbers alone, regardless of the implementation language.
 However, this makes it very important to maintain a unified and consistent release process.
 
-As of March 2026, there are five complete Hydra implementations -- Hydra-Haskell, Hydra-Java, Hydra-Python,
-Hydra-Scala, and Hydra-Lisp -- which pass the common test suite.
-Hydra-Lisp has four dialects (Clojure, Scheme, Common Lisp, and Emacs Lisp) sharing a coder and serializer.
+As of March 2026, there are seven complete Hydra bootstrapping hosts -- Hydra-Haskell, Hydra-Java,
+Hydra-Python, Hydra-Scala, Hydra-Clojure, Hydra-Common Lisp, and Hydra-Scheme -- which pass the
+common test suite. Hydra-Emacs Lisp also passes the test suite but does not yet participate
+in bootstrapping. The four Lisp dialects share a single coder and serializer.
 
 ## Release workflow
 
@@ -69,7 +70,7 @@ The `./bin/verify-release.sh` script checks that all version strings match.
 ## Synchronizing all implementations
 
 The `bin/sync-all.sh` script regenerates every generated artifact in the Hydra repository.
-This is a long-running operation that runs four phases in order, stopping at the first error.
+This is a long-running operation that runs six phases in order, stopping at the first error.
 Use `--quick` to skip tests during iterative development.
 
 **Phase 1: Generate Haskell from DSL** (in `hydra-haskell`)
@@ -94,6 +95,14 @@ Each generation step is followed by a `stack build` to ensure subsequent steps s
 **Phase 4: Synchronize Python** (in `hydra-ext`)
 - Generate all Python artifacts from JSON via `bootstrap-from-json` and run Python tests (`sync-python.sh`)
 
+**Phase 5: Synchronize Scala** (in `hydra-ext`)
+- Generate all Scala artifacts from JSON, compile, and run Scala tests (`sync-scala.sh`)
+
+**Phase 6: Synchronize Lisp** (in `hydra-ext`)
+- Generate all Lisp artifacts from JSON for Clojure, Common Lisp, Emacs Lisp, and Scheme (`sync-lisp.sh`)
+- Run tests for each dialect (skipped with `--quick`)
+- Restores portable alist-based gen-main lib files for Scheme after generation
+
 All generation steps use `-K256M -A32M` RTS flags to avoid stack overflow.
 
 The individual sync scripts can also be run separately during development. See the script reference below.
@@ -107,11 +116,13 @@ Before tagging a release, run the cross-implementation verification script from 
 ```
 
 This script checks:
-1. **Version synchronization** — all version files match (including the `VERSION` file and bootstrapping resources)
+1. **Version synchronization** — all version files match (including `VERSION`, Haskell, Java, Python, Scala, and bootstrapping resources)
 2. **Haskell tests** — `stack test` in both `hydra-haskell` and `hydra-ext`
-3. **Java tests** — `./gradlew test` from the root
+3. **Java tests** — `./gradlew test` from the root (requires Java 11+)
 4. **Python tests** — `pytest` plus `ruff check` and `ruff format --check`
-5. **JSON kernel** — verifies the exported JSON kernel round-trips correctly
+5. **Scala tests** — `sbt test`
+6. **Lisp tests** — runs `run-tests.sh` for each dialect (Clojure, Common Lisp, Emacs Lisp, Scheme)
+7. **JSON kernel** — verifies the exported JSON kernel round-trips correctly
 
 The script produces log files
 (`verify-haskell.log`, `verify-ext.log`, `verify-java.log`, `verify-python.log`)
@@ -122,25 +133,35 @@ All checks must pass before proceeding with the release.
 
 Update `CHANGELOG.md` before committing and tagging the release.
 The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+
+### Structure
+
 Each release entry should include:
 
-- A **version header** with the release date: `## [0.13.0] - 2026-02-27`
+- A **version header** with the release date: `## [0.14.0] - 2026-03-29`
 - A brief **summary paragraph** describing the theme of the release.
 - A **Highlights** section with 3-4 bullet points calling out the most important changes.
 - Categorized subsections as applicable:
-  - **Breaking Changes** — API changes, renames, removed modules, minimum version bumps.
-    Reference GitHub issue numbers with `#NNN`.
-  - **New Features** — new capabilities, grouped by area
-    (e.g. "Either Type Support", "New Primitives").
-    Include all three implementations when a feature spans them.
-  - **Improvements** — enhancements to existing functionality, grouped by area
-    (e.g. "Type System", "Code Generation", "Kernel Improvements").
+  - **New Features** — new capabilities, grouped by area.
+  - **Improvements** — enhancements to existing functionality.
   - **Bug Fixes** — corrected behavior, with enough detail to identify the issue.
   - **Documentation** — new or updated docs.
 
-Reference GitHub issues with `#NNN` where applicable.
-List changes across all implementations, not just Haskell.
-See previous entries in `CHANGELOG.md` for examples.
+### Guidelines
+
+- **Base entries on closed GitHub issues.**
+  Start by reviewing closed issues for the release.
+  Each significant issue should have a corresponding changelog entry.
+- **Always include the issue number** (`#NNN`) so entries are traceable.
+- **One line per item is usually enough.**
+  The Highlights section provides context; the subsections are a concise inventory.
+- **Don't repeat between sections.**
+  If something is in Highlights, a brief line in New Features suffices — don't re-explain.
+- **Don't list bug fixes for new features.**
+  If a feature was introduced and debugged in the same release cycle, that's just implementation.
+  Only list bugs that affect functionality present in a prior release.
+- **List changes across all implementations**, not just Haskell.
+- See previous entries in `CHANGELOG.md` for examples.
 
 ## Haskell releases
 
@@ -259,10 +280,12 @@ all scripts and Stack executables (including internal ones called by the sync sc
 | Script | Location | Purpose |
 |--------|----------|---------|
 | `bump-version.sh` | `bin/` | Bump version in `VERSION` file and propagate to all config files |
-| `sync-all.sh` | `bin/` | Run all sync scripts in order (Haskell, Ext, Java, Python). Supports `--quick`. |
-| `verify-release.sh` | `bin/` | Cross-implementation pre-release verification |
+| `sync-all.sh` | `bin/` | Run all sync scripts in order (Haskell, Ext, Java, Python, Scala, Lisp). Supports `--quick`. |
+| `verify-release.sh` | `bin/` | Cross-implementation pre-release verification (all implementations) |
 | `update-javadoc.sh` | `bin/` | Regenerate JavaDoc HTML for `hydra-java` and `hydra-ext` |
 | `sync-haskell.sh` | `hydra-haskell/bin/` | Regenerate all Haskell artifacts in the correct order. Supports `--quick`. |
 | `sync-ext.sh` | `hydra-ext/bin/` | Regenerate ext Haskell modules and JSON exports. |
 | `sync-java.sh` | `hydra-ext/bin/` | Regenerate all Java artifacts from JSON SOT. Supports `--quick`. |
 | `sync-python.sh` | `hydra-ext/bin/` | Regenerate all Python artifacts from JSON SOT. Supports `--quick`. |
+| `sync-scala.sh` | `hydra-ext/bin/` | Regenerate all Scala artifacts from JSON SOT. |
+| `sync-lisp.sh` | `hydra-ext/bin/` | Regenerate all Lisp artifacts (4 dialects) from JSON SOT. Supports `--dialects`. |

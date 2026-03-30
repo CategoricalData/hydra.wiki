@@ -17,6 +17,8 @@ It aims for mathematical precision, and does not tolerate or hide failures.
 - **Error messages must be informative.** Include context about what was being attempted and what went wrong.
   In Haskell, use `fail $ "Context: " ++ formatError err` in I/O code, and propagate
   `Either (InContext Error)` values in pure code.
+- **No post-generation patches.** Never write a script to "fix" generated code after the code
+  generation process runs. If there is a flaw in code generation, investigate and fix it at the source.
 
 ```haskell
 -- CORRECT: Fail immediately with context
