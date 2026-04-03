@@ -44,7 +44,7 @@ Even code which is specific to one host or target language should be written in 
 that it can be generalized to other languages in the future.
 
 - Take advantage of language-specific features, but always write code with an eye toward portability.
-- The Hydra kernel is code-generated into Haskell, Java, Python, Scala, and Clojure.
+- The Hydra kernel is code-generated into Haskell, Java, Python, Scala, and multiple Lisp dialects.
   Design choices in one implementation should not preclude the same logic working in another.
 - Avoid idioms that are deeply tied to one language's runtime (e.g., Java-specific exception hierarchies,
   Python-specific dynamic dispatch patterns) when writing kernel-level code.
@@ -57,11 +57,12 @@ that it can be generalized to other languages in the future.
 Writing code in a standardized way improves maintainability and extensibility.
 
 - **Definitions are always provided in alphabetical order** so it is easy to find the function you are
-  looking for. This applies to the `elements` list in module definitions and to the function
-  definitions that follow.
+  looking for. This applies to the list of definition names in module sources and to the definition
+  definition bodies which follow.
 - **Conventional names are reused across namespaces** to decrease mental load. When similar operations
-  exist in different modules, they use the same name. For example, `ns`, `define`, `module_`, and
-  `elements` appear in every source module with the same roles.
+  exist in different modules, they use the same name. For example, `ns`, `define`, and `module_`, appear in every
+  source module with the same roles. Hydra Core terms like `term`, `field`, `record`, etc. appear in many
+  different DSLs used for different purposes in the kernel. 
 - **Type-indexed modules** reinforce this consistency. Hydra's source code is organized into
   families of modules that mirror the type modules. For a given type module like `hydra.core`
   (which defines `AnnotatedTerm`, `AnnotatedType`, `Application`, etc.), there are parallel modules:
@@ -79,6 +80,11 @@ Writing code in a standardized way improves maintainability and extensibility.
   you know the function name.
 - **Import conventions are consistent** across files. The same modules are qualified the same way
   everywhere (e.g., `Lists`, `Strings`, `Core`, `Graph`). See [import conventions](#import-conventions) below.
+
+Additionally, in the Hydra kernel:
+- **Simple names only**: kernel modules have names like `hydra.core` or `hydra.show.packaging`, never
+  capitalized or camel-cased names like `hydra.someModule`. Test modules are not part of the kernel, and are
+  not subject this rule; e.g. `hydra.test.checking.algebraicTypes`.
 
 ## Coding conventions
 
