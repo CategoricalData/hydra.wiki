@@ -2,7 +2,7 @@
 
 Hydra's benchmarking infrastructure measures and compares performance across language implementations
 by running identical [kernel tests](Testing#common-test-suite) in each.
-Currently benchmarking supports Haskell, Java, and Python, with Scala and Lisp support planned. It can:
+Currently benchmarking supports Haskell, Java, Python, and all four Lisp dialects (Clojure, Common Lisp, Emacs Lisp, Scheme), with Scala support planned. It can:
 
 - **Track performance over time**: Detect regressions and measure improvements across commits
 - **Compare implementations**: Understand relative performance characteristics across supported languages

@@ -112,25 +112,25 @@ import Hydra.Sources.Libraries
 ns :: Namespace
 ns = Namespace "hydra.myModule"
 
-define :: String -> TTerm a -> TBinding a
+define :: String -> TTerm a -> TTermDefinition a
 define = definitionInNamespace ns
 
 module_ :: Module
-module_ = Module ns elements [dependencies] kernelTypesNamespaces $
+module_ = Module ns definitions [dependencies] kernelTypesNamespaces $
     Just "Description of the module."
   where
-    elements = [
+    definitions = [
       toTermDefinition alpha,
       toTermDefinition beta,
       toTermDefinition gamma]
 
-alpha :: TBinding (...)
+alpha :: TTermDefinition (...)
 alpha = define "alpha" $ ...
 
-beta :: TBinding (...)
+beta :: TTermDefinition (...)
 beta = define "beta" $ ...
 
-gamma :: TBinding (...)
+gamma :: TTermDefinition (...)
 gamma = define "gamma" $ ...
 ```
 
@@ -141,7 +141,7 @@ Definitions in the `elements` list and their corresponding implementations must 
 
 ```haskell
 -- CORRECT: Alphabetical
-elements = [
+definitions = [
   toTermDefinition compactName,
   toTermDefinition localNameOf,
   toTermDefinition namespaceOf,
@@ -149,7 +149,7 @@ elements = [
   toTermDefinition unqualifyName]
 
 -- WRONG: Arbitrary or "logical" ordering
-elements = [
+definitions = [
   toTermDefinition qualifyName,
   toTermDefinition unqualifyName,
   toTermDefinition compactName,     -- Out of place
@@ -271,13 +271,13 @@ lookupOrFail name graph = case lookupElement name graph of
 
 ```haskell
 -- WRONG: Not alphabetical
-elements = [
+definitions = [
   toTermDefinition zebra,
   toTermDefinition apple,
   toTermDefinition mango]
 
 -- CORRECT: Alphabetical
-elements = [
+definitions = [
   toTermDefinition apple,
   toTermDefinition mango,
   toTermDefinition zebra]

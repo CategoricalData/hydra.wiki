@@ -21,7 +21,7 @@ Hydra's property graph support includes:
 
 The property graph data model is defined in
 [Pg/Model.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Model.hs)
-and code-generated into Haskell, Java, and Python.
+and code-generated into Haskell, Java, Python, Scala, and Lisp.
 The key types are parameterized by the value types for ids and properties,
 allowing the same model to be used with different concrete representations:
 

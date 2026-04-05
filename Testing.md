@@ -35,7 +35,7 @@ and can interoperate in heterogeneous environments.
 The common test suite is part of Hydra's "test kernel" and is written in the Hydra DSL at
 [Hydra/Sources/Test](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test).
 Like the rest of Hydra's kernel,
-these test definitions are code-generated into Haskell, Java, and Python using Hydra's own coders.
+these test definitions are code-generated into Haskell, Java, Python, Scala, and Lisp using Hydra's own coders.
 
 ### Kernel tests vs generation tests
 
@@ -172,7 +172,7 @@ import Hydra.Generation
 writeHaskell "src/gen-test/haskell" testModules Nothing
 ```
 
-For Java and Python, use the hydra-ext package:
+For Java, Python, Scala, and Lisp, use the hydra-ext package:
 ```haskell
 import Hydra.Ext.Generation
 writeJava "../hydra-java/src/gen-test/java" testModules Nothing
@@ -514,7 +514,7 @@ Run with: `pytest` in the `hydra-python/` directory
    let allModules = mainModules ++ testModules
    writeHaskell "src/gen-test/haskell" allModules baseTestModules
 
-   # Java and Python (from hydra-ext)
+   # Java, Python, Scala, and Lisp (from hydra-ext)
    import Hydra.Ext.Generation
    import Hydra.Sources.All
    let allModules = mainModules ++ testModules

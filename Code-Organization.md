@@ -60,7 +60,7 @@ Generated code should be regenerated whenever DSL sources change. See the specif
 - [Hydra-Haskell README](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/README.md#code-generation) -
   Haskell code generation
 - [Hydra-Ext README](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/README.md#code-generation) -
-  Java and Python code generation
+  Java, Python, Scala, and Lisp code generation
 - [Hydra-Java README](https://github.com/CategoricalData/hydra/blob/main/hydra-java/README.md) - Building Java artifacts
 
 ### Test code
@@ -151,7 +151,7 @@ The Python implementation uses the same pattern as other implementations.
   - Generated via `writePython` in hydra-ext
 
 - **src/gen-test/python/** contains:
-  - Generated test suite ensuring parity with Haskell and Java
+  - Generated test suite ensuring parity with Haskell, Java, Python, Scala, and Lisp
   - Generation tests (terms generated to Python and executed)
 
 See [Hydra-Python README](https://github.com/CategoricalData/hydra/blob/main/hydra-python/README.md) for details.
