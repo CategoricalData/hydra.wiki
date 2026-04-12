@@ -11,7 +11,9 @@ organized into three top-level directories:
 
 - **`packages/`** - DSL source packages (Haskell-based)
   - `packages/hydra-haskell/` - Kernel specifications written in the Hydra DSL
-  - `packages/hydra-ext/` - Extension modules: coders, domain models, tools
+  - `packages/hydra-pg/` - Property graph models and coders
+  - `packages/hydra-rdf/` - RDF, SHACL, and OWL models
+  - `packages/hydra-ext/` - Other domain models (Go, Rust, TypeScript, etc.)
   - `packages/hydra-java/`, `packages/hydra-python/`, etc. - Build/packaging metadata
 
 - **`heads/`** - Hand-written runtime code per language
@@ -60,8 +62,8 @@ Generated code should be regenerated whenever DSL sources change. See the specif
 
 - [Hydra-Haskell README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/README.md#code-generation) -
   Haskell code generation
-- [Hydra-Ext README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/README.md#code-generation) -
-  Java, Python, Scala, and Lisp code generation
+- [Hydra-PG README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/README.md) -
+  Property graph coders and models
 - [Hydra-Java README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-java/README.md) - Building Java artifacts
 
 ### Test code
@@ -116,29 +118,32 @@ Hand-written sources live under `heads/java/` and generated code under `dist/jav
   - Core types (`hydra/core/`)
   - Graph and module structures
   - Type adapters and computational abstractions
-  - Generated via `writeJava` in packages/hydra-ext
+  - Generated via `writeJava` in heads/haskell
 
 Uses the [visitor pattern](https://garciat.com/posts/java-adt) for representing algebraic data types in Java.
 
 See [Hydra-Java README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-java/README.md) for details.
 
-### Hydra-Ext
+### Domain packages (hydra-pg, hydra-rdf, hydra-ext)
 
-The extensions package contains domain-specific coders, models, and tools.
+Extension modules are organized into three domain-specific packages:
 
-- **`packages/hydra-ext/src/main/haskell/`** contains:
-  - Language coders (`Hydra/Ext/Staging/`)
-  - Domain models and syntax definitions (`Hydra/Ext/Sources/`)
-  - Demonstration applications (`Hydra/Ext/Demos/`)
-  - Analysis utilities (`Hydra/Ext/Tools/`)
+- **`packages/hydra-pg/`** - Property graph models, coders, and related tools
+  - PG data model (`Hydra/Ext/Sources/Pg/`)
+  - GraphSON, GQL, Cypher, TinkerPop syntax models
+  - Graphviz support
 
-- **`packages/hydra-ext/src/gen-main/haskell/`** contains:
-  - Generated Haskell APIs from domain models
-  - Typed interfaces to external formats
+- **`packages/hydra-rdf/`** - RDF, SHACL, and OWL models
+  - RDF syntax model (`Hydra/Ext/Sources/Rdf/`)
+  - SHACL model and coder (`Hydra/Ext/Sources/Shacl/`)
+  - OWL 2 syntax model (`Hydra/Ext/Sources/Owl/`)
 
-- **`packages/hydra-ext/src/gen-main/java/`** (not checked in) can be generated on demand
+- **`packages/hydra-ext/`** - Other domain models
+  - Go, Rust, TypeScript syntax models
+  - Kusto, Delta, Datalog, and other miscellaneous models
 
-See [Hydra-Ext README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/README.md) for details.
+Generated code for these packages lives in `dist/*/hydra-pg/`, `dist/*/hydra-rdf/`, and `dist/*/hydra-ext/`.
+Demos are in `demos/` at the repository root.
 
 ### Hydra-Python
 
@@ -156,7 +161,7 @@ Hand-written sources live under `heads/python/` and generated code under `dist/p
   - Graph and module structures (`hydra/graph.py`, `hydra/module.py`)
   - Type inference and checking (`hydra/inference.py`, `hydra/checking.py`)
   - Term transformations (`hydra/reduction.py`, `hydra/rewriting.py`, `hydra/hoisting.py`)
-  - Generated via `writePython` in packages/hydra-ext
+  - Generated via `writePython` in heads/haskell
 
 - **`dist/python/hydra-kernel/src/test/python/`** contains:
   - Generated test suite ensuring parity with Haskell, Java, Python, Scala, and Lisp

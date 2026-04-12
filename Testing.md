@@ -172,7 +172,7 @@ import Hydra.Generation
 writeHaskell "../../dist/haskell/hydra-kernel/src/test/haskell" testModules Nothing
 ```
 
-For Java, Python, Scala, and Lisp, use the packages/hydra-ext package:
+For Java, Python, Scala, and Lisp, use heads/haskell:
 ```haskell
 import Hydra.Ext.Generation
 writeJava "../dist/java/hydra-kernel/src/test/java" testModules Nothing
@@ -368,9 +368,9 @@ Or from the repository root:
 ./gradlew test --tests "hydra.VisitorTest"
 ```
 
-**Regenerate tests** (recommended: use the sync script from packages/hydra-ext):
+**Regenerate tests** (recommended: use the sync script from heads/haskell):
 ```bash
-cd packages/hydra-ext
+cd heads/haskell
 ./bin/sync-java.sh
 ```
 
@@ -423,9 +423,9 @@ pytest src/test/python/test_grammar.py
 python src/test/python/test_summary_report.py
 ```
 
-**Regenerate tests** (recommended: use the sync script from packages/hydra-ext):
+**Regenerate tests** (recommended: use the sync script from heads/haskell):
 ```bash
-cd packages/hydra-ext
+cd heads/haskell
 ./bin/sync-python.sh
 ```
 
@@ -433,8 +433,8 @@ This will regenerate all Python code (kernel modules and tests) and run the test
 
 For manual regeneration using `bootstrap-from-json`:
 ```bash
-cd packages/hydra-ext
-stack build hydra-ext:exe:bootstrap-from-json
+cd heads/haskell
+stack build hydra-haskell:exe:bootstrap-from-json
 stack exec bootstrap-from-json -- --target python --include-coders --include-tests --include-gentests +RTS -K256M -A32M -RTS
 ```
 
@@ -517,7 +517,7 @@ Run with: `pytest` in the `packages/hydra-python/` directory
    let allModules = mainModules ++ testModules
    writeHaskell "../../dist/haskell/hydra-kernel/src/test/haskell" allModules baseTestModules
 
-   # Java, Python, Scala, and Lisp (from packages/hydra-ext)
+   # Java, Python, Scala, and Lisp (from heads/haskell)
    import Hydra.Ext.Generation
    import Hydra.Sources.All
    let allModules = mainModules ++ testModules

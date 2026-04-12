@@ -59,11 +59,11 @@ The script validates the version format (X.Y.Z), writes it to the `VERSION` file
 | `VERSION` | `0.13.0` |
 | `heads/haskell/package.yaml` | `version: 0.13.0` |
 | `packages/hydra-ext/package.yaml` | `version: 0.13.0` |
-| `packages/hydra-ext/demos/bootstrapping/resources/haskell/package.yaml` | `version: 0.13.0` |
+| `demos/bootstrapping/resources/haskell/package.yaml` | `version: 0.13.0` |
 | `build.gradle` (root) | `version = '0.13.0'` |
-| `packages/hydra-ext/demos/bootstrapping/resources/java/build.gradle` | `version = '0.13.0'` |
+| `demos/bootstrapping/resources/java/build.gradle` | `version = '0.13.0'` |
 | `heads/python/pyproject.toml` | `version = "0.13.0"` |
-| `packages/hydra-ext/demos/bootstrapping/resources/python/pyproject.toml` | `version = "0.13.0"` |
+| `demos/bootstrapping/resources/python/pyproject.toml` | `version = "0.13.0"` |
 
 The `./bin/verify-release.sh` script checks that all version strings match.
 
@@ -86,19 +86,19 @@ Use `--quick` to skip tests during iterative development.
 
 Each generation step is followed by a `stack build` to ensure subsequent steps see the updated files.
 
-**Phase 2: Synchronize Hydra-Ext** (in `packages/hydra-ext`)
+**Phase 2: Synchronize Hydra-Ext** (in `heads/haskell`)
 - Regenerate ext Haskell modules and export ext modules to JSON (`sync-ext.sh`)
 
-**Phase 3: Synchronize Java** (in `packages/hydra-ext`)
+**Phase 3: Synchronize Java** (in `heads/haskell`)
 - Generate all Java artifacts from JSON via `bootstrap-from-json` and run Java tests (`sync-java.sh`)
 
-**Phase 4: Synchronize Python** (in `packages/hydra-ext`)
+**Phase 4: Synchronize Python** (in `heads/haskell`)
 - Generate all Python artifacts from JSON via `bootstrap-from-json` and run Python tests (`sync-python.sh`)
 
-**Phase 5: Synchronize Scala** (in `packages/hydra-ext`)
+**Phase 5: Synchronize Scala** (in `heads/haskell`)
 - Generate all Scala artifacts from JSON, compile, and run Scala tests (`sync-scala.sh`)
 
-**Phase 6: Synchronize Lisp** (in `packages/hydra-ext`)
+**Phase 6: Synchronize Lisp** (in `heads/haskell`)
 - Generate all Lisp artifacts from JSON for Clojure, Common Lisp, Emacs Lisp, and Scheme (`sync-lisp.sh`)
 - Run tests for each dialect (skipped with `--quick`)
 - Restores portable alist-based gen-main lib files for Scheme after generation
@@ -117,7 +117,7 @@ Before tagging a release, run the cross-implementation verification script from 
 
 This script checks:
 1. **Version synchronization** — all version files match (including `VERSION`, Haskell, Java, Python, Scala, and bootstrapping resources)
-2. **Haskell tests** — `stack test` in both `packages/hydra-haskell` and `packages/hydra-ext`
+2. **Haskell tests** — `stack test` in `packages/hydra-haskell`
 3. **Java tests** — `./gradlew test` from the root (requires Java 11+)
 4. **Python tests** — `pytest` plus `ruff check` and `ruff format --check`
 5. **Scala tests** — `sbt test`
@@ -165,23 +165,25 @@ Each release entry should include:
 
 ## Haskell releases
 
-We have Haskell code in two directories: `packages/hydra-haskell` and `packages/hydra-ext`.
+We have Haskell code in `packages/hydra-haskell` (kernel DSL sources),
+`heads/haskell/` (runtime, code generation, and sync scripts),
+and domain packages (`packages/hydra-pg/`, `packages/hydra-rdf/`, `packages/hydra-ext/`).
 The following are Haskell-specific release steps:
 * Set up your Haskell environment as described in the
   [Hydra-Haskell README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/README.md).
 * Check for the latest LTS version of Stack [on Stackage](https://www.stackage.org),
   then bump "resolver: lts-xx.yy" in
   [hydra-haskell/stack.yaml](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/stack.yaml)
-  and [hydra-ext/stack.yaml](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/stack.yaml)
+  and [heads/haskell/stack.yaml](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/stack.yaml)
   to this version.
   The next build may take some time, as a new version of GHC is downloaded and installed.
 * Update dependency versions (starting with 'base') in
   [hydra-haskell/package.yaml](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/package.yaml)
-  and [hydra-ext/package.yaml](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/package.yaml)
+  and [heads/haskell/package.yaml](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/package.yaml)
   for compatibility with the new Stack LTS version,
   and also remove any no-longer-needed dependencies.
 * Initiate the release of packages/hydra-haskell to Hackage
-  (note that the Haskell code in packages/hydra-ext is not currently published to Hackage):
+  (note that only packages/hydra-haskell is currently published to Hackage):
   * Run `stack sdist`.
   * Click the Upload link on the [Hackage page](https://hackage.haskell.org/upload),
     selecting the *.tar.gz which was just built.
@@ -196,7 +198,7 @@ The following are Haskell-specific release steps:
 Hydra-Java is a **complete Hydra implementation** that passes all tests in the common test suite.
 It requires Java 11 or later.
 
-We have Java code in two directories: `packages/hydra-java` and `packages/hydra-ext`,
+We have Java code in `packages/hydra-java` and `heads/java/`,
 with a master Gradle build in the root directory
 (see [build.gradle](https://github.com/CategoricalData/hydra/blob/main/build.gradle)
 and [settings.gradle](https://github.com/CategoricalData/hydra/blob/main/settings.gradle)).
@@ -209,9 +211,8 @@ The following are Java-specific release steps:
     No manual steps are needed for JavaDoc publishing.
   * Check the updated hydra-java JavaDocs
     [here](https://categoricaldata.net/hydra/hydra-java/javadoc)
-    and the updated hydra-ext JavaDocs
-    [here](https://categoricaldata.net/hydra/hydra-ext/javadoc/) after the tag is pushed.
-* Publish `packages/hydra-java` and `packages/hydra-ext` to Maven Central
+    after the tag is pushed.
+* Publish `packages/hydra-java` to Maven Central
   via the [Central Portal](https://central.sonatype.com).
   * **One-time setup:** Generate a user token at
     [Central Portal - Account](https://central.sonatype.com/account)
@@ -225,7 +226,7 @@ The following are Java-specific release steps:
     (important -- running publish and close in separate invocations will fail
     because the plugin loses track of the staging repository):
     ```bash
-    ./gradlew :hydra-java:publishToSonatype :hydra-ext:publishToSonatype closeAndReleaseSonatypeStagingRepository
+    ./gradlew :hydra-java:publishToSonatype closeAndReleaseSonatypeStagingRepository
     ```
   * If you already published in separate invocations and need to close manually,
     you can use the staging API directly:
@@ -282,10 +283,10 @@ all scripts and Stack executables (including internal ones called by the sync sc
 | `bump-version.sh` | `bin/` | Bump version in `VERSION` file and propagate to all config files |
 | `sync-all.sh` | `bin/` | Run all sync scripts in order (Haskell, Ext, Java, Python, Scala, Lisp). Supports `--quick`. |
 | `verify-release.sh` | `bin/` | Cross-implementation pre-release verification (all implementations) |
-| `update-javadoc.sh` | `bin/` | Regenerate JavaDoc HTML for `packages/hydra-java` and `packages/hydra-ext` |
+| `update-javadoc.sh` | `bin/` | Regenerate JavaDoc HTML for `packages/hydra-java` |
 | `sync-haskell.sh` | `heads/haskell/bin/` | Regenerate all Haskell artifacts in the correct order. Supports `--quick`. |
-| `sync-ext.sh` | `packages/hydra-ext/bin/` | Regenerate ext Haskell modules and JSON exports. |
-| `sync-java.sh` | `packages/hydra-ext/bin/` | Regenerate all Java artifacts from JSON SOT. Supports `--quick`. |
-| `sync-python.sh` | `packages/hydra-ext/bin/` | Regenerate all Python artifacts from JSON SOT. Supports `--quick`. |
-| `sync-scala.sh` | `packages/hydra-ext/bin/` | Regenerate all Scala artifacts from JSON SOT. |
-| `sync-lisp.sh` | `packages/hydra-ext/bin/` | Regenerate all Lisp artifacts (4 dialects) from JSON SOT. Supports `--dialects`. |
+| `sync-ext.sh` | `heads/haskell/bin/` | Regenerate ext Haskell modules and JSON exports. |
+| `sync-java.sh` | `heads/haskell/bin/` | Regenerate all Java artifacts from JSON SOT. Supports `--quick`. |
+| `sync-python.sh` | `heads/haskell/bin/` | Regenerate all Python artifacts from JSON SOT. Supports `--quick`. |
+| `sync-scala.sh` | `heads/haskell/bin/` | Regenerate all Scala artifacts from JSON SOT. |
+| `sync-lisp.sh` | `heads/haskell/bin/` | Regenerate all Lisp artifacts (4 dialects) from JSON SOT. Supports `--dialects`. |

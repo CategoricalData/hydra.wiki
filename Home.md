@@ -26,4 +26,6 @@ Welcome to the Hydra wiki!
 - [Hydra-Scala](https://github.com/CategoricalData/hydra/tree/main/hydra-scala) - Scala implementation (complete)
 - [Hydra-Lisp](https://github.com/CategoricalData/hydra/tree/main/hydra-lisp) -
   Lisp implementation (complete; Clojure, Scheme, Common Lisp, Emacs Lisp)
-- [Hydra-Ext](https://github.com/CategoricalData/hydra/tree/main/hydra-ext) - Extended features (coders, models, tools)
+- [Hydra-PG](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-pg) - Property graph models and coders
+- [Hydra-RDF](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-rdf) - RDF, SHACL, and OWL models
+- [Hydra-Misc](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-ext) - Other domain models
