@@ -33,7 +33,7 @@ and can interoperate in heterogeneous environments.
 ## Common test suite
 
 The common test suite is part of Hydra's "test kernel" and is written in the Hydra DSL at
-[Hydra/Sources/Test](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test).
+[Hydra/Sources/Test](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test).
 Like the rest of Hydra's kernel,
 these test definitions are code-generated into Haskell, Java, Python, Scala, and Lisp using Hydra's own coders.
 
@@ -63,7 +63,7 @@ In other words, kernel tests exercise Hydra-as-interpreter, while generation tes
 | Instantiation | Generated test harness runs against kernel | Generated target-language code is compiled and executed |
 | Update script | `./bin/update-kernel-tests.sh` | `./bin/update-generation-tests.sh` |
 
-Both test types are generated to `src/gen-test/`
+Both test types are generated to `dist/<lang>/hydra-kernel/src/test/`
 but serve complementary purposes in ensuring Hydra's correctness across both modes of operation.
 
 ### Test categories
@@ -73,10 +73,10 @@ The common test suite currently includes:
 #### 1. **Primitive function tests**
 
 Tests for Hydra's standard library functions in
-[hydra.lib](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Libraries.hs):
+[hydra.lib](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Libraries.hs):
 
 **List primitives**
-([Test/Lib/Lists.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Lib/Lists.hs)):
+([Test/Lib/Lists.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Lib/Lists.hs)):
 - `apply`, `at`, `bind`, `concat`, `cons`, `drop`, `elem`
 - `group`, `head`, `init`, `intercalate`, `intersperse`, `last`
 - `length`, `map`, `nub`, `null`, `pure`, `replicate`, `reverse`
@@ -89,7 +89,7 @@ Example test cases:
 - `lists.reverse`: Reverse list order
 
 **String primitives**
-([Test/Lib/Strings.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Lib/Strings.hs)):
+([Test/Lib/Strings.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Lib/Strings.hs)):
 - `cat`, `cat2`, `charAt`, `fromList`, `intercalate`
 - `length`, `lines`, `null`, `splitOn`, `toList`
 - `toLower`, `toUpper`, `unlines`
@@ -102,28 +102,28 @@ Example test cases:
 #### 2. **Formatting tests**
 
 Case convention conversion tests
-([Test/Formatting.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Formatting.hs)):
+([Test/Formatting.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Formatting.hs)):
 - `lower_snake_case` ↔ `UPPER_SNAKE_CASE` ↔ `camelCase` ↔ `PascalCase`
 - Handles numbers and edge cases: `"a_hello_world_42_a42_42a_b"`
 
 #### 3. **Type inference tests**
 
 Tests for Hydra's type inference system
-([Test/Inference](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference)):
+([Test/Inference](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference)):
 
-- **[AlgebraicTypes.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/AlgebraicTypes.hs)**:
+- **[AlgebraicTypes.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/AlgebraicTypes.hs)**:
   Sum types, product types, union/record inference
-- **[NominalTypes.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/NominalTypes.hs)**:
+- **[NominalTypes.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/NominalTypes.hs)**:
   Named type definitions
-- **[Fundamentals.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/Fundamentals.hs)**:
+- **[Fundamentals.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/Fundamentals.hs)**:
   Basic inference cases
-- **[Simple.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/Simple.hs)**:
+- **[Simple.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/Simple.hs)**:
   Simple type inference
-- **[AlgorithmW.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/AlgorithmW.hs)**:
+- **[AlgorithmW.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/AlgorithmW.hs)**:
   Algorithm W implementation tests
-- **[KernelExamples.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/KernelExamples.hs)**:
+- **[KernelExamples.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/KernelExamples.hs)**:
   Real kernel code examples
-- **[Failures.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/Failures.hs)**:
+- **[Failures.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/Failures.hs)**:
   Expected failure cases
 
 ### Test case types
@@ -139,7 +139,7 @@ The common test suite supports multiple test case types:
 
 #### 1. Test Definition (DSL)
 
-Tests are defined in the Hydra DSL in `hydra-haskell/src/main/haskell/Hydra/Sources/Test/`:
+Tests are defined in the Hydra DSL in `packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/`:
 
 ```haskell
 -- Example from Test/Lib/Lists.hs
@@ -157,10 +157,10 @@ listsReverse = TestGroup "reverse" Nothing [] [
 Test definitions are generated into each target language using Hydra's coders:
 
 - **Haskell**:
-  [src/gen-test/haskell/Hydra/Test/TestSuite.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/gen-test/haskell/Hydra/Test/TestSuite.hs)
+  [dist/haskell/hydra-kernel/src/test/haskell/Hydra/Test/TestSuite.hs](https://github.com/CategoricalData/hydra/blob/main/dist/haskell/hydra-kernel/src/test/haskell/Hydra/Test/TestSuite.hs)
 - **Java**:
-  [src/gen-test/java/hydra/test/testSuite/](https://github.com/CategoricalData/hydra/tree/main/hydra-java/src/gen-test/java/hydra/test/testSuite)
-- **Python**: Generated to `hydra-python/src/gen-test/python/hydra/test/`
+  [dist/java/hydra-kernel/src/test/java/hydra/test/testSuite/](https://github.com/CategoricalData/hydra/tree/main/dist/java/hydra-kernel/src/test/java/hydra/test/testSuite)
+- **Python**: Generated to `dist/python/hydra-kernel/src/test/python/hydra/test/`
 
 **Kernel test generation** using convenience scripts:
 ```bash
@@ -169,14 +169,14 @@ Test definitions are generated into each target language using Hydra's coders:
 
 # Or manually in GHCi
 import Hydra.Generation
-writeHaskell "src/gen-test/haskell" testModules Nothing
+writeHaskell "../../dist/haskell/hydra-kernel/src/test/haskell" testModules Nothing
 ```
 
-For Java, Python, Scala, and Lisp, use the hydra-ext package:
+For Java, Python, Scala, and Lisp, use the packages/hydra-ext package:
 ```haskell
 import Hydra.Ext.Generation
-writeJava "../hydra-java/src/gen-test/java" testModules Nothing
-writePython "../hydra-python/src/gen-test/python" testModules Nothing
+writeJava "../dist/java/hydra-kernel/src/test/java" testModules Nothing
+writePython "../dist/python/hydra-kernel/src/test/python" testModules Nothing
 ```
 
 **Generation test creation** (language-specific):
@@ -192,21 +192,21 @@ See [Test Generation Architecture](#test-generation-architecture) below for deta
 Each language has a test runner that executes the generated test suite:
 
 **Haskell**
-([TestSuiteSpec.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/test/haskell/Hydra/TestSuiteSpec.hs)):
+([TestSuiteSpec.hs](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/src/test/haskell/Hydra/TestSuiteSpec.hs)):
 - Uses HSpec framework
-- Runs: `stack test` in `hydra-haskell/`
+- Runs: `stack test` in `packages/hydra-haskell/`
 - Interactive: `stack ghci hydra:lib hydra:hydra-test` then `Test.Hspec.hspec Hydra.TestSuiteSpec.spec`
 
 **Java**
-([TestSuiteRunner.java](https://github.com/CategoricalData/hydra/blob/main/hydra-java/src/test/java/hydra/TestSuiteRunner.java)):
+([TestSuiteRunner.java](https://github.com/CategoricalData/hydra/blob/main/heads/java/src/test/java/hydra/TestSuiteRunner.java)):
 - Uses JUnit 5 with parameterized tests
 - Runs: `./gradlew test` from root directory
 - Executes evaluation tests via term reduction
 
 **Python**
-([test_suite_runner.py](https://github.com/CategoricalData/hydra/blob/main/hydra-python/src/test/python/test_suite_runner.py)):
+([test_suite_runner.py](https://github.com/CategoricalData/hydra/blob/main/heads/python/src/test/python/test_suite_runner.py)):
 - Uses pytest framework
-- Runs: `pytest src/test/python/test_suite_runner.py` in `hydra-python/`
+- Runs: `pytest src/test/python/test_suite_runner.py` in `packages/hydra-python/`
 - Dynamically generates pytest test functions from the test suite
 - Includes evaluation tests via term reduction
 
@@ -232,7 +232,7 @@ with language-specific implementations plugging in via the `TestGenerator` abstr
 ### TestGenerator abstraction
 
 The `TestGenerator` type (defined in
-[Generation/Generate.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Staging/Testing/Generation/Generate.hs))
+[Generation/Generate.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Staging/Testing/Generation/Generate.hs))
 parameterizes over namespace types:
 
 ```haskell
@@ -253,7 +253,7 @@ data TestGenerator a = TestGenerator {
 Each language provides a `TestGenerator` implementation:
 
 **Haskell**
-([HaskellCodec.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Staging/Testing/Generation/HaskellCodec.hs)):
+([HaskellCodec.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Staging/Testing/Generation/HaskellCodec.hs)):
 ```haskell
 haskellTestGenerator :: TestGenerator H.ModuleName
 haskellTestGenerator = TestGenerator {
@@ -302,12 +302,12 @@ see the language-specific READMEs linked below.
 
 ### Haskell
 
-See [Hydra-Haskell README](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell#test)
+See [Hydra-Haskell README](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-haskell#test)
 for full setup instructions.
 
 **Run all tests** (kernel tests + generation tests + language-specific tests):
 ```bash
-cd hydra-haskell
+cd packages/hydra-haskell
 stack test
 ```
 
@@ -337,23 +337,24 @@ stack test
 
 **Test directory structure:**
 ```
-hydra-haskell/
+heads/haskell/
 ├── src/test/haskell/           # Hand-written test infrastructure
 │   ├── Spec.hs                 # Entry point (hspec-discover)
 │   └── Hydra/TestSuiteSpec.hs  # Kernel test runner
-├── src/gen-test/haskell/       # Generated tests
+dist/haskell/hydra-kernel/
+├── src/test/haskell/           # Generated tests
 │   ├── Hydra/Test/             # Kernel test data (TestGroup structures)
 │   └── Generation/             # Generation tests (executable specs)
 ```
 
 ### Java
 
-See [Hydra-Java README](https://github.com/CategoricalData/hydra/tree/main/hydra-java#testing)
+See [Hydra-Java README](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-java#testing)
 for full setup instructions.
 
 **Run all tests** (kernel tests + generation tests + Java-specific tests):
 ```bash
-cd hydra-java
+cd packages/hydra-java
 ./gradlew test
 ```
 
@@ -367,9 +368,9 @@ Or from the repository root:
 ./gradlew test --tests "hydra.VisitorTest"
 ```
 
-**Regenerate tests** (recommended: use the sync script from hydra-ext):
+**Regenerate tests** (recommended: use the sync script from packages/hydra-ext):
 ```bash
-cd hydra-ext
+cd packages/hydra-ext
 ./bin/sync-java.sh
 ```
 
@@ -377,27 +378,28 @@ This will regenerate all Java code (kernel modules, eval libs, and tests)
 and run the test suite.
 
 For manual generation, see the
-[Hydra-Java README](https://github.com/CategoricalData/hydra/tree/main/hydra-java#generate-java-code).
+[Hydra-Java README](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-java#generate-java-code).
 
 **Test directory structure:**
 ```
-hydra-java/
+heads/java/
 ├── src/test/java/              # Hand-written test infrastructure
 │   ├── hydra/TestSuiteRunner.java  # Kernel test runner (JUnit 5)
 │   └── hydra/VisitorTest.java      # Java-specific tests
-├── src/gen-test/java/          # Generated tests
+dist/java/hydra-kernel/
+├── src/test/java/              # Generated tests
 │   ├── hydra/test/             # Kernel test data (TestGroup structures)
 │   └── generation/             # Generation tests (executable JUnit tests)
 ```
 
 ### Python
 
-See [Hydra-Python README](https://github.com/CategoricalData/hydra/tree/main/hydra-python#testing)
+See [Hydra-Python README](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-python#testing)
 for full setup instructions.
 
 **Run all tests** (kernel tests + Python-specific tests):
 ```bash
-cd hydra-python
+cd packages/hydra-python
 pytest
 ```
 
@@ -408,7 +410,7 @@ pytest src/test/python/test_suite_runner.py
 
 **Run generation tests** (tests generated code correctness):
 ```bash
-pytest src/gen-test/python/generation/
+pytest ../../dist/python/hydra-kernel/src/test/python/generation/
 ```
 
 **Run a specific test file:**
@@ -421,9 +423,9 @@ pytest src/test/python/test_grammar.py
 python src/test/python/test_summary_report.py
 ```
 
-**Regenerate tests** (recommended: use the sync script from hydra-ext):
+**Regenerate tests** (recommended: use the sync script from packages/hydra-ext):
 ```bash
-cd hydra-ext
+cd packages/hydra-ext
 ./bin/sync-python.sh
 ```
 
@@ -431,7 +433,7 @@ This will regenerate all Python code (kernel modules and tests) and run the test
 
 For manual regeneration using `bootstrap-from-json`:
 ```bash
-cd hydra-ext
+cd packages/hydra-ext
 stack build hydra-ext:exe:bootstrap-from-json
 stack exec bootstrap-from-json -- --target python --include-coders --include-tests --include-gentests +RTS -K256M -A32M -RTS
 ```
@@ -442,12 +444,13 @@ Run the generation script to see the current status.
 
 **Test directory structure:**
 ```
-hydra-python/
+heads/python/
 ├── src/test/python/              # Hand-written tests
 │   ├── test_suite_runner.py      # Kernel test runner
 │   ├── test_grammar.py           # Python-specific tests
 │   └── ...
-├── src/gen-test/python/          # Generated tests
+dist/python/hydra-kernel/
+├── src/test/python/              # Generated tests
 │   ├── hydra/test/               # Kernel test data (TestGroup structures)
 │   └── generation/               # Generation tests (pytest test files)
 │       └── hydra/test/lib/       # e.g., test_chars.py, test_lists.py
@@ -460,18 +463,18 @@ In addition to the common test suite, each implementation has language-specific 
 ### Haskell-specific tests
 
 Located in
-[hydra-haskell/src/test/haskell](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell/src/test/haskell):
+[heads/haskell/src/test/haskell](https://github.com/CategoricalData/hydra/tree/main/heads/haskell/src/test/haskell):
 
 - Haskell coder tests
 - DSL tests
 - Property-based tests (QuickCheck)
 - Integration tests
 
-Generation tests (in `src/gen-test/haskell/Generation/`) verify Haskell code generation.
+Generation tests (in `dist/haskell/hydra-kernel/src/test/haskell/Generation/`) verify Haskell code generation.
 
 ### Java-specific tests
 
-Located in [hydra-java/src/test/java](https://github.com/CategoricalData/hydra/tree/main/hydra-java/src/test/java):
+Located in [heads/java/src/test/java](https://github.com/CategoricalData/hydra/tree/main/heads/java/src/test/java):
 
 - Java coder tests
 - Serialization tests
@@ -481,25 +484,25 @@ Located in [hydra-java/src/test/java](https://github.com/CategoricalData/hydra/t
 ### Python-specific tests
 
 Located in
-[hydra-python/src/test/python](https://github.com/CategoricalData/hydra/tree/main/hydra-python/src/test/python):
+[heads/python/src/test/python](https://github.com/CategoricalData/hydra/tree/main/heads/python/src/test/python):
 
 - `test_python.py` - Python-specific functionality
 - `test_json.py` - JSON encoding/decoding
 - `test_grammar.py` - Grammar parsing
 - `test_generated_code.py` - Generated code validation
 
-Run with: `pytest` in the `hydra-python/` directory
+Run with: `pytest` in the `packages/hydra-python/` directory
 
 ## Adding new tests
 
 ### To the common test suite
 
-1. **Create test definitions** in `hydra-haskell/src/main/haskell/Hydra/Sources/Test/`
+1. **Create test definitions** in `packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/`
    - Add to existing test groups or create new ones
    - Use the testing DSL (`TestGroup`, `primCase`, etc.)
 
 2. **Register tests** in
-   [TestSuite.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-haskell/src/main/haskell/Hydra/Sources/Test/TestSuite.hs)
+   [TestSuite.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/TestSuite.hs)
    - Add test group binding
    - Include in appropriate parent group
 
@@ -512,14 +515,14 @@ Run with: `pytest` in the `hydra-python/` directory
    import Hydra.Sources.All
    import Hydra.Generation
    let allModules = mainModules ++ testModules
-   writeHaskell "src/gen-test/haskell" allModules baseTestModules
+   writeHaskell "../../dist/haskell/hydra-kernel/src/test/haskell" allModules baseTestModules
 
-   # Java, Python, Scala, and Lisp (from hydra-ext)
+   # Java, Python, Scala, and Lisp (from packages/hydra-ext)
    import Hydra.Ext.Generation
    import Hydra.Sources.All
    let allModules = mainModules ++ testModules
-   writeJava "../hydra-java/src/gen-test/java" allModules baseTestModules
-   writePython "../hydra-python/src/gen-test/python" allModules baseTestModules
+   writeJava "../dist/java/hydra-kernel/src/test/java" allModules baseTestModules
+   writePython "../dist/python/hydra-kernel/src/test/python" allModules baseTestModules
    ```
 
 4. **Update generation tests** if needed:
@@ -552,8 +555,8 @@ The test suite is continuously expanding to cover more of Hydra's functionality.
 
 ## See also
 
-- [Hydra-Haskell Testing](https://github.com/CategoricalData/hydra/tree/main/hydra-haskell#test) -
+- [Hydra-Haskell Testing](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-haskell#test) -
   Haskell-specific test instructions
-- [Hydra-Java Testing](https://github.com/CategoricalData/hydra/tree/main/hydra-java#testing) - Java test setup
-- [Hydra-Python Testing](https://github.com/CategoricalData/hydra/tree/main/hydra-python#testing) -
+- [Hydra-Java Testing](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-java#testing) - Java test setup
+- [Hydra-Python Testing](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-python#testing) -
   Python test environment

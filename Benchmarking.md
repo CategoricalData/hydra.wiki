@@ -18,9 +18,9 @@ and [Testing](Testing#prerequisites) for test-specific requirements.
 
 | Language | Requirements |
 |----------|-------------|
-| Haskell | [Stack](https://docs.haskellstack.org/) installed; `hydra-haskell` builds and tests pass (`cd hydra-haskell && stack test`) |
+| Haskell | [Stack](https://docs.haskellstack.org/) installed; `packages/hydra-haskell` builds and tests pass (`cd packages/hydra-haskell && stack test`) |
 | Java | JDK 11+ and Gradle; tests pass (`./gradlew :hydra-java:test`) |
-| Python | Python 3.12+ with a virtual environment at `hydra-python/.venv`; pytest installed; tests pass (`cd hydra-python && .venv/bin/python -m pytest src/test/python/test_suite_runner.py`) |
+| Python | Python 3.12+ with a virtual environment at `packages/hydra-python/.venv`; pytest installed; tests pass (`cd packages/hydra-python && .venv/bin/python -m pytest src/test/python/test_suite_runner.py`) |
 
 You also need Python 3 available as `python3` (used by the benchmark script and dashboard).
 
@@ -110,17 +110,17 @@ without needing to manually discard runs.
 
 ### Instrumentation by language
 
-**Haskell** (`hydra-haskell/src/test/haskell/Hydra/TestSuiteSpec.hs`):
+**Haskell** (`heads/haskell/src/test/haskell/Hydra/TestSuiteSpec.hs`):
 Uses HSpec `beforeAll_`/`afterAll_` hooks around each `describe` block
 with `Data.Time.Clock.POSIX.getPOSIXTime` for timing.
 Results accumulate in `IORef` maps and are written as JSON in an `afterAll_` hook.
 
-**Java** (`hydra-java/src/test/java/hydra/TestSuiteRunner.java`):
+**Java** (`heads/java/src/test/java/hydra/TestSuiteRunner.java`):
 Inserts sentinel `DynamicTest` nodes (`000_TIMER_START`/`999_TIMER_END`)
 at group boundaries using `System.nanoTime()`.
 Results are written via a JVM shutdown hook.
 
-**Python** (`hydra-python/src/test/python/hydra/test_suite_runner.py`):
+**Python** (`heads/python/src/test/python/hydra/test_suite_runner.py`):
 Inserts sentinel test functions (`000_TIMER_START`/`999_TIMER_END`)
 at group boundaries using `time.perf_counter_ns()`.
 Results are written via `atexit`.

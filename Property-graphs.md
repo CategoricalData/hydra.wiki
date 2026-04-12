@@ -20,7 +20,7 @@ Hydra's property graph support includes:
 ## Core data model
 
 The property graph data model is defined in
-[Pg/Model.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Model.hs)
+[Pg/Model.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Model.hs)
 and code-generated into Haskell, Java, Python, Scala, and Lisp.
 The key types are parameterized by the value types for ids and properties,
 allowing the same model to be used with different concrete representations:
@@ -48,13 +48,13 @@ In order to support typical property graphs -- including those supported by
 [Apache TinkerPop](https://tinkerpop.apache.org) -- n-ary records need to be mapped down
 to binary edges.
 Hydra provides an annotation-based mapping language, defined in
-[Pg/Mapping.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Mapping.hs).
+[Pg/Mapping.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Mapping.hs).
 The main design considerations are:
 - Mappings are expressed as annotations on source schemas
 - Source elements are treated as property graph elements in the target
 
 The mapping is implemented by the property graph coder in
-[Staging/Pg/Coder.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Staging/Pg/Coder.hs).
+[Staging/Pg/Coder.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Staging/Pg/Coder.hs).
 
 ### Annotation keys
 
@@ -108,16 +108,16 @@ A `Schema` is a helper object that configures the mapping with:
 - Coders for property types and values
 
 An example of mapping annotations in an Avro schema can be seen
-[here](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/test/avro/aviationdemo/AirplaneInfo.avsc),
+[here](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/test/avro/aviationdemo/AirplaneInfo.avsc),
 with corresponding JSON data
-[here](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/test/json/aviationdemo/exampleAirplaneInfo.json).
+[here](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/test/json/aviationdemo/exampleAirplaneInfo.json).
 
 ## GraphSON
 
 Hydra supports [GraphSON](https://github.com/apache/tinkerpop/blob/master/docs/src/dev/io/graphson.asciidoc),
 Apache TinkerPop's JSON-based graph serialization format.
 The syntax model in
-[Pg/Graphson/Syntax.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Graphson/Syntax.hs)
+[Pg/Graphson/Syntax.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Graphson/Syntax.hs)
 is designed to be inclusive, supporting GraphSON 4.0 as well as earlier versions.
 
 The model includes:
@@ -128,7 +128,7 @@ The model includes:
 - **PrimitiveTypedValue** / **CompositeTypedValue**: Typed value representations using `@type` / `@value` fields
 
 The GraphSON coder in
-[Pg/Graphson/Coder.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Graphson/Coder.hs)
+[Pg/Graphson/Coder.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Graphson/Coder.hs)
 provides bidirectional encoding between GraphSON and JSON.
 
 GraphSON output is compatible with TinkerPop-based graph databases including
@@ -138,7 +138,7 @@ Apache TinkerPop / Gremlin Server, JanusGraph, and Amazon Neptune.
 
 Hydra includes a syntax model for the ISO/IEC [GQL](https://en.wikipedia.org/wiki/Graph_Query_Language)
 (Graph Query Language) standard, defined in
-[Gql/OpenGql.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Gql/OpenGql.hs).
+[Gql/OpenGql.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Gql/OpenGql.hs).
 This is a comprehensive model based on the ANTLR grammar, covering:
 - Data modification (INSERT, SET, REMOVE, DELETE)
 - Pattern matching queries with filtering and projection
@@ -149,14 +149,14 @@ This is a comprehensive model based on the ANTLR grammar, covering:
 This is currently a syntax model only; there is no GQL execution layer.
 
 Hydra also defines a simpler, Hydra-native query model in
-[Pg/Query.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Query.hs)
+[Pg/Query.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Query.hs)
 for pattern-matching queries over property graphs,
 including vertex/edge patterns, projections, and binary/unary expressions.
 
 ## Validation
 
 The validation module in
-[Pg/Validation.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Validation.hs)
+[Pg/Validation.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Validation.hs)
 provides functions for validating property graphs against schemas:
 - `validateGraph`: Validates an entire graph
 - `validateVertex` / `validateEdge`: Validates individual elements
@@ -165,7 +165,7 @@ provides functions for validating property graphs against schemas:
 ## Conversion to RDF
 
 Property graphs can be converted to RDF using the
-[PropertyGraphToRdf](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Tools/PropertyGraphToRdf.hs)
+[PropertyGraphToRdf](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Tools/PropertyGraphToRdf.hs)
 tool:
 - Vertices become RDF subjects with an `rdf:type` triple (from the vertex label)
 - Vertex properties become property triples
@@ -180,24 +180,24 @@ See [[RDF]] for more on Hydra's RDF support.
 
 ### GenPG
 
-The [GenPG demo](https://github.com/CategoricalData/hydra/tree/main/hydra-ext/demos/genpg)
+The [GenPG demo](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-ext/demos/genpg)
 provides an end-to-end pipeline from CSV data to GraphSON property graphs.
 It reads CSV files, decodes string values to typed terms,
 applies mapping specifications, and outputs GraphSON (JSONL) suitable for graph database import.
 The demo includes example datasets (sales, health) and supports an LLM-assisted workflow
 for generating custom schemas.
-See the [GenPG README](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/demos/genpg/README.md) for details.
+See the [GenPG README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/demos/genpg/README.md) for details.
 
 ### Avro to property graphs
 
-The [Avro to property graphs demo](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Demos/AvroToPropertyGraphs.hs)
+The [Avro to property graphs demo](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Demos/AvroToPropertyGraphs.hs)
 transforms Avro-schema'd JSON data into either GraphSON property graphs or SHACL RDF,
 demonstrating Hydra's ability to target multiple graph formats from the same source.
 
 ## Printing
 
 The printing module in
-[Staging/Pg/Printing.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Staging/Pg/Printing.hs)
+[Staging/Pg/Printing.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Staging/Pg/Printing.hs)
 provides human-readable formatting:
 - Vertices: `id: (label: {key: value, ...})`
 - Edges: `id: (out-id)-[:label {properties}]->(in-id)`
@@ -206,21 +206,21 @@ provides human-readable formatting:
 
 | Component | Source |
 |-----------|--------|
-| Core data model | [Pg/Model.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Model.hs) |
-| Mapping language | [Pg/Mapping.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Mapping.hs) |
-| GraphSON syntax | [Pg/Graphson/Syntax.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Graphson/Syntax.hs) |
-| GraphSON coder | [Pg/Graphson/Coder.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Graphson/Coder.hs) |
-| Query model | [Pg/Query.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Query.hs) |
-| Validation | [Pg/Validation.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Validation.hs) |
-| GQL syntax | [Gql/OpenGql.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Gql/OpenGql.hs) |
-| PG coder | [Staging/Pg/Coder.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Staging/Pg/Coder.hs) |
-| PG to RDF | [Tools/PropertyGraphToRdf.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Tools/PropertyGraphToRdf.hs) |
+| Core data model | [Pg/Model.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Model.hs) |
+| Mapping language | [Pg/Mapping.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Mapping.hs) |
+| GraphSON syntax | [Pg/Graphson/Syntax.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Graphson/Syntax.hs) |
+| GraphSON coder | [Pg/Graphson/Coder.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Graphson/Coder.hs) |
+| Query model | [Pg/Query.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Query.hs) |
+| Validation | [Pg/Validation.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Pg/Validation.hs) |
+| GQL syntax | [Gql/OpenGql.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Gql/OpenGql.hs) |
+| PG coder | [Staging/Pg/Coder.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Staging/Pg/Coder.hs) |
+| PG to RDF | [Tools/PropertyGraphToRdf.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Tools/PropertyGraphToRdf.hs) |
 
 ## See also
 
 - [[Concepts]] - Core Hydra concepts including the LambdaGraph data model
 - [[RDF]] - RDF, SHACL, and OWL support
-- [Hydra-Ext README](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/README.md) - Complete coder reference
+- [Hydra-Ext README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/README.md) - Complete coder reference
 - [APG paper](https://arxiv.org/abs/1909.04881) - Algebraic Property Graphs
 - [TinkerPop integration slides](https://www.slideshare.net/joshsh/tinkerpop-2020) -
   Applying the APG approach to TinkerPop

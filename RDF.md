@@ -30,7 +30,7 @@ and tools that use these components in end-to-end workflows.
 ## Type-to-SHACL mapping
 
 The SHACL coder maps Hydra types to SHACL shapes, producing a shapes graph that can be used for validation.
-The mapping is defined in [Hydra/Ext/Staging/Shacl/Coder.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Staging/Shacl/Coder.hs).
+The mapping is defined in [Hydra/Ext/Staging/Shacl/Coder.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Staging/Shacl/Coder.hs).
 
 | Hydra type | SHACL construct |
 |------------|----------------|
@@ -103,12 +103,12 @@ Hydra names are converted to IRIs using a URN-based scheme:
 ## Serialization
 
 RDF graphs are serialized to [N-Triples](https://www.w3.org/TR/n-triples/) format
-via [Hydra/Ext/Staging/Rdf/Serde.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Staging/Rdf/Serde.hs).
+via [Hydra/Ext/Staging/Rdf/Serde.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Staging/Rdf/Serde.hs).
 
 ## OWL support
 
 Hydra includes a comprehensive [OWL 2](https://www.w3.org/TR/owl2-syntax/) syntax model
-defined in [Hydra/Ext/Sources/Owl/Syntax.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Owl/Syntax.hs).
+defined in [Hydra/Ext/Sources/Owl/Syntax.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Owl/Syntax.hs).
 This model covers the full OWL 2 specification including classes, properties, individuals, datatypes, axioms,
 and all class expression constructors (intersection, union, complement, restrictions, etc.).
 The syntax model is code-generated into Haskell and Java.
@@ -121,27 +121,27 @@ Hydra defines complete syntax models for the following semantic web standards:
 
 | Standard | Source | Description |
 |----------|--------|-------------|
-| RDF 1.1 | [Rdf/Syntax.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Rdf/Syntax.hs) | IRIs, literals, blank nodes, triples, graphs, datasets |
-| SHACL | [Shacl/Model.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Shacl/Model.hs) | Node shapes, property shapes, constraints, severity levels |
-| OWL 2 | [Owl/Syntax.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Owl/Syntax.hs) | Ontologies, classes, properties, individuals, axioms |
+| RDF 1.1 | [Rdf/Syntax.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Rdf/Syntax.hs) | IRIs, literals, blank nodes, triples, graphs, datasets |
+| SHACL | [Shacl/Model.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Shacl/Model.hs) | Node shapes, property shapes, constraints, severity levels |
+| OWL 2 | [Owl/Syntax.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Sources/Owl/Syntax.hs) | Ontologies, classes, properties, individuals, axioms |
 
 These models serve as the intermediate representation for RDF-related coders and tools.
 They are defined using Hydra's DSL and code-generated into all target languages.
 
 ## Tools and workflows
 
-Several tools in hydra-ext use the RDF/SHACL coder:
+Several tools in packages/hydra-ext use the RDF/SHACL coder:
 
-- **AvroWorkflows** ([AvroWorkflows.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Tools/AvroWorkflows.hs)):
+- **AvroWorkflows** ([AvroWorkflows.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Tools/AvroWorkflows.hs)):
   Transforms Avro-schema'd JSON data into SHACL RDF.
-  See the [Avro to property graphs demo](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/demos/AvroToPropertyGraphs.hs).
-- **OsvToRdf** ([OsvToRdf.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Tools/OsvToRdf.hs)):
+  See the [Avro to property graphs demo](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/demos/AvroToPropertyGraphs.hs).
+- **OsvToRdf** ([OsvToRdf.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Tools/OsvToRdf.hs)):
   Transforms [OSV](https://osv.dev) vulnerability data to RDF.
-- **PropertyGraphToRdf** ([PropertyGraphToRdf.hs](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/src/main/haskell/Hydra/Ext/Tools/PropertyGraphToRdf.hs)):
+- **PropertyGraphToRdf** ([PropertyGraphToRdf.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Tools/PropertyGraphToRdf.hs)):
   Converts property graph vertices and edges to RDF descriptions.
 
 ## See also
 
 - [[Concepts]] - Core Hydra concepts including the relationship to RDF
 - [[Property graphs]] - Hydra's property graph support (an alternative graph representation)
-- [Hydra-Ext README](https://github.com/CategoricalData/hydra/blob/main/hydra-ext/README.md) - Complete coder reference
+- [Hydra-Ext README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-ext/README.md) - Complete coder reference
