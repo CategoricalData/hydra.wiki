@@ -33,7 +33,7 @@ and can interoperate in heterogeneous environments.
 ## Common test suite
 
 The common test suite is part of Hydra's "test kernel" and is written in the Hydra DSL at
-[Hydra/Sources/Test](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test).
+[Hydra/Sources/Test](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test).
 Like the rest of Hydra's kernel,
 these test definitions are code-generated into Haskell, Java, Python, Scala, and Lisp using Hydra's own coders.
 
@@ -73,10 +73,10 @@ The common test suite currently includes:
 #### 1. **Primitive function tests**
 
 Tests for Hydra's standard library functions in
-[hydra.lib](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Libraries.hs):
+[hydra.lib](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Libraries.hs):
 
 **List primitives**
-([Test/Lib/Lists.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Lib/Lists.hs)):
+([Test/Lib/Lists.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/Lib/Lists.hs)):
 - `apply`, `at`, `bind`, `concat`, `cons`, `drop`, `elem`
 - `group`, `head`, `init`, `intercalate`, `intersperse`, `last`
 - `length`, `map`, `nub`, `null`, `pure`, `replicate`, `reverse`
@@ -89,7 +89,7 @@ Example test cases:
 - `lists.reverse`: Reverse list order
 
 **String primitives**
-([Test/Lib/Strings.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Lib/Strings.hs)):
+([Test/Lib/Strings.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/Lib/Strings.hs)):
 - `cat`, `cat2`, `charAt`, `fromList`, `intercalate`
 - `length`, `lines`, `null`, `splitOn`, `toList`
 - `toLower`, `toUpper`, `unlines`
@@ -102,28 +102,28 @@ Example test cases:
 #### 2. **Formatting tests**
 
 Case convention conversion tests
-([Test/Formatting.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Formatting.hs)):
+([Test/Formatting.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/Formatting.hs)):
 - `lower_snake_case` ↔ `UPPER_SNAKE_CASE` ↔ `camelCase` ↔ `PascalCase`
 - Handles numbers and edge cases: `"a_hello_world_42_a42_42a_b"`
 
 #### 3. **Type inference tests**
 
 Tests for Hydra's type inference system
-([Test/Inference](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference)):
+([Test/Inference](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/Inference)):
 
-- **[AlgebraicTypes.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/AlgebraicTypes.hs)**:
+- **[AlgebraicTypes.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/Inference/AlgebraicTypes.hs)**:
   Sum types, product types, union/record inference
-- **[NominalTypes.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/NominalTypes.hs)**:
+- **[NominalTypes.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/Inference/NominalTypes.hs)**:
   Named type definitions
-- **[Fundamentals.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/Fundamentals.hs)**:
+- **[Fundamentals.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/Inference/Fundamentals.hs)**:
   Basic inference cases
-- **[Simple.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/Simple.hs)**:
+- **[Simple.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/Inference/Simple.hs)**:
   Simple type inference
-- **[AlgorithmW.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/AlgorithmW.hs)**:
+- **[AlgorithmW.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/Inference/AlgorithmW.hs)**:
   Algorithm W implementation tests
-- **[KernelExamples.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/KernelExamples.hs)**:
+- **[KernelExamples.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/Inference/KernelExamples.hs)**:
   Real kernel code examples
-- **[Failures.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/Inference/Failures.hs)**:
+- **[Failures.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/Inference/Failures.hs)**:
   Expected failure cases
 
 ### Test case types
@@ -139,7 +139,7 @@ The common test suite supports multiple test case types:
 
 #### 1. Test Definition (DSL)
 
-Tests are defined in the Hydra DSL in `packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/`:
+Tests are defined in the Hydra DSL in `packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/`:
 
 ```haskell
 -- Example from Test/Lib/Lists.hs
@@ -172,11 +172,11 @@ import Hydra.Generation
 writeHaskell "../../dist/haskell/hydra-kernel/src/test/haskell" testModules Nothing
 ```
 
-For Java, Python, Scala, and Lisp, use heads/haskell:
+For Java, Python, Scala, and Lisp, use the `heads/haskell` head:
 ```haskell
-import Hydra.Ext.Generation
-writeJava "../dist/java/hydra-kernel/src/test/java" testModules Nothing
-writePython "../dist/python/hydra-kernel/src/test/python" testModules Nothing
+import Hydra.ExtGeneration
+writeJava   "../../dist/java/hydra-kernel/src/test/java"     testModules Nothing
+writePython "../../dist/python/hydra-kernel/src/test/python" testModules Nothing
 ```
 
 **Generation test creation** (language-specific):
@@ -497,12 +497,12 @@ Run with: `pytest` in the `packages/hydra-python/` directory
 
 ### To the common test suite
 
-1. **Create test definitions** in `packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/`
+1. **Create test definitions** in `packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/`
    - Add to existing test groups or create new ones
    - Use the testing DSL (`TestGroup`, `primCase`, etc.)
 
 2. **Register tests** in
-   [TestSuite.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test/TestSuite.hs)
+   [TestSuite.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/TestSuite.hs)
    - Add test group binding
    - Include in appropriate parent group
 
@@ -518,11 +518,11 @@ Run with: `pytest` in the `packages/hydra-python/` directory
    writeHaskell "../../dist/haskell/hydra-kernel/src/test/haskell" allModules baseTestModules
 
    # Java, Python, Scala, and Lisp (from heads/haskell)
-   import Hydra.Ext.Generation
+   import Hydra.ExtGeneration
    import Hydra.Sources.All
    let allModules = mainModules ++ testModules
-   writeJava "../dist/java/hydra-kernel/src/test/java" allModules baseTestModules
-   writePython "../dist/python/hydra-kernel/src/test/python" allModules baseTestModules
+   writeJava   "../../dist/java/hydra-kernel/src/test/java"     allModules baseTestModules
+   writePython "../../dist/python/hydra-kernel/src/test/python" allModules baseTestModules
    ```
 
 4. **Update generation tests** if needed:

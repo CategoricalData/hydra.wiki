@@ -57,7 +57,7 @@ Hydra's type system is based on
 - **Nominal types**: Named type references
 
 Types are defined in
-[Hydra/Sources/Kernel/Types/Core.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types/Core.hs)
+[Hydra/Sources/Kernel/Types/Core.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Types/Core.hs)
 and code-generated into all implementations.
 
 **Key insight**: In Hydra, types can themselves be represented as terms
@@ -92,7 +92,7 @@ A `Term` represents data or computation. It is the fundamental value type in Hyd
 - **Wrapped/unwrapped terms**: Nominal type wrappers
 
 The complete definition is in the `Term` union type in
-[Core.hs:427](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types/Core.hs#L427).
+[Core.hs:427](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Types/Core.hs#L427).
 
 **See also:**
 - [DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide.md) -
@@ -133,7 +133,7 @@ Key components:
 - **Schema**: Every graph has an associated schema graph (which may be itself)
 
 Graphs are defined in
-[Hydra/Sources/Kernel/Types/Graph.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types/Graph.hs).
+[Hydra/Sources/Kernel/Types/Graph.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Types/Graph.hs).
 
 **Relation to hypergraphs**: LambdaGraph formalizes how typed lambda terms map to hypergraphs.
 Each term becomes a hyperedge with typed ports.
@@ -175,7 +175,7 @@ For practical type inference, Hydra uses **type schemes** with **Hindley-Milner*
 - **Substitution**: Type variables are substituted with concrete types
 
 The inference engine is implemented in
-[Hydra/Sources/Kernel/Terms/Inference.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Terms/Inference.hs).
+[Hydra/Sources/Kernel/Terms/Inference.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Terms/Inference.hs).
 
 **Key feature**: Hydra supports bidirectional type inference,
 where type information flows both from the outside in (checking) and inside out (synthesis).
@@ -194,7 +194,7 @@ For example, a function like `topologicalSort :: [Pair t t] -> TopSortResult t`
 automatically infers `Ord t` because the implementation uses `Map t` internally.
 
 Constraints are tracked in the `InferenceContext` and propagated through substitution in
-[Hydra/Sources/Kernel/Terms/Unification.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Terms/Unification.hs).
+[Hydra/Sources/Kernel/Terms/Unification.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Terms/Unification.hs).
 The Haskell code generator emits these constraints in function signatures (e.g., `Ord t0 =>`),
 while other target languages handle them appropriately (Java uses `Comparable<T>` bounds).
 
@@ -202,10 +202,10 @@ while other target languages handle them appropriately (Java uses `Comparable<T>
 
 ### Error handling and context
 
-Computation in Hydra uses `Either (InContext OtherError) a` for error handling:
+Computation in Hydra uses `Either Error a` for error handling:
 
 ```haskell
-Either (InContext OtherError) a  -- A computation that may fail with an error in context
+Either Error a  -- A computation that may fail with an error in context
 ```
 
 This provides:
@@ -227,7 +227,7 @@ Each primitive has:
 
 Primitives are defined in:
 - **Type definitions**:
-  [Hydra/Sources/Libraries.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Libraries.hs)
+  [Hydra/Sources/Libraries.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Libraries.hs)
 - **Haskell implementation**:
   [Hydra/Lib](https://github.com/CategoricalData/hydra/tree/main/heads/haskell/src/main/haskell/Hydra/Lib)
 - **Java implementation**:
@@ -249,7 +249,7 @@ Hydra implements several reduction strategies:
 - **Eliminations**: Record projection, case analysis, tuple projection
 
 The reduction engine is in
-[Hydra/Sources/Kernel/Terms/Reduction.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Terms/Reduction.hs).
+[Hydra/Sources/Kernel/Terms/Reduction.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Terms/Reduction.hs).
 
 ## Transformations
 
@@ -267,8 +267,8 @@ Where:
 - `v1`, `v2`: Source and target value representations
 
 A coder consists of:
-- **Encoder**: `v1 → Context → Graph → Either (InContext OtherError) v2` (maps values from source to target)
-- **Decoder**: `v2 → Context → Graph → Either (InContext OtherError) v1` (maps values from target to source)
+- **Encoder**: `v1 → Context → Graph → Either Error v2` (maps values from source to target)
+- **Decoder**: `v2 → Context → Graph → Either Error v1` (maps values from target to source)
 
 Coders enable data transformation pipelines. For example:
 - Avro ↔ Hydra ↔ Protobuf
@@ -276,7 +276,7 @@ Coders enable data transformation pipelines. For example:
 - Haskell ↔ Hydra ↔ Java
 
 Coders are defined in
-[Hydra/Sources/Kernel/Types/Coders.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types/Coders.hs).
+[Hydra/Sources/Kernel/Types/Coders.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Types/Coders.hs).
 
 ### Adapters: type-aware transformations
 
@@ -364,11 +364,11 @@ This ensures:
 The codebase follows a clear separation:
 
 **Kernel sources** (DSL-based, code-generated):
-- [Hydra/Sources/Kernel/Types](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Types):
+- [Hydra/Sources/Kernel/Types](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Types):
   Core type system
-- [Hydra/Sources/Kernel/Terms](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Kernel/Terms):
+- [Hydra/Sources/Kernel/Terms](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Terms):
   Term operations (inference, reduction, rewriting)
-- [Hydra/Sources/Test](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-haskell/src/main/haskell/Hydra/Sources/Test):
+- [Hydra/Sources/Test](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test):
   Common test suite
 
 **Extended sources** (DSL-based, code-generated):

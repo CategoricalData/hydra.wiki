@@ -172,18 +172,16 @@ The following are Haskell-specific release steps:
 * Set up your Haskell environment as described in the
   [Hydra-Haskell README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/README.md).
 * Check for the latest LTS version of Stack [on Stackage](https://www.stackage.org),
-  then bump "resolver: lts-xx.yy" in
-  [hydra-haskell/stack.yaml](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/stack.yaml)
-  and [heads/haskell/stack.yaml](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/stack.yaml)
+  then bump `resolver: lts-xx.yy` in
+  [heads/haskell/stack.yaml](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/stack.yaml)
   to this version.
   The next build may take some time, as a new version of GHC is downloaded and installed.
-* Update dependency versions (starting with 'base') in
-  [hydra-haskell/package.yaml](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/package.yaml)
-  and [heads/haskell/package.yaml](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/package.yaml)
+* Update dependency versions (starting with `base`) in
+  [heads/haskell/package.yaml](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/package.yaml)
   for compatibility with the new Stack LTS version,
   and also remove any no-longer-needed dependencies.
-* Initiate the release of packages/hydra-haskell to Hackage
-  (note that only packages/hydra-haskell is currently published to Hackage):
+* Initiate the release of the Haskell head to Hackage
+  (note that only the Haskell head is currently published to Hackage):
   * Run `stack sdist`.
   * Click the Upload link on the [Hackage page](https://hackage.haskell.org/upload),
     selecting the *.tar.gz which was just built.

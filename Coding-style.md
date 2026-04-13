@@ -16,7 +16,7 @@ It aims for mathematical precision, and does not tolerate or hide failures.
   or equivalent patterns to silently paper over failures.
 - **Error messages must be informative.** Include context about what was being attempted and what went wrong.
   In Haskell, use `fail $ "Context: " ++ formatError err` in I/O code, and propagate
-  `Either (InContext Error)` values in pure code.
+  `Either Error` values in pure code (threading a `Context` alongside for trace messages).
 - **No post-generation patches.** Never write a script to "fix" generated code after the code
   generation process runs. If there is a flaw in code generation, investigate and fix it at the source.
 
@@ -304,7 +304,7 @@ import qualified Hydra.Kernel as K                    -- Should be unqualified
 - [DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide.md) --
   comprehensive reference for import conventions, operators, and application styles
 - [Developers](Developers) -- source code organization and release processes
-- [Code organization](Code-Organization) -- `src/main` vs `src/gen-main` pattern
+- [Code organization](Code-Organization) -- the `packages/`, `heads/`, `dist/` layout
 - [Adding primitives](https://github.com/CategoricalData/hydra/blob/main/docs/recipes/adding-primitives.md) --
   cross-language primitive implementation checklist
 - [Documentation style guide](https://github.com/CategoricalData/hydra/blob/main/docs/documentation-style-guide.md) --

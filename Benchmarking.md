@@ -18,9 +18,9 @@ and [Testing](Testing#prerequisites) for test-specific requirements.
 
 | Language | Requirements |
 |----------|-------------|
-| Haskell | [Stack](https://docs.haskellstack.org/) installed; `packages/hydra-haskell` builds and tests pass (`cd packages/hydra-haskell && stack test`) |
+| Haskell | [Stack](https://docs.haskellstack.org/) installed; `heads/haskell` builds and tests pass (`cd heads/haskell && stack test`) |
 | Java | JDK 11+ and Gradle; tests pass (`./gradlew :hydra-java:test`) |
-| Python | Python 3.12+ with a virtual environment at `packages/hydra-python/.venv`; pytest installed; tests pass (`cd packages/hydra-python && .venv/bin/python -m pytest src/test/python/test_suite_runner.py`) |
+| Python | Python 3.12+ with a virtual environment at `heads/python/.venv`; pytest installed; tests pass (`cd heads/python && .venv/bin/python -m pytest src/test/python/test_suite_runner.py`) |
 
 You also need Python 3 available as `python3` (used by the benchmark script and dashboard).
 

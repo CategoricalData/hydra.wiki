@@ -3,7 +3,7 @@ See [Contributors](https://github.com/CategoricalData/hydra/graphs/contributors)
 
 ## Getting oriented
 
-- **[[Code organization]]** -- the `src/main` vs `src/gen-main` pattern, directory structure per implementation
+- **[[Code organization]]** -- the `packages/`, `heads/`, `dist/` layout, directory structure per implementation
 - **[[Coding style]]** -- guiding principles, definition ordering, import conventions, common mistakes
 - **[[Concepts]]** -- core concepts, type system, design principles
 - **[Implementation guide](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md)** --
