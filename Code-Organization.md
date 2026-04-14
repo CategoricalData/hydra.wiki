@@ -5,7 +5,27 @@ This page describes Hydra's code organization pattern used across multiple langu
 ## The packages/heads/dist pattern
 
 Hydra uses a consistent **separation between hand-written and generated code**
-organized into three top-level directories:
+organized into three top-level directories.
+
+### Principle
+
+- **`packages/`** holds a package's DSL-based module definitions, plus source-language helpers used to write them.
+- **`heads/`** holds per-host runtimes that run those modules after they have been translated to a target language.
+- **`dist/`** holds generated and copied artifacts, never edited by hand.
+
+The test for whether a file belongs in `packages/` or `heads/`: does it describe (or help describe) Hydra modules,
+or does it run them after translation?
+Description goes in `packages/`; running goes in `heads/`.
+
+A package's source-language helpers (such as extra DSLs convenient for specifying that package's module definitions)
+live alongside the package's DSL sources in `packages/`, written in the same language as the sources.
+In some cases these helpers can be exported and reused by other packages written in the same source language.
+
+The Hydra repository is not a place for general-purpose utilities written in a specific host language.
+Host-specific code that is not part of writing or running Hydra modules belongs elsewhere.
+The one deliberate exception is **`bindings/`**, which holds host-specific third-party integrations —
+adapters and utilities that connect Hydra to external systems in a particular host language.
+Code in `bindings/` is not for runtime or bootstrapping and is not subject to the `packages/` vs `heads/` rule.
 
 ### Directory structure
 
