@@ -77,21 +77,22 @@ Tests for Hydra's standard library functions in
 
 **List primitives**
 ([Test/Lib/Lists.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/Lib/Lists.hs)):
-- `apply`, `at`, `bind`, `concat`, `cons`, `drop`, `elem`
-- `group`, `head`, `init`, `intercalate`, `intersperse`, `last`
-- `length`, `map`, `nub`, `null`, `pure`, `replicate`, `reverse`
-- `safeHead`, `singleton`, `sort`, `tail`, `take`, `transpose`, `zip`
+- `apply`, `bind`, `concat`, `cons`, `drop`, `elem`
+- `filter`, `find`, `foldl`, `foldr`, `group`, `intercalate`, `intersperse`
+- `length`, `map`, `maybeAt`, `maybeHead`, `maybeInit`, `maybeLast`, `maybeTail`
+- `nub`, `null`, `partition`, `pure`, `replicate`, `reverse`
+- `singleton`, `sort`, `span`, `take`, `transpose`, `uncons`, `zip`
 
 Example test cases:
-- `lists.at`: Access elements at specific indices
+- `lists.maybeAt`: Access elements at specific indices; Nothing on out-of-bounds
 - `lists.map`: Apply functions over lists
 - `lists.concat`: Concatenate nested lists
 - `lists.reverse`: Reverse list order
 
 **String primitives**
 ([Test/Lib/Strings.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/Lib/Strings.hs)):
-- `cat`, `cat2`, `charAt`, `fromList`, `intercalate`
-- `length`, `lines`, `null`, `splitOn`, `toList`
+- `cat`, `cat2`, `fromList`, `intercalate`
+- `length`, `lines`, `maybeCharAt`, `null`, `splitOn`, `toList`
 - `toLower`, `toUpper`, `unlines`
 
 Example test cases:

@@ -12,8 +12,11 @@ It aims for mathematical precision, and does not tolerate or hide failures.
   Whether a resource fails to load, a mapping encounters an unexpected condition, or a type check fails,
   that is the end of the workflow.
 - **Hydra code should never be written to recover from errors**, except in limited cases involving I/O.
-  Do not catch exceptions and return defaults. Do not use `fromJust`, `fromMaybe defaultValue`,
-  or equivalent patterns to silently paper over failures.
+  Do not catch exceptions and return defaults. Do not use `Data.Maybe.fromJust`,
+  `Maybes.fromMaybe defaultValue`, or equivalent patterns to silently paper over failures.
+  (Hydra removed `hydra.lib.maybes.fromJust` as a primitive in v0.15.0 for this reason;
+  if you need to collapse a `Maybe` in a way that expresses "this cannot be Nothing,"
+  return `Either Error a` and propagate the error instead.)
 - **Error messages must be informative.** Include context about what was being attempted and what went wrong.
   In Haskell, use `fail $ "Context: " ++ formatError err` in I/O code, and propagate
   `Either Error` values in pure code (threading a `Context` alongside for trace messages).
