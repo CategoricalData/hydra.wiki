@@ -86,22 +86,28 @@ Use `--quick` to skip tests during iterative development.
 
 Each generation step is followed by a `stack build` to ensure subsequent steps see the updated files.
 
-**Phase 2: Synchronize Hydra-Ext** (in `heads/haskell`)
-- Regenerate ext Haskell modules and export ext modules to JSON (`sync-ext.sh`)
+**Phase 2: Synchronize all target languages**
+- From the worktree root, `./bin/sync-all.sh` regenerates every
+  (package, target) combination and runs every target's tests.
+- Internally this runs `bin/sync-packages.sh`, which performs:
+  - **Phase 1** (DSL → JSON): `transform-haskell-dsl-to-json --all` in
+    one Haskell universe load, routing per-package via
+    `namespaceToPackage`.
+  - **Phase 2** (assemble): per-(package, target) call into
+    `heads/<lang>/bin/assemble-distribution.sh`, skipping any
+    (pkg, target) combinations outside the package's declared
+    `targetLanguages`.
+  - **Phase 3** (tests): per-target invocation of
+    `heads/<lang>/bin/test-distribution.sh`. Fails fast on the first
+    failing target.
+- Individual targets can be driven with `bin/sync.sh --hosts <H,...>
+  --targets <T,...>` (matrix tool), or with per-language wrappers
+  (`bin/sync-java.sh`, `bin/sync-python.sh`, etc.) which set host ==
+  target for a single language.
 
-**Phase 3: Synchronize Java** (in `heads/haskell`)
-- Generate all Java artifacts from JSON via `bootstrap-from-json` and run Java tests (`sync-java.sh`)
-
-**Phase 4: Synchronize Python** (in `heads/haskell`)
-- Generate all Python artifacts from JSON via `bootstrap-from-json` and run Python tests (`sync-python.sh`)
-
-**Phase 5: Synchronize Scala** (in `heads/haskell`)
-- Generate all Scala artifacts from JSON, compile, and run Scala tests (`sync-scala.sh`)
-
-**Phase 6: Synchronize Lisp** (in `heads/haskell`)
-- Generate all Lisp artifacts from JSON for Clojure, Common Lisp, Emacs Lisp, and Scheme (`sync-lisp.sh`)
-- Run tests for each dialect (skipped with `--quick`)
-- Restores portable alist-based gen-main lib files for Scheme after generation
+**Phase 6: Cross-implementation verification**
+- `bin/run-bootstrapping-demo.sh` generates every (host, target)
+  combination and compares outputs, confirming each pair bootstraps.
 
 All generation steps use `-K256M -A32M` RTS flags to avoid stack overflow.
 
@@ -279,12 +285,14 @@ all scripts and Stack executables (including internal ones called by the sync sc
 | Script | Location | Purpose |
 |--------|----------|---------|
 | `bump-version.sh` | `bin/` | Bump version in `VERSION` file and propagate to all config files |
-| `sync-all.sh` | `bin/` | Run all sync scripts in order (Haskell, Ext, Java, Python, Scala, Lisp). Supports `--quick`. |
-| `verify-release.sh` | `bin/` | Cross-implementation pre-release verification (all implementations) |
-| `update-javadoc.sh` | `bin/` | Regenerate JavaDoc HTML for `packages/hydra-java` |
-| `sync-haskell.sh` | `heads/haskell/bin/` | Regenerate all Haskell artifacts in the correct order. Supports `--quick`. |
-| `sync-ext.sh` | `heads/haskell/bin/` | Regenerate ext Haskell modules and JSON exports. |
-| `sync-java.sh` | `heads/haskell/bin/` | Regenerate all Java artifacts from JSON SOT. Supports `--quick`. |
-| `sync-python.sh` | `heads/haskell/bin/` | Regenerate all Python artifacts from JSON SOT. Supports `--quick`. |
-| `sync-scala.sh` | `heads/haskell/bin/` | Regenerate all Scala artifacts from JSON SOT. |
-| `sync-lisp.sh` | `heads/haskell/bin/` | Regenerate all Lisp artifacts (4 dialects) from JSON SOT. Supports `--dialects`. |
+| `sync-all.sh` | `bin/` | Exhaustive regen: every package × every target, with tests. Fails fast. Supports `--no-tests`. |
+| `sync-packages.sh` | `bin/` | Per-package orchestrator (Phase 1 → Phase 2 → Phase 3). Supports `--target`, `--from`, `--list`, `--no-tests`. |
+| `sync.sh` | `bin/` | Matrix tool for prep before a bootstrapping run. Supports `--hosts`, `--targets`, `--no-tests`. |
+| `sync-default.sh` | `bin/` | Shorthand for `sync.sh --hosts haskell,java,python --targets haskell,java,python`. |
+| `sync-<lang>.sh` | `bin/` | Per-language wrapper (`sync-java.sh`, `sync-python.sh`, `sync-scala.sh`, `sync-clojure.sh`, `sync-scheme.sh`, `sync-common-lisp.sh`, `sync-emacs-lisp.sh`). Each sets host == target for one language. |
+| `verify-release.sh` | `bin/` | Cross-implementation pre-release verification. |
+| `update-javadoc.sh` | `bin/` | Regenerate JavaDoc HTML for `packages/hydra-java`. |
+| `assemble-distribution.sh` | `heads/<lang>/bin/` | Layer 2 per-package assembler. Takes `<pkg>`, writes `dist/<lang>/<pkg>/`. Called by `sync-packages.sh`. |
+| `test-distribution.sh` | `heads/<lang>/bin/` | Layer 2.5 per-target tester. |
+| `transform-json-to-<lang>.sh` | `heads/haskell/bin/` | Layer 1 transform. Thin wrapper over `bootstrap-from-json` for one (pkg, source-set). |
+| `transform-haskell-dsl-to-json.sh` | `heads/haskell/bin/` | Layer 1 transform. Supports `--package <pkg>` (one package) or `--all` (batch mode, one universe load). |

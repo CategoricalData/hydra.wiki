@@ -369,14 +369,14 @@ Or from the repository root:
 ./gradlew test --tests "hydra.VisitorTest"
 ```
 
-**Regenerate tests** (recommended: use the sync script from heads/haskell):
+**Regenerate tests** (from the worktree root):
 ```bash
-cd heads/haskell
 ./bin/sync-java.sh
 ```
 
-This will regenerate all Java code (kernel modules, eval libs, and tests)
-and run the test suite.
+This wraps `bin/sync.sh --hosts java --targets java`, which regenerates
+Java code across every package (kernel modules, eval libs, coders,
+tests) and runs the Java test suite.
 
 For manual generation, see the
 [Hydra-Java README](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-java#generate-java-code).
@@ -424,13 +424,14 @@ pytest src/test/python/test_grammar.py
 python src/test/python/test_summary_report.py
 ```
 
-**Regenerate tests** (recommended: use the sync script from heads/haskell):
+**Regenerate tests** (from the worktree root):
 ```bash
-cd heads/haskell
 ./bin/sync-python.sh
 ```
 
-This will regenerate all Python code (kernel modules and tests) and run the test suite.
+This wraps `bin/sync.sh --hosts python --targets python`, which
+regenerates Python code across every package (kernel modules, eval
+libs, coders, tests) and runs the pytest suite.
 
 For manual regeneration using `bootstrap-from-json`:
 ```bash
