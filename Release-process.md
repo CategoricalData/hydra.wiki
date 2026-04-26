@@ -56,14 +56,14 @@ The script validates the version format (X.Y.Z), writes it to the `VERSION` file
 
 | File | Format |
 |------|--------|
-| `VERSION` | `0.13.0` |
-| `heads/haskell/package.yaml` | `version: 0.13.0` |
-| `packages/hydra-ext/package.yaml` | `version: 0.13.0` |
-| `demos/bootstrapping/resources/haskell/package.yaml` | `version: 0.13.0` |
-| `build.gradle` (root) | `version = '0.13.0'` |
-| `demos/bootstrapping/resources/java/build.gradle` | `version = '0.13.0'` |
-| `heads/python/pyproject.toml` | `version = "0.13.0"` |
-| `demos/bootstrapping/resources/python/pyproject.toml` | `version = "0.13.0"` |
+| `VERSION` | `0.15.0` |
+| `heads/haskell/package.yaml` | `version: 0.15.0` |
+| `demos/bootstrapping/resources/haskell/package.yaml` | `version: 0.15.0` |
+| `build.gradle` (root) | `version = '0.15.0'` |
+| `demos/bootstrapping/resources/java/build.gradle` | `version = '0.15.0'` |
+| `packages/hydra-scala/build.sbt` | `version := "0.15.0"` |
+| `heads/python/pyproject.toml` | `version = "0.15.0"` |
+| `demos/bootstrapping/resources/python/pyproject.toml` | `version = "0.15.0"` |
 
 The `./bin/verify-release.sh` script checks that all version strings match.
 
@@ -73,18 +73,19 @@ The `bin/sync-all.sh` script regenerates every generated artifact in the Hydra r
 This is a long-running operation that runs six phases in order, stopping at the first error.
 Use `--quick` to skip tests during iterative development.
 
-**Phase 1: Generate Haskell from DSL** (in `packages/hydra-haskell`)
-1. Generate kernel modules (`update-haskell-kernel`)
-2. Generate kernel test modules (`update-kernel-tests`)
-3. Generate eval lib modules (`update-haskell-eval-lib`)
-4. Generate encoder/decoder source modules (`update-haskell-sources`)
-5. Regenerate kernel modules (to pick up the new encoder/decoder sources)
-6. Generate generation tests (`update-generation-tests`)
-7. Run `stack test` (skipped with `--quick`)
-8. Export and verify the JSON kernel (`update-json-kernel`, `update-json-main`, `verify-json-kernel`)
-9. Generate JSON manifest (`update-json-manifest`)
-
-Each generation step is followed by a `stack build` to ensure subsequent steps see the updated files.
+**Phase 1: DSL → JSON + Haskell kernel** (`heads/haskell/bin/sync-haskell.sh`)
+1. Build the required Haskell executables (`update-json-main`, `update-json-test`,
+   `update-json-manifest`, `verify-json-kernel`, `bootstrap-from-json`,
+   `digest-check`, ...)
+2. Export every kernel and test module to JSON under `dist/json/<pkg>/`
+   (via `update-json-main` + `update-json-test`).
+3. Verify the JSON kernel against the in-memory kernel and write the
+   per-package JSON manifest.
+4. Regenerate the Haskell kernel and test modules from JSON
+   (`bootstrap-from-json --target haskell`).
+5. Post-process generated files (today this is a no-op; see
+   `docs/recipes/maintenance.md` "Known accepted patches").
+6. Run `stack test` (skipped with `--no-tests`).
 
 **Phase 2: Synchronize all target languages**
 - From the worktree root, `./bin/sync-all.sh` regenerates every
@@ -123,10 +124,10 @@ Before tagging a release, run the cross-implementation verification script from 
 
 This script checks:
 1. **Version synchronization** — all version files match (including `VERSION`, Haskell, Java, Python, Scala, and bootstrapping resources)
-2. **Haskell tests** — `stack test` in `packages/hydra-haskell`
+2. **Haskell tests** — `stack test` in `heads/haskell`
 3. **Java tests** — `./gradlew test` from the root (requires Java 11+)
 4. **Python tests** — `pytest` plus `ruff check` and `ruff format --check`
-5. **Scala tests** — `sbt test`
+5. **Scala tests** — `sbt test` in `packages/hydra-scala`
 6. **Lisp tests** — runs `run-tests.sh` for each dialect (Clojure, Common Lisp, Emacs Lisp, Scheme)
 7. **JSON kernel** — verifies the exported JSON kernel round-trips correctly
 

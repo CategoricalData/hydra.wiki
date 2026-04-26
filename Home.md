@@ -53,7 +53,7 @@ Welcome to the Hydra wiki!
 ## Generated output
 
 - [`dist/json/`](https://github.com/CategoricalData/hydra/tree/main/dist/json) - JSON kernel modules (always checked in)
-- [`dist/haskell/`](https://github.com/CategoricalData/hydra/tree/main/dist/haskell) - Generated Haskell kernel and ext coders
+- [`dist/haskell/`](https://github.com/CategoricalData/hydra/tree/main/dist/haskell) - Generated Haskell kernel and per-package coders (`hydra-haskell`, `hydra-java`, `hydra-python`, `hydra-scala`, `hydra-lisp`, `hydra-pg`, `hydra-rdf`, `hydra-ext`, `hydra-coq`, ...)
 - [`dist/java/`](https://github.com/CategoricalData/hydra/tree/main/dist/java) - Generated Java kernel
 - [`dist/python/`](https://github.com/CategoricalData/hydra/tree/main/dist/python) - Generated Python kernel
 - [`dist/scala/`](https://github.com/CategoricalData/hydra/tree/main/dist/scala) - Generated Scala kernel

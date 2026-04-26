@@ -321,7 +321,7 @@ without artificial decomposition into binary edges.
 
 For compatibility with systems like Apache TinkerPop that use binary edges,
 Hydra provides a **property graph mapping** language defined in
-[hydra/pg/mapping](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Ext/Sources/Pg/Mapping.hs).
+[hydra/pg/mapping](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Sources/Pg/Mapping.hs).
 
 Mappings are expressed as **annotations on source schemas**:
 - `@id`: Specifies vertex/edge identity
@@ -372,12 +372,14 @@ The codebase follows a clear separation:
   Common test suite
 
 **Extended sources** (DSL-based, code-generated):
-- [Hydra/Ext/Sources (hydra-pg)](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-pg/src/main/haskell/Hydra/Ext/Sources):
-  Property graph models and coders
-- [Hydra/Ext/Sources (hydra-rdf)](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-rdf/src/main/haskell/Hydra/Ext/Sources):
-  RDF, SHACL, and OWL models
-- [Hydra/Ext/Sources (hydra-ext)](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-ext/src/main/haskell/Hydra/Ext/Sources):
-  Other domain models
+- [Hydra/Sources (hydra-pg)](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-pg/src/main/haskell/Hydra/Sources):
+  Property graph models and coders (Pg, Cypher, Tinkerpop, Graphviz)
+- [Hydra/Sources (hydra-rdf)](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-rdf/src/main/haskell/Hydra/Sources):
+  RDF, SHACL, OWL, ShEx, and XML schema models
+- [Hydra/Sources (hydra-ext)](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-ext/src/main/haskell/Hydra/Sources):
+  Long-tail extension coders (Avro, Protobuf, GraphQL, Cpp, Csharp, Go, Rust, TypeScript, ...)
+- [Hydra/Sources (hydra-coq)](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-coq/src/main/haskell/Hydra/Sources):
+  Coq
 
 **Native implementations**:
 - [Hydra/Lib](https://github.com/CategoricalData/hydra/tree/main/heads/haskell/src/main/haskell/Hydra/Lib)

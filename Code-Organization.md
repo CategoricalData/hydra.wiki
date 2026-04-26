@@ -30,11 +30,16 @@ Code in `bindings/` is not for runtime or bootstrapping and is not subject to th
 ### Directory structure
 
 - **`packages/`** - DSL source packages (Haskell-based)
-  - `packages/hydra-haskell/` - Kernel specifications written in the Hydra DSL
-  - `packages/hydra-pg/` - Property graph models and coders
-  - `packages/hydra-rdf/` - RDF, SHACL, and OWL models
-  - `packages/hydra-ext/` - Other domain models (Go, Rust, TypeScript, etc.)
-  - `packages/hydra-java/`, `packages/hydra-python/`, etc. - Build/packaging metadata
+  - `packages/hydra-kernel/` - Kernel type and term modules (the heart of Hydra,
+    written in the Hydra DSL)
+  - `packages/hydra-haskell/` - Haskell coder DSL sources
+  - `packages/hydra-java/`, `packages/hydra-python/`, `packages/hydra-scala/`,
+    `packages/hydra-lisp/` - Per-target coder DSL sources
+  - `packages/hydra-pg/` - Property graph models and coders (Pg, Cypher, Tinkerpop, Graphviz)
+  - `packages/hydra-rdf/` - RDF, SHACL, OWL, ShEx, and XML schema models
+  - `packages/hydra-ext/` - Long-tail extension coders
+    (Avro, Protobuf, GraphQL, Cpp, Csharp, Go, Rust, TypeScript, Yaml, ...)
+  - `packages/hydra-coq/`, `packages/hydra-javascript/`, `packages/hydra-wasm/` - Additional targets
 
 - **`heads/`** - Hand-written runtime code per language
   - `heads/haskell/` - Haskell primitives, DSL helpers, code generation utilities, tests
@@ -102,12 +107,15 @@ Each Hydra package adapts this pattern to its language and purpose:
 ### Hydra-Haskell
 
 The Haskell implementation serves as the **bootstrapping implementation** for the entire Hydra project.
-Hand-written sources are split between `packages/hydra-haskell/` (DSL sources and kernel specifications)
-and `heads/haskell/` (runtime: primitives, DSL helpers, code generation, tests).
-Generated code lives under `dist/haskell/hydra-kernel/`.
+Hand-written sources are split between `packages/hydra-kernel/` (kernel type and term specifications),
+`packages/hydra-haskell/` (Haskell coder DSL sources), and `heads/haskell/` (runtime: primitives,
+DSL helpers, code generation drivers, tests). Generated code lives under `dist/haskell/`.
 
+- **`packages/hydra-kernel/src/main/haskell/`** contains:
+  - Kernel type and term DSL specifications (`Hydra/Sources/Kernel/Types/`, `Hydra/Sources/Kernel/Terms/`)
+  - Primitive function registration (`Hydra/Sources/Libraries.hs`)
 - **`packages/hydra-haskell/src/main/haskell/`** contains:
-  - Kernel specifications written in DSL (`Hydra/Sources/`)
+  - Haskell coder DSL sources (`Hydra/Sources/Haskell/`)
 
 - **`heads/haskell/src/main/haskell/`** contains:
   - DSL helpers and wrappers (`Hydra/Dsl/Meta/`)
@@ -149,18 +157,19 @@ See [Hydra-Java README](https://github.com/CategoricalData/hydra/blob/main/packa
 Extension modules are organized into three domain-specific packages:
 
 - **`packages/hydra-pg/`** - Property graph models, coders, and related tools
-  - PG data model (`Hydra/Ext/Sources/Pg/`)
+  - PG data model (`Hydra/Sources/Pg/`)
   - GraphSON, GQL, Cypher, TinkerPop syntax models
   - Graphviz support
 
-- **`packages/hydra-rdf/`** - RDF, SHACL, and OWL models
-  - RDF syntax model (`Hydra/Ext/Sources/Rdf/`)
-  - SHACL model and coder (`Hydra/Ext/Sources/Shacl/`)
-  - OWL 2 syntax model (`Hydra/Ext/Sources/Owl/`)
+- **`packages/hydra-rdf/`** - RDF, SHACL, OWL, ShEx, and XML schema models
+  - RDF syntax model (`Hydra/Sources/Rdf/`)
+  - SHACL model and coder (`Hydra/Sources/Shacl/`)
+  - OWL 2 syntax model (`Hydra/Sources/Owl/`)
 
-- **`packages/hydra-ext/`** - Other domain models
-  - Go, Rust, TypeScript syntax models
-  - Kusto, Delta, Datalog, and other miscellaneous models
+- **`packages/hydra-ext/`** - Long-tail extension coders
+  - Avro, Protobuf, GraphQL, Pegasus
+  - Cpp, Csharp, Go, Rust, TypeScript syntax models
+  - Kusto, Delta, Datalog, JSON Schema, YAML, and other miscellaneous models
 
 Generated code for these packages lives in `dist/*/hydra-pg/`, `dist/*/hydra-rdf/`, and `dist/*/hydra-ext/`.
 Demos are in `demos/` at the repository root.
