@@ -172,7 +172,8 @@ Each release entry should include:
 
 ## Haskell releases
 
-We have Haskell code in `packages/hydra-haskell` (kernel DSL sources),
+We have Haskell code in `packages/hydra-kernel/` (kernel DSL sources),
+`packages/hydra-haskell/` (Haskell coder DSL sources),
 `heads/haskell/` (runtime, code generation, and sync scripts),
 and domain packages (`packages/hydra-pg/`, `packages/hydra-rdf/`, `packages/hydra-ext/`).
 The following are Haskell-specific release steps:
