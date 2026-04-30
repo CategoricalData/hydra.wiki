@@ -246,6 +246,11 @@ The following are Java-specific release steps:
     [here](https://categoricaldata.net/hydra/hydra-java/javadoc)
     after the tag is pushed.
 * Publish each artifact to Maven Central via the [Central Portal](https://central.sonatype.com).
+  * **JDK requirement:** the `nmcp` plugin (which the generated `build.gradle` uses to talk
+    to the Central Portal publisher API) requires JDK 17+ to *run* Gradle, even though it
+    targets Java 11 bytecode.
+    Use a native arm64 JDK 18 or 19 on Apple Silicon (the Oracle JDK 17 build is x86_64
+    and runs under Rosetta).
   * **One-time setup:** Generate a user token at
     [Central Portal - Account](https://central.sonatype.com/account)
     and add credentials to `~/.gradle/gradle.properties`
@@ -257,18 +262,20 @@ The following are Java-specific release steps:
     signing.password=<key passphrase>
     signing.secretKeyRingFile=/Users/<you>/.gnupg/secring.gpg
     ```
-  * Publish in dependency order so transitive resolution succeeds.
+  * Publish in dependency order so transitive POM resolution works on the consumer side.
     Run from each `dist/java/<pkg>/` directory:
     ```bash
-    cd dist/java/hydra-kernel && gradle publish
-    cd dist/java/hydra-rdf    && gradle publish
-    cd dist/java/hydra-pg     && gradle publish
-    cd dist/java/hydra-java   && gradle publish
+    cd dist/java/hydra-kernel && gradle publishAggregationToCentralPortal
+    cd dist/java/hydra-rdf    && gradle publishAggregationToCentralPortal
+    cd dist/java/hydra-pg     && gradle publishAggregationToCentralPortal
+    cd dist/java/hydra-java   && gradle publishAggregationToCentralPortal
     ```
-    Each `publish` task signs the artifacts (using the `signing` plugin configured by the
-    generated `build.gradle`) and uploads them to a Sonatype staging repository.
+    The task chain is: build the jar + Javadoc + sources jars, generate a signed POM,
+    package everything into a Central Portal-shaped zip, and upload it via the publisher API.
+    The generated `build.gradle` sets `publishingType = "USER_MANAGED"`,
+    so each upload lands in the Central Portal UI as a separate pending deployment for review.
   * Go to [Deployments](https://central.sonatype.com/publishing/deployments) in the Central Portal.
-    Find the deployments, verify they have passed validation, then click "Publish".
+    Find the four deployments, verify they have passed validation, then click "Publish" on each.
 
 It will take a short time (a couple of minutes) for validation,
 and a longer time (as little as 15 minutes, or as much as nearly an hour) for promotion,
@@ -338,15 +345,67 @@ The following are Python-specific release steps:
     Order does not matter for upload; PyPI accepts each independently.
   * `twine upload wheels/*.whl wheels/*.tar.gz` (or the `uv publish` equivalent).
 * Publish to conda-forge:
-  * The feedstock is being set up via
-    [staged-recipes PR #30887](https://github.com/conda-forge/staged-recipes/pull/30887).
-  * Once the feedstock is established,
-    update the version and hash for each of the five outputs
-    (a single feedstock with multiple outputs is preferred over five separate feedstocks),
-    which triggers automated builds and publishes to the `conda-forge` channel.
-  * Users will install with `pip install hydra-pg` (PyPI) or
-    `conda install -c conda-forge hydra-pg` — transitive deps are resolved automatically,
-    pulling in `hydra-kernel` and `hydra-rdf` as needed.
+
+  conda-forge is maintained for Hydra by [@phreed](https://github.com/phreed) (with
+  [@joshsh](https://github.com/joshsh) as co-maintainer).
+  The feedstock lives at
+  [conda-forge/hydra-python-feedstock](https://github.com/conda-forge/hydra-python-feedstock)
+  and uses the conda-build v3 recipe format (`recipe/recipe.yaml`).
+  The feedstock was established for 0.14.1 as a single-output recipe building only the
+  `hydra-python` package (the rollup wheel of the time);
+  0.15 is the first release that ships multi-output, so the recipe needs a structural
+  update in addition to the usual version + hash bump.
+
+  **One-time structural update for 0.15** (handled in the same PR as the version bump):
+
+  - Convert the `recipe/recipe.yaml` from the single-output shape used through 0.14
+    to a **multi-output recipe** producing one conda package per Python wheel:
+    `hydra-kernel`, `hydra-rdf`, `hydra-pg`, `hydra-ext`, `hydra-python`.
+    The feedstock repo name (`hydra-python-feedstock`) does NOT change — conda-forge
+    convention is one feedstock-with-many-outputs per upstream project, named after
+    the most prominent output. The five `package:` outputs each declare their own
+    `requirements.run` so transitive deps resolve at install time.
+  - Source remains the GitHub release tarball
+    (`https://github.com/CategoricalData/hydra/archive/refs/tags/${{ version }}.tar.gz`),
+    NOT the PyPI sdists. Each output's build script `cd`s into the relevant subdirectory
+    of the unpacked tarball — for 0.15, that's `dist/python/<pkg>/` rather than the old
+    top-level `hydra-python/`.
+  - The downstream packages (`hydra-rdf`, `hydra-pg`, `hydra-ext`, `hydra-python`) declare
+    `run` requirements on `hydra-kernel` and (for `hydra-pg`) `hydra-rdf`.
+    Pin the inter-output dependencies tightly to the same version using
+    `${{ pin_subpackage('hydra-kernel', exact=True) }}` so the five outputs march in
+    lockstep.
+
+  **Per-release update workflow** (after the structural update is in place):
+
+  1. Wait until the GitHub release tag is pushed (the feedstock pulls the source tarball
+     from there, not from PyPI).
+  2. The conda-forge-webservices bot ([regro-cf-autotick-bot](https://github.com/regro-cf-autotick-bot))
+     usually opens a version-bump PR within an hour of the new tag appearing on GitHub.
+     Watch
+     [conda-forge/hydra-python-feedstock/pulls](https://github.com/conda-forge/hydra-python-feedstock/pulls)
+     and review the PR when it lands.
+  3. If the auto-bot doesn't pick up the release (e.g. for the first multi-output release,
+     or when the recipe schema changed), open the PR by hand:
+     - Fork [conda-forge/hydra-python-feedstock](https://github.com/conda-forge/hydra-python-feedstock).
+     - In a feature branch, edit `recipe/recipe.yaml`:
+       update the `context.version` and the `source.sha256`.
+       Compute the SHA256 of the GitHub release tarball with:
+       ```bash
+       curl -sL https://github.com/CategoricalData/hydra/archive/refs/tags/0.15.0.tar.gz | shasum -a 256
+       ```
+     - Open a PR against `main`.
+       conda-forge's CI will rebuild every output for every supported platform
+       (linux-64, osx-64, osx-arm64, win-64) and validate that the recipe is sound.
+     - Once green, a feedstock maintainer merges; conda-forge-admin re-renders and the
+       packages publish to the `conda-forge` channel within an hour or two.
+
+  Users install with:
+
+  ```bash
+  conda install -c conda-forge hydra-pg
+  # transitive run deps pull hydra-kernel + hydra-rdf automatically
+  ```
 
 ## Script reference
 
