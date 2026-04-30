@@ -19,9 +19,10 @@ Releases are currently performed from the `main` branch and involve the followin
    This must happen before syncing
    so that the new version appears in all generated code, documentation, and packages.
 1. Regenerate all implementations using `bin/sync-all.sh` (see "Synchronizing all implementations" below).
-1. Run `./bin/verify-release.sh` from the repository root
-   to confirm all implementations are consistent and passing
-   (see "Pre-release verification" below).
+1. Run `./bin/prepare-release.sh` from the repository root.
+   This verifies that all implementations are consistent and passing,
+   and produces upload-ready release artifacts in `release-artifacts/`
+   (see "Release preparation" below).
 1. Update `CHANGELOG.md` (see "Updating the changelog" below).
 1. Commit all changes and tag the release
    (e.g. `git tag 0.13.0 -m '0.13.0 release' HEAD`, then `git push && git push --tags`).
@@ -29,9 +30,9 @@ Releases are currently performed from the `main` branch and involve the followin
 
 ```bash
 # Recommended release commands
-bin/bump-version.sh 0.13.0        # Bump version everywhere
+bin/bump-version.sh 0.13.0         # Bump version everywhere
 bin/sync-all.sh                    # Regenerate all implementations
-bin/verify-release.sh              # Pre-release verification
+bin/prepare-release.sh             # Verify + build upload-ready artifacts
 # Update CHANGELOG.md, commit, tag, push, publish
 ```
 
@@ -65,7 +66,7 @@ The script validates the version format (X.Y.Z), writes it to the `VERSION` file
 | `heads/python/pyproject.toml` | `version = "0.15.0"` |
 | `demos/bootstrapping/resources/python/pyproject.toml` | `version = "0.15.0"` |
 
-The `./bin/verify-release.sh` script checks that all version strings match.
+The `./bin/prepare-release.sh` script checks that all version strings match.
 
 ## Synchronizing all implementations
 
@@ -114,27 +115,45 @@ All generation steps use `-K256M -A32M` RTS flags to avoid stack overflow.
 
 The individual sync scripts can also be run separately during development. See the script reference below.
 
-## Pre-release verification
+## Release preparation
 
-Before tagging a release, run the cross-implementation verification script from the repository root:
+Before tagging a release, run the preparation script from the repository root:
 
 ```bash
-./bin/verify-release.sh
+./bin/prepare-release.sh
 ```
 
-This script checks:
-1. **Version synchronization** — all version files match (including `VERSION`, Haskell, Java, Python, Scala, and bootstrapping resources)
-2. **Haskell tests** — `stack test` in `heads/haskell`
-3. **Java tests** — `./gradlew test` from the root (requires Java 11+)
-4. **Python tests** — `pytest` plus `ruff check` and `ruff format --check`
-5. **Scala tests** — `sbt test` in `packages/hydra-scala`
-6. **Lisp tests** — runs `run-tests.sh` for each dialect (Clojure, Common Lisp, Emacs Lisp, Scheme)
-7. **JSON kernel** — verifies the exported JSON kernel round-trips correctly
+This script verifies that all implementations are consistent and passing,
+and produces the upload-ready artifacts in `release-artifacts/`:
 
-The script produces log files
-(`verify-haskell.log`, `verify-ext.log`, `verify-java.log`, `verify-python.log`)
-and a summary with pass/fail status.
-All checks must pass before proceeding with the release.
+1. **Version synchronization** — all version files match (`VERSION`, Haskell, Java, Python, Scala, and bootstrapping resources).
+2. **Haskell tests** — `stack test` in `heads/haskell`.
+3. **Java tests** — `./gradlew test` from the root (requires Java 11+).
+4. **Python tests** — `pytest` plus `ruff check` and `ruff format --check`.
+5. **Scala tests** — `sbt test` in `packages/hydra-scala`.
+6. **Lisp tests** — runs `run-tests.sh` for each dialect (Clojure, Common Lisp, Emacs Lisp, Scheme).
+7. **JSON kernel** — verifies the exported JSON kernel round-trips correctly.
+8. **Lexicon freshness** — `docs/hydra-lexicon.txt` matches the current Haskell kernel.
+9. **Hackage sdist on case-sensitive filesystem** —
+   the Hackage build infrastructure runs on Linux (case-sensitive ext4),
+   while macOS HFS+/APFS hides duplicate-with-different-case directory clashes.
+   This step assembles the sdist on a case-sensitive disk image (macOS) or
+   plain temp dir (Linux), then runs `cabal v2-build --dry-run` against it
+   to catch GHC-28623 ("file name does not match module name") errors
+   without paying for a full compile.
+10. **Haddock-for-Hackage docs** —
+   builds the Haddock tarball from the validated sdist.
+   Hackage's auto-doc-builder is best-effort and frequently fails on packages
+   with many transitive deps, so we pre-build locally and upload via
+   `cabal upload --documentation --publish` after release
+   (see "Haskell releases" below).
+
+On success the script writes:
+
+- `release-artifacts/hydra-<version>.tar.gz`      — the Hackage sdist
+- `release-artifacts/hydra-<version>-docs.tar.gz` — the Haddock-for-Hackage docs
+
+Per-step logs land in `verify-logs/`. All checks must pass before proceeding with the release.
 
 ## Updating the changelog
 
@@ -190,13 +209,34 @@ The following are Haskell-specific release steps:
   and also remove any no-longer-needed dependencies.
 * Initiate the release of the Haskell head to Hackage
   (note that only the Haskell head is currently published to Hackage):
-  * Run `stack sdist`.
-  * Click the Upload link on the [Hackage page](https://hackage.haskell.org/upload),
-    selecting the *.tar.gz which was just built.
-    You will initially see "Documentation|Unavailable" on the published page
-    even though the version is immediately updated;
-    it apparently takes some time for the build to complete.
-    You will see "Build|InstalOk" and "Documentation|Available" once it is done.
+  * `bin/prepare-release.sh` already produced the upload-ready sdist and
+    Haddock-for-Hackage tarball under `release-artifacts/`.
+    The `assemble-hackage-sdist.sh` step inside it is a 0.15-only bridge:
+    the hydra-haskell head's `package.yaml` declares many `hs-source-dirs:`
+    entries pointing at sibling trees (`../../packages/...`,
+    `../../dist/haskell/...`, `../../demos/...`), which Cabal forbids in a
+    published package.
+    The assembler stages every referenced source tree into a flat
+    self-contained layout, rewrites `package.yaml` to drop the external paths,
+    and runs `stack sdist` from there.
+    Starting with 0.16, this assembler will be removed:
+    `stack sdist` will run directly from each `dist/haskell/<pkg>/` directory,
+    matching the per-package layout already used for Java + Python in 0.15.
+  * Upload the sdist:
+    ```bash
+    cabal upload --publish release-artifacts/hydra-<version>.tar.gz
+    ```
+    (or click the Upload link at <https://hackage.haskell.org/upload> and select
+    the same file). The version becomes visible on the package page immediately.
+  * Upload pre-built docs:
+    ```bash
+    cabal upload --documentation --publish \
+                 release-artifacts/hydra-<version>-docs.tar.gz
+    ```
+    Hackage's auto-doc-builder is unreliable for packages with many transitive
+    deps, so we always upload pre-built docs rather than trusting the
+    auto-build. The docs tarball was already validated by `prepare-release.sh`,
+    so this is just an upload — no second build.
   * Check the Hackage release [here](https://hackage.haskell.org/package/hydra) when it is ready.
 
 ## Java releases
@@ -422,11 +462,12 @@ all scripts and Stack executables (including internal ones called by the sync sc
 | `sync.sh` | `bin/` | Matrix tool for prep before a bootstrapping run. Supports `--hosts`, `--targets`, `--no-tests`. |
 | `sync-default.sh` | `bin/` | Shorthand for `sync.sh --hosts haskell,java,python --targets haskell,java,python`. |
 | `sync-<lang>.sh` | `bin/` | Per-language wrapper (`sync-java.sh`, `sync-python.sh`, `sync-scala.sh`, `sync-clojure.sh`, `sync-scheme.sh`, `sync-common-lisp.sh`, `sync-emacs-lisp.sh`). Each sets host == target for one language. |
-| `verify-release.sh` | `bin/` | Cross-implementation pre-release verification. |
+| `prepare-release.sh` | `bin/` | Cross-implementation pre-release preparation: runs all verification steps and produces upload-ready sdist + Haddock-for-Hackage docs in `release-artifacts/`. |
 | `update-javadoc.sh` | `bin/` | Regenerate JavaDoc HTML for `packages/hydra-java`. |
 | `assemble-distribution.sh` | `heads/<lang>/bin/` | Layer 2 per-package assembler. Takes `<pkg>`, writes `dist/<lang>/<pkg>/`. Called by `sync-packages.sh`. For `hydra-kernel`, also copies the hand-written runtime support; for every package, generates a per-package `build.gradle` (Java) or `pyproject.toml` (Python). |
 | `test-distribution.sh` | `heads/<lang>/bin/` | Layer 2.5 per-target tester. |
 | `copy-kernel-runtime.sh` | `heads/{java,python}/bin/` | Per-language helper invoked by `assemble-distribution.sh hydra-kernel` to copy the hand-written runtime classes from `heads/<lang>/src/main/<lang>/` into the kernel dist. Skips multi-coder driver classes (e.g. `Bootstrap`, `Generation`) and third-party-binding files (cypher/gql/RDF native). |
+| `assemble-hackage-sdist.sh` | `heads/haskell/bin/` | 0.15-only bridge that flattens the multi-source-dir hydra-haskell head into a self-contained Hackage sdist tarball at `build/hackage/hydra-<version>.tar.gz`. To be removed in 0.16 once `stack sdist` runs per-package from `dist/haskell/<pkg>/`. |
 | `generate-java-package-build.py` | `bin/lib/` | Emits a standalone `dist/java/<pkg>/build.gradle` + `settings.gradle` from `packages/<pkg>/package.json` and `VERSION`. Inter-Hydra deps emit as `api 'net.fortytwo.hydra:<dep>:<version>'`. |
 | `generate-python-package-build.py` | `bin/lib/` | Emits a standalone `dist/python/<pkg>/pyproject.toml` from `packages/<pkg>/package.json` and `VERSION`. Inter-Hydra deps emit as `"<dep> == <version>"`. |
 | `transform-json-to-<lang>.sh` | `heads/haskell/bin/` | Layer 1 transform. Thin wrapper over `bootstrap-from-json` for one (pkg, source-set). |
