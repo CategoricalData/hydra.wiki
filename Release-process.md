@@ -208,6 +208,33 @@ We have Java code in `packages/hydra-java` and `heads/java/`,
 with a master Gradle build in the root directory
 (see [build.gradle](https://github.com/CategoricalData/hydra/blob/main/build.gradle)
 and [settings.gradle](https://github.com/CategoricalData/hydra/blob/main/settings.gradle)).
+
+Starting with 0.15, the Java release ships **per-package Maven artifacts** rather than a single
+`hydra-java` rollup.
+Each `dist/java/<pkg>/` directory is a self-contained, publishable Gradle build with a generated
+`build.gradle` and `settings.gradle`.
+The published artifacts under group `net.fortytwo.hydra` are:
+
+| Artifact | Description | `api` dependencies |
+|----------|-------------|--------------------|
+| `hydra-kernel` | Core types, terms, DSL, eval, primitives + the Java runtime support classes (`hydra.util.*`, `hydra.lib.*`, `hydra.dsl.*`, `hydra.tools.*`, plus `Adapters`/`Coders`). Self-contained; downstream packages depend on this. | (none) |
+| `hydra-pg` | Property graph model, coders, GraphSON, TinkerPop. | `hydra-kernel`, `hydra-rdf` |
+| `hydra-rdf` | RDF, OWL, SHACL, ShEx, XML Schema models. | `hydra-kernel` |
+| `hydra-java` | Java syntax, serde, and coder (generates Java code from Hydra schemas). | `hydra-kernel` |
+
+`hydra-ext` (Avro, Protobuf, GraphQL, Pegasus, etc.) is intentionally NOT in the 0.15 Java
+publish set due to a known Java-coder limitation with parametric union case-elimination on
+concretely-instantiated arguments;
+see [issue #TBD](https://github.com/CategoricalData/hydra/issues) for the 0.16 work item.
+
+Each artifact's `build.gradle` is regenerated from `packages/<pkg>/package.json` (which declares
+the inter-package `dependencies` array) and the worktree's `VERSION` file by
+`bin/lib/generate-java-package-build.py`.
+The kernel additionally has the hand-written runtime support copied in by
+`heads/java/bin/copy-kernel-runtime.sh`.
+Both are invoked automatically from `heads/java/bin/assemble-distribution.sh`,
+so a clean `bin/sync.sh` produces ready-to-publish trees.
+
 The following are Java-specific release steps:
 * Set up your Java environment as described in the
   [Hydra-Java README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-java/README.md).
@@ -218,43 +245,44 @@ The following are Java-specific release steps:
   * Check the updated hydra-java JavaDocs
     [here](https://categoricaldata.net/hydra/hydra-java/javadoc)
     after the tag is pushed.
-* Publish `packages/hydra-java` to Maven Central
-  via the [Central Portal](https://central.sonatype.com).
+* Publish each artifact to Maven Central via the [Central Portal](https://central.sonatype.com).
   * **One-time setup:** Generate a user token at
     [Central Portal - Account](https://central.sonatype.com/account)
-    and add credentials to `gradle.properties` in the root directory
+    and add credentials to `~/.gradle/gradle.properties`
     (do NOT check this file in):
     ```
     sonatypeUsername=<token-username>
     sonatypePassword=<token-password>
+    signing.keyId=<short key id>
+    signing.password=<key passphrase>
+    signing.secretKeyRingFile=/Users/<you>/.gnupg/secring.gpg
     ```
-  * **Publish both subprojects and close in a single invocation**
-    (important -- running publish and close in separate invocations will fail
-    because the plugin loses track of the staging repository):
+  * Publish in dependency order so transitive resolution succeeds.
+    Run from each `dist/java/<pkg>/` directory:
     ```bash
-    ./gradlew :hydra-java:publishToSonatype closeAndReleaseSonatypeStagingRepository
+    cd dist/java/hydra-kernel && gradle publish
+    cd dist/java/hydra-rdf    && gradle publish
+    cd dist/java/hydra-pg     && gradle publish
+    cd dist/java/hydra-java   && gradle publish
     ```
-  * If you already published in separate invocations and need to close manually,
-    you can use the staging API directly:
-    ```bash
-    # List open staging repositories
-    TOKEN=$(echo -n "<username>:<password>" | base64)
-    curl -s -H "Authorization: Bearer $TOKEN" \
-      "https://ossrh-staging-api.central.sonatype.com/manual/search/repositories"
-
-    # Close them (replace the IDs with the ones from the list)
-    curl -s -X POST -H "Authorization: Bearer $TOKEN" \
-      -H "Content-Type: application/json" \
-      -d '{"data":{"stagedRepositoryIds":["<repo-id-1>","<repo-id-2>"],"description":"Closing for release","autoDropAfterRelease":true}}' \
-      "https://ossrh-staging-api.central.sonatype.com/service/local/staging/bulk/close"
-    ```
+    Each `publish` task signs the artifacts (using the `signing` plugin configured by the
+    generated `build.gradle`) and uploads them to a Sonatype staging repository.
   * Go to [Deployments](https://central.sonatype.com/publishing/deployments) in the Central Portal.
-    Find the deployment(s), verify they have passed validation, then click "Publish".
+    Find the deployments, verify they have passed validation, then click "Publish".
 
 It will take a short time (a couple of minutes) for validation,
 and a longer time (as little as 15 minutes, or as much as nearly an hour) for promotion,
 before you can find the release through [Maven Central](https://central.sonatype.com).
 Hydra releases are [here](https://central.sonatype.com/search?q=net.fortytwo.hydra).
+
+A consumer of any of the above artifacts only needs to declare the highest-level
+dependency they care about; transitive resolution pulls the rest:
+
+```gradle
+dependencies {
+    implementation 'net.fortytwo.hydra:hydra-pg:0.15.0'   // pulls hydra-rdf and hydra-kernel
+}
+```
 
 ## Python releases
 
@@ -262,20 +290,63 @@ Hydra-Python is a **complete Hydra implementation** that passes all tests in the
 It requires Python 3.12 or later
 and uses [uv](https://github.com/astral-sh/uv) for dependency management.
 
+Starting with 0.15, the Python release ships **per-package wheels** rather than a single
+`hydra` rollup.
+Each `dist/python/<pkg>/` directory is a self-contained build with a generated
+`pyproject.toml`.
+All Hydra wheels participate in the `hydra` namespace via
+[PEP 420 implicit namespace packages](https://peps.python.org/pep-0420/):
+no wheel ships a top-level `hydra/__init__.py`,
+so multiple wheels install side-by-side and merge their `hydra.*` contents at import time.
+Subpackages (`hydra.core`, `hydra.rdf.syntax`, etc.) DO have regular `__init__.py` files;
+only the namespace root is implicit.
+
+The published wheels are:
+
+| Distribution | Description | `dependencies` |
+|--------------|-------------|----------------|
+| `hydra-kernel` | Core types, terms, DSL, eval, primitives + Python runtime support (`hydra.lib.*`, `hydra.dsl.*`, `hydra.sources.*`, `hydra.tools`). Self-contained. | (none) |
+| `hydra-pg` | Property graph model, coders, GraphSON, TinkerPop. | `hydra-kernel`, `hydra-rdf` |
+| `hydra-rdf` | RDF, OWL, SHACL, ShEx, XML Schema models. | `hydra-kernel` |
+| `hydra-ext` | Avro, Protobuf, GraphQL, Pegasus, C++, Rust, Go extension models. | `hydra-kernel` |
+| `hydra-python` | Python syntax, serde, and coder. | `hydra-kernel` |
+
+Each wheel's `pyproject.toml` is regenerated from `packages/<pkg>/package.json` and the
+worktree's `VERSION` file by `bin/lib/generate-python-package-build.py`.
+The kernel additionally has the hand-written runtime support copied in by
+`heads/python/bin/copy-kernel-runtime.sh`.
+Both are invoked automatically from `heads/python/bin/assemble-distribution.sh`.
+
 The following are Python-specific release steps:
 
 * Set up your Python environment as described in the
   [Hydra-Python README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-python/README.md).
+* Build each wheel from its `dist/python/<pkg>/` directory.
+  Any of these tools work; pick one:
+  ```bash
+  cd dist/python/hydra-kernel && python -m build --wheel --sdist --outdir ../../../wheels
+  cd dist/python/hydra-rdf    && python -m build --wheel --sdist --outdir ../../../wheels
+  cd dist/python/hydra-pg     && python -m build --wheel --sdist --outdir ../../../wheels
+  cd dist/python/hydra-ext    && python -m build --wheel --sdist --outdir ../../../wheels
+  cd dist/python/hydra-python && python -m build --wheel --sdist --outdir ../../../wheels
+  ```
+  Producing both `.whl` and `.tar.gz` (sdist) per package is recommended for maximal
+  installer compatibility.
+* Publish to PyPI:
+  * Use [twine](https://pypi.org/project/twine/) or
+    [uv publish](https://docs.astral.sh/uv/guides/publish/) to upload from the wheels directory.
+    Order does not matter for upload; PyPI accepts each independently.
+  * `twine upload wheels/*.whl wheels/*.tar.gz` (or the `uv publish` equivalent).
 * Publish to conda-forge:
-  * Hydra-Python will be distributed via [conda-forge](https://conda-forge.org)
-    starting with the 0.13 release.
   * The feedstock is being set up via
     [staged-recipes PR #30887](https://github.com/conda-forge/staged-recipes/pull/30887).
-  * Once the feedstock is established, new releases are published by updating the version and hash
-    in the feedstock recipe,
-    which triggers an automated build and publish to the `conda-forge` channel.
-  * Users will install with: `conda install -c conda-forge hydra`
-    (or the equivalent `mamba`/`pixi` command).
+  * Once the feedstock is established,
+    update the version and hash for each of the five outputs
+    (a single feedstock with multiple outputs is preferred over five separate feedstocks),
+    which triggers automated builds and publishes to the `conda-forge` channel.
+  * Users will install with `pip install hydra-pg` (PyPI) or
+    `conda install -c conda-forge hydra-pg` — transitive deps are resolved automatically,
+    pulling in `hydra-kernel` and `hydra-rdf` as needed.
 
 ## Script reference
 
@@ -294,7 +365,10 @@ all scripts and Stack executables (including internal ones called by the sync sc
 | `sync-<lang>.sh` | `bin/` | Per-language wrapper (`sync-java.sh`, `sync-python.sh`, `sync-scala.sh`, `sync-clojure.sh`, `sync-scheme.sh`, `sync-common-lisp.sh`, `sync-emacs-lisp.sh`). Each sets host == target for one language. |
 | `verify-release.sh` | `bin/` | Cross-implementation pre-release verification. |
 | `update-javadoc.sh` | `bin/` | Regenerate JavaDoc HTML for `packages/hydra-java`. |
-| `assemble-distribution.sh` | `heads/<lang>/bin/` | Layer 2 per-package assembler. Takes `<pkg>`, writes `dist/<lang>/<pkg>/`. Called by `sync-packages.sh`. |
+| `assemble-distribution.sh` | `heads/<lang>/bin/` | Layer 2 per-package assembler. Takes `<pkg>`, writes `dist/<lang>/<pkg>/`. Called by `sync-packages.sh`. For `hydra-kernel`, also copies the hand-written runtime support; for every package, generates a per-package `build.gradle` (Java) or `pyproject.toml` (Python). |
 | `test-distribution.sh` | `heads/<lang>/bin/` | Layer 2.5 per-target tester. |
+| `copy-kernel-runtime.sh` | `heads/{java,python}/bin/` | Per-language helper invoked by `assemble-distribution.sh hydra-kernel` to copy the hand-written runtime classes from `heads/<lang>/src/main/<lang>/` into the kernel dist. Skips multi-coder driver classes (e.g. `Bootstrap`, `Generation`) and third-party-binding files (cypher/gql/RDF native). |
+| `generate-java-package-build.py` | `bin/lib/` | Emits a standalone `dist/java/<pkg>/build.gradle` + `settings.gradle` from `packages/<pkg>/package.json` and `VERSION`. Inter-Hydra deps emit as `api 'net.fortytwo.hydra:<dep>:<version>'`. |
+| `generate-python-package-build.py` | `bin/lib/` | Emits a standalone `dist/python/<pkg>/pyproject.toml` from `packages/<pkg>/package.json` and `VERSION`. Inter-Hydra deps emit as `"<dep> == <version>"`. |
 | `transform-json-to-<lang>.sh` | `heads/haskell/bin/` | Layer 1 transform. Thin wrapper over `bootstrap-from-json` for one (pkg, source-set). |
 | `transform-haskell-dsl-to-json.sh` | `heads/haskell/bin/` | Layer 1 transform. Supports `--package <pkg>` (one package) or `--all` (batch mode, one universe load). |
