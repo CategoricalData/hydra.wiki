@@ -197,6 +197,14 @@ though the kernel import blocks are available as a template.
 - Standard library: `qualified Data.Map as M`, `qualified Data.List as L`,
   `qualified Data.Set as S`, `qualified Data.Maybe as Y`
 
+**Alias naming**: a Hydra-module alias is the trailing component of the module path,
+in PascalCase.
+`Hydra.Dsl.Meta.Lib.Lists` becomes `Lists`, not `MetaLib` or `MetaLists`;
+`Hydra.Sources.Kernel.Lib.Default.All` becomes `DefaultAll`, not `DefaultLib`.
+Use a longer compound only when the bare trailing name would collide with another import
+in the same file.
+Standard-library aliases follow the established single-letter conventions above.
+
 **Formatting**:
 - Align the `as` clauses using spaces for readability.
 - Group Hydra imports first, then standard library imports.
