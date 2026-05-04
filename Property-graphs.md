@@ -157,10 +157,18 @@ including vertex/edge patterns, projections, and binary/unary expressions.
 
 The validation module in
 [Validate/Pg.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Sources/Validate/Pg.hs)
-provides functions for validating property graphs against schemas:
+provides functions for validating property graphs against schemas.
+Each validator takes a `ValidationProfile` (from `hydra.validation`) that
+controls which checks are active and how findings are classified, and
+returns a `ValidationResult` accumulating errors and warnings up to
+caller-specified bounds:
 - `validateGraph`: Validates an entire graph
 - `validateVertex` / `validateEdge`: Validates individual elements
 - `validateProperties`: Validates property types and values
+
+`defaultPgProfile` ships in the same module as a sensible default
+(every PG check classified as an error; `maxErrors = 1` for legacy
+"first error wins" semantics).
 
 ## Conversion to RDF
 
