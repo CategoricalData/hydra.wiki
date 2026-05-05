@@ -60,7 +60,6 @@ Hydra's literal types map to XSD datatypes:
 | Bigint | `xsd:integer` |
 | Float32 | `xsd:float` |
 | Float64 | `xsd:double` |
-| Bigfloat | `xsd:decimal` |
 
 ### Types without SHACL equivalents
 
