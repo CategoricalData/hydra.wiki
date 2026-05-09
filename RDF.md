@@ -101,8 +101,13 @@ Hydra names are converted to IRIs using a URN-based scheme:
 
 ## Serialization
 
-RDF graphs are serialized to [N-Triples](https://www.w3.org/TR/n-triples/) format
-via [Hydra/Sources/Rdf/Serde.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-rdf/src/main/haskell/Hydra/Sources/Rdf/Serde.hs).
+RDF graphs are serialized to [N-Triples](https://www.w3.org/TR/n-triples/),
+the line-based plain-text format that's the standard interchange syntax for triples.
+Unicode in literals is preserved verbatim, so non-ASCII text such as smart quotes,
+accented letters, and CJK characters round-trips cleanly.
+
+For details of the public API and exact escaping rules,
+see the [hydra-rdf README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-rdf/README.md).
 
 ## OWL support
 
@@ -136,6 +141,12 @@ Several tools use the RDF/SHACL coder:
   See the [Avro demo](https://github.com/CategoricalData/hydra/tree/main/demos/avro).
 - **PG to RDF** ([Pg/Rdf/Mappings.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Sources/Pg/Rdf/Mappings.hs)):
   Converts property graph vertices and edges to RDF descriptions.
+- **SHACL demo** ([demos/shacl](https://github.com/CategoricalData/hydra/tree/main/demos/shacl)):
+  End-to-end example that generates SHACL shapes from Hydra kernel types,
+  encodes kernel modules as N-Triples, and validates the data against the shapes.
+- **GenPG demo** ([demos/genpg](https://github.com/CategoricalData/hydra/tree/main/demos/genpg)):
+  Transforms relational CSV data into a property graph and emits it as either GraphSON
+  or RDF/SHACL N-Triples.
 
 ## See also
 
