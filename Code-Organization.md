@@ -161,7 +161,8 @@ Extension modules are organized into three domain-specific packages:
   - GraphSON, GQL, Cypher, TinkerPop syntax models
   - Graphviz support
 
-- **`packages/hydra-rdf/`** - RDF, SHACL, OWL, ShEx, and XML schema models
+- **`packages/hydra-rdf/`** - RDF, SHACL, OWL, ShEx, and XML schema models.
+  See the [Hydra-RDF README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-rdf/README.md).
   - RDF syntax model (`Hydra/Sources/Rdf/`)
   - SHACL model and coder (`Hydra/Sources/Shacl/`)
   - OWL 2 syntax model (`Hydra/Sources/Owl/`)
