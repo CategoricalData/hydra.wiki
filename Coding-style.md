@@ -162,72 +162,26 @@ definitions = [
 
 ### Import conventions
 
-Hydra source files follow a consistent import structure. The general rule is: **qualify by default,
-and only unqualify modules that are conventional for the kind of file you are writing.** Which
-modules are unqualified depends on the module type.
+Hydra Haskell DSL source files follow a consistent import structure across eight categories
+of source module. The general rule is: **qualify by default, and unqualify only the small set
+of modules that are central to what the file builds.**
 
-**Always unqualified**:
-- `Hydra.Kernel`
-- `Prelude hiding ((++))` -- Hydra redefines `(++)` for string concatenation
+For the canonical import block of each category, see
+[Import conventions](https://github.com/CategoricalData/hydra/blob/main/docs/import-conventions.md)
+in the main repo. The eight categories are:
 
-**Unqualified in term modules** (e.g., `Hydra.Sources.Kernel.Terms.*`, `Hydra.Sources.Json.*`):
-- `Hydra.Sources.Libraries`
-- `Hydra.Dsl.Meta.Phantoms as Phantoms`
-- `Hydra.Dsl.Meta.Lib.Strings as Strings`
+1. `kernel type modules` — Hydra-kernel types
+2. `type-level sources outside of the kernel` — Per-language types (host/target ASTs)
+3. `kernel terms modules` — Hydra-kernel term constants
+4. `kernel terms modules with DeepCore` — Encoders/decoders/extractors
+5. `term-level sources outside of the kernel` — Per-language term constants (coders, etc.)
+6. `tests` — Test groups whose `@@` is binding application
+7. `term-encoded tests` — Test groups whose `@@` builds Hydra-runtime term applications (lambdas, primitives)
+8. `kernel test fixtures` — Named term/type/binding fixtures used by tests
 
-**Unqualified in type modules** (e.g., `Hydra.Sources.Kernel.Types.*`):
-- `Hydra.Sources.Kernel.Types.All`
-- `Hydra.Dsl.Bootstrap`
-- `Hydra.Dsl.Types` (with specific operator imports like `(>:)`, `(@@)`, `(~>)`)
-
-**Unqualified in test group modules**:
-- `Hydra.Sources.Libraries`
-- `Hydra.Dsl.Meta.Phantoms as Phantoms`
-- `Hydra.Dsl.Meta.Lib.Strings as Strings`
-
-Each class of kernel module has a **conventional import block** that is copied verbatim into every
-source file in that class, to maintain uniformity. When creating a new module, copy the import block
-from an existing module of the same kind. These conventions apply to the Hydra kernel and its
-extensions; developers of third-party applications are free to use whatever conventions they like,
-though the kernel import blocks are available as a template.
-
-**Qualified imports** (everything else):
-- Library DSLs: `qualified Hydra.Dsl.Meta.Lib.Lists as Lists`, `... as Maps`, `... as Math`, etc.
-- Meta DSL wrappers: `qualified Hydra.Dsl.Meta.Core as Core`, `... as Graph`
-- Standard library: `qualified Data.Map as M`, `qualified Data.List as L`,
-  `qualified Data.Set as S`, `qualified Data.Maybe as Y`
-
-**Alias naming**: a Hydra-module alias is the trailing component of the module path,
-in PascalCase.
-`Hydra.Dsl.Meta.Lib.Lists` becomes `Lists`, not `MetaLib` or `MetaLists`;
-`Hydra.Sources.Kernel.Lib.Default.All` becomes `DefaultAll`, not `DefaultLib`.
-Use a longer compound only when the bare trailing name would collide with another import
-in the same file.
-Standard-library aliases follow the established single-letter conventions above.
-
-**Formatting**:
-- Align the `as` clauses using spaces for readability.
-- Group Hydra imports first, then standard library imports.
-
-```haskell
-import Hydra.Kernel
-import Hydra.Sources.Libraries
-import           Hydra.Dsl.Meta.Lib.Strings   as Strings
-import           Hydra.Dsl.Meta.Phantoms       as Phantoms
-import qualified Hydra.Dsl.Meta.Core           as Core
-import qualified Hydra.Dsl.Meta.Graph          as Graph
-import qualified Hydra.Dsl.Meta.Lib.Lists      as Lists
-import qualified Hydra.Dsl.Meta.Lib.Logic      as Logic
-import qualified Hydra.Dsl.Meta.Lib.Maps       as Maps
-import qualified Hydra.Dsl.Meta.Lib.Math       as Math
-import qualified Hydra.Dsl.Meta.Lib.Maybes     as Maybes
-import           Hydra.Sources.Kernel.Types.All
-import           Prelude hiding ((++))
-import qualified Data.List                     as L
-import qualified Data.Map                      as M
-import qualified Data.Maybe                    as Y
-import qualified Data.Set                      as S
-```
+Each category has a canonical comment tag (the names above in backticks) placed above its
+import block. When creating a new module, copy the import block from an existing module of
+the same category.
 
 ### Naming conventions
 

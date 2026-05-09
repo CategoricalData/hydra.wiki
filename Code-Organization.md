@@ -156,7 +156,8 @@ See [Hydra-Java README](https://github.com/CategoricalData/hydra/blob/main/packa
 
 Extension modules are organized into three domain-specific packages:
 
-- **`packages/hydra-pg/`** - Property graph models, coders, and related tools
+- **`packages/hydra-pg/`** - Property graph models, coders, and related tools.
+  See the [Hydra-PG README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/README.md).
   - PG data model (`Hydra/Sources/Pg/`)
   - GraphSON, GQL, Cypher, TinkerPop syntax models
   - Graphviz support
