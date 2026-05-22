@@ -35,6 +35,20 @@ You can embed computational elements within a graph
 and conversely, represent programs as graph structures
 that can be queried, transformed, and analyzed like data.
 
+### The LambdaGraph isomorphism
+
+The Curry-Howard isomorphism gives programming languages a bridge to logic;
+LambdaGraph extends that bridge to graphs.
+Knowledge engineering and programming-language theory each have substantial toolkits
+for representing structure, validating it, and reasoning over it,
+but the two have developed largely in parallel.
+LambdaGraph identifies their objects: schemas are graphs are types,
+instances are graphs are terms — so each field's toolkit becomes applicable in the other's territory.
+The practical consequence is that domain-modeling languages like Protobuf, Avro, JSON Schema, and GraphQL —
+which were designed as serialization formats or API languages —
+gain an interoperable peer with the structural depth of an ontology
+and the leanness of a code-generated interchange schema.
+
 ## Core data structures
 
 ### Type
