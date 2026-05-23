@@ -163,7 +163,7 @@ A `Module` is an organizational unit consisting of:
 - Optional **description**
 
 Modules provide namespacing and dependency management.
-The Hydra kernel is organized into modules like `hydra.core`, `hydra.graph`, `hydra.coders`, etc.
+For the kernel's own module breakdown, see [The Hydra kernel](#the-hydra-kernel) above.
 
 ## Type system and inference
 
@@ -194,18 +194,33 @@ The inference engine is implemented in
 **Key feature**: Hydra supports bidirectional type inference,
 where type information flows both from the outside in (checking) and inside out (synthesis).
 
+#### Type classes
+
+A *type class* in Hydra is a name attached to a type variable as a propagated
+tag. The tags carry no behavior on their own; they exist so the kernel can
+emit the marker types and interfaces that target languages like Haskell
+(`Eq`/`Ord`) and Java (`Comparable`) require for equality and comparison.
+
+The kernel ships two built-in classes — `hydra.classes.equality` and
+`hydra.classes.ordering` — each defined as a `TypeClass`-valued binding in
+the `hydra.classes` term module. The `TypeClass` record itself (in
+`hydra.typing`) is just a wrapper around a human-readable description.
+Constraints on a type variable are stored as a set of bare local class
+names (e.g. `"ordering"`) in `TypeVariableMetadata.classes`.
+
 #### Typeclass constraint inference
 
-Hydra implements limited typeclass inference for `Eq` and `Ord` constraints.
+Hydra implements limited typeclass inference for `equality` and `ordering`
+constraints (corresponding to `Eq` and `Ord` in Haskell, `Comparable` in Java).
 Rather than requiring manual annotations,
 the inference engine automatically discovers constraints from usage:
 
-- **Map keys**: Using a type variable as a `Map` key generates an `Ord` constraint
-- **Set elements**: Using a type variable as a `Set` element generates an `Ord` constraint
+- **Map keys**: Using a type variable as a `Map` key generates an `ordering` constraint
+- **Set elements**: Using a type variable as a `Set` element generates an `ordering` constraint
 - **Constraint propagation**: When type variables are unified, constraints transfer to the resulting type
 
 For example, a function like `topologicalSort :: [Pair t t] -> TopSortResult t`
-automatically infers `Ord t` because the implementation uses `Map t` internally.
+automatically infers `ordering t` because the implementation uses `Map t` internally.
 
 Constraints are tracked in the `InferenceContext` and propagated through substitution in
 [Hydra/Sources/Kernel/Terms/Unification.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Terms/Unification.hs).
