@@ -1,3 +1,11 @@
+> **Procedural counterpart.** This page focuses on release **policy**:
+> what a release means, what's coordinated across implementations, and the
+> versioning scheme. The **procedure** — the exact commands, script
+> arguments, and per-platform publish steps — is gradually moving to
+> [docs/release-workflow.md](https://github.com/CategoricalData/hydra/blob/main/docs/release-workflow.md)
+> (#383). Until that migration finishes, the procedural detail below is
+> still the authoritative source.
+
 All official Hydra implementations are maintained in a single repository,
 and their releases are synchronized,
 so that compatibility of different Hydra artifacts can be understood

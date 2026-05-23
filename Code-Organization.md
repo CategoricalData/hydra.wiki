@@ -27,17 +27,58 @@ The one deliberate exception is **`bindings/`**, which holds host-specific third
 adapters and utilities that connect Hydra to external systems in a particular host language.
 Code in `bindings/` is not for runtime or bootstrapping and is not subject to the `packages/` vs `heads/` rule.
 
+### About `bindings/`
+
+`bindings/` is the third structural category alongside `packages/` and `heads/`,
+introduced after the rollup-everything-into-`hydra-java` design proved unworkable.
+The rules:
+
+- Each binding is a **hand-written** Maven/PyPI/etc. artifact (no DSL definition,
+  no JSON pipeline, not in `hydra.json`'s package list).
+- Each binding **depends on exactly one Hydra package** (e.g., `hydra-rdf4j` depends
+  on `hydra-rdf`) and optionally on the third-party library it wraps.
+- Bindings are independently versioned and publishable. In a multi-project Gradle
+  build they participate as `project(':hydra-rdf4j')` references; downstream
+  consumers pull the published artifact.
+- Bindings are **not** consumed by the bootstrap demo or by any Hydra package.
+  They sit at the leaves of the dependency graph, not in the spine.
+
+Two flavors of binding exist:
+
+1. **Third-party adapters** — wrap an external library against a Hydra package
+   (e.g., `hydra-rdf4j` connects `hydra.rdf.syntax.*` to Eclipse rdf4j;
+   `hydra-neo4j` parses Cypher/GQL via ANTLR and converts to `hydra.pg.query.*`).
+   Most bindings are this shape.
+2. **Per-package host DSL helpers** — hand-written host-language code that
+   provides DSL surface for a Hydra package, with no third-party dependency
+   (e.g., `hydra-pg-dsl` provides Java fluent builders for `hydra.pg.{model,query}`).
+   These exist in `bindings/` rather than `heads/<host>/` because they're
+   tied to one Hydra package, not to the host language's Hydra runtime.
+
+If hand-written host-language code wants to depend on a third-party library
+(rdf4j, ANTLR, Neo4j, Apache Jena, TinkerPop, etc.) **or** wants to provide
+Java/Python/etc. DSL surface for a specific Hydra package, that code belongs
+in a binding, not in a `heads/<lang>/` runtime. The runtime stays
+third-party-free except for host stdlib + minimal build tooling.
+
 ### Directory structure
 
-- **`packages/`** - DSL source packages (Haskell-based)
+- **`packages/`** - DSL source packages. Most are Haskell-based, but `hydra-java`
+  and `hydra-python` are now host-language-native (Java and Python sources
+  respectively); see the per-package notes below.
   - `packages/hydra-kernel/` - Kernel type and term modules (the heart of Hydra,
-    written in the Hydra DSL)
-  - `packages/hydra-haskell/` - Haskell coder DSL sources
-  - `packages/hydra-java/`, `packages/hydra-python/`, `packages/hydra-scala/`,
-    `packages/hydra-lisp/` - Per-target coder DSL sources
+    written in the Hydra DSL — Haskell-based)
+  - `packages/hydra-haskell/` - Haskell coder DSL sources (Haskell-based)
+  - `packages/hydra-java/` - Java coder DSL sources (**Java-based** as of 0.15;
+    legacy Haskell sources retained as backup until 0.16)
+  - `packages/hydra-python/` - Python coder DSL sources (**Python-based** as of 0.15;
+    legacy Haskell sources retained as backup until 0.16)
+  - `packages/hydra-scala/`, `packages/hydra-lisp/` - Per-target coder DSL sources
+    (Haskell-based)
   - `packages/hydra-pg/` - Property graph models and coders (Pg, Cypher, Tinkerpop, Graphviz)
   - `packages/hydra-rdf/` - RDF, SHACL, OWL, ShEx, and XML schema models
   - `packages/hydra-ext/` - Long-tail extension coders
+  - `packages/hydra-bench/` - Synthetic inference benchmark workloads (opt-in via `bin/sync-bench.sh`)
     (Avro, Protobuf, GraphQL, Cpp, Csharp, Go, Rust, TypeScript, Yaml, ...)
   - `packages/hydra-coq/`, `packages/hydra-javascript/`, `packages/hydra-wasm/` - Additional targets
 
@@ -132,13 +173,27 @@ See [Hydra-Haskell README](https://github.com/CategoricalData/hydra/blob/main/pa
 ### Hydra-Java
 
 The Java implementation provides a Java API for Hydra with the same kernel semantics.
-Hand-written sources live under `heads/java/` and generated code under `dist/java/hydra-kernel/`.
+**The Java coder DSL sources are themselves written in Java** (as of 0.15);
+hand-written runtime lives under `heads/java/`; generated code under `dist/java/hydra-kernel/`.
+
+- **`packages/hydra-java/src/main/java/hydra/sources/java/`** contains:
+  - The Java coder DSL sources: `Syntax.java`, `Language.java`, `Coder.java`,
+    `Serde.java`, `Names.java`, `Utils.java`, `Environment.java`, `Testing.java`
+  - Support classes (`JavaHelpers.java`, `SourceDsl.java`)
+  - These are the source of truth for `hydra.java.*` modules; the
+    self-host entry point is `bin/generate-hydra-java-from-java.sh`.
+
+  > A legacy Haskell-DSL copy of the same modules still lives under
+  > `packages/hydra-java/src/main/haskell/Hydra/Sources/Java/` and produces
+  > byte-identical output. It will be dropped before 0.16; the main sync
+  > sequence will switch over to the Java-native pipeline in the meantime.
 
 - **`heads/java/src/main/java/`** contains:
   - Hand-written primitive function implementations (`hydra/lib/`)
   - Core utilities (`hydra/util/`)
   - Framework classes (`hydra/tools/`)
   - Core algorithms (`Rewriting.java`, `Reduction.java`)
+  - The self-host driver (`hydra/JavaSelfHostDemo.java`)
   - Language-specific parsers
 
 - **`dist/java/hydra-kernel/src/main/java/`** contains:
@@ -152,9 +207,9 @@ Uses the [visitor pattern](https://garciat.com/posts/java-adt) for representing 
 
 See [Hydra-Java README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-java/README.md) for details.
 
-### Domain packages (hydra-pg, hydra-rdf, hydra-ext)
+### Domain packages (hydra-pg, hydra-rdf, hydra-ext, hydra-bench)
 
-Extension modules are organized into three domain-specific packages:
+Extension modules are organized into four domain-specific packages:
 
 - **`packages/hydra-pg/`** - Property graph models, coders, and related tools.
   See the [Hydra-PG README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/README.md).
@@ -173,13 +228,32 @@ Extension modules are organized into three domain-specific packages:
   - Cpp, Csharp, Go, Rust, TypeScript syntax models
   - Kusto, Delta, Datalog, JSON Schema, YAML, and other miscellaneous models
 
-Generated code for these packages lives in `dist/*/hydra-pg/`, `dist/*/hydra-rdf/`, and `dist/*/hydra-ext/`.
+- **`packages/hydra-bench/`** - Synthetic inference benchmark workloads (`hydra.bench.*`).
+  See the [Hydra-Bench README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-bench/README.md).
+  Deliberately stress-shaped; **not regenerated by the default sync**. Use
+  `bin/sync-bench.sh` to refresh on demand before running `bin/run-inference-bench.sh`.
+
+Generated code for these packages lives in `dist/*/hydra-pg/`, `dist/*/hydra-rdf/`,
+`dist/*/hydra-ext/`, and `dist/*/hydra-bench/`.
 Demos are in `demos/` at the repository root.
 
 ### Hydra-Python
 
 The Python implementation uses the same pattern as other implementations.
-Hand-written sources live under `heads/python/` and generated code under `dist/python/hydra-kernel/`.
+**The Python coder DSL sources are themselves written in Python** (as of 0.15);
+hand-written runtime lives under `heads/python/`; generated code under `dist/python/hydra-kernel/`.
+
+- **`packages/hydra-python/src/main/python/hydra/sources/python/`** contains:
+  - The Python coder DSL sources: `syntax.py`, `language.py`, `coder.py`,
+    `serde.py`, `names.py`, `utils.py`, `environment.py`, `testing.py`
+  - Support modules (`_python_helpers.py`, `_kernel_refs.py`)
+  - These are the source of truth for `hydra.python.*` modules; the
+    self-host entry point is `bin/generate-hydra-python-from-python.sh`.
+
+  > A legacy Haskell-DSL copy of the same modules still lives under
+  > `packages/hydra-python/src/main/haskell/Hydra/Sources/Python/` and produces
+  > byte-identical output. It will be dropped before 0.16; the main sync
+  > sequence will switch over to the Python-native pipeline in the meantime.
 
 - **`heads/python/src/main/python/`** contains:
   - Hand-written primitive implementations (`hydra/lib/`)

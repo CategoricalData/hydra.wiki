@@ -1,5 +1,11 @@
 Welcome to the Hydra wiki!
 
+> **Where docs live.** This wiki is for user-facing documentation that explains Hydra's design as it is:
+> conceptual framing, the LambdaGraph data model, property-graph and RDF design, release policy. Procedural
+> recipes, implementation-level details, build-system mechanics, and troubleshooting live in
+> [`docs/`](https://github.com/CategoricalData/hydra/tree/main/docs). Provisional material — sketches,
+> in-flight proposals — belongs in issues or branch plans, not here.
+
 ## Documentation
 
 - **[Main README](https://github.com/CategoricalData/hydra)** - Project overview and getting started

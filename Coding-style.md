@@ -112,15 +112,19 @@ import Hydra.Kernel
 import Hydra.Sources.Libraries
 -- ... other imports ...
 
-ns :: Namespace
-ns = Namespace "hydra.myModule"
+ns :: ModuleName
+ns = ModuleName "hydra.myModule"
 
 define :: String -> TTerm a -> TTermDefinition a
-define = definitionInNamespace ns
+define = definitionInModuleName ns
 
 module_ :: Module
-module_ = Module ns definitions [dependencies] kernelTypesNamespaces $
-    Just "Description of the module."
+module_ = Module {
+    moduleName = ns,
+    moduleDefinitions = definitions,
+    moduleDependencies = unqualifiedDep <$>
+      ([dependencies] L.++ kernelTypesModuleNames),
+    moduleDescription = Just "Description of the module."}
   where
     definitions = [
       toTermDefinition alpha,
