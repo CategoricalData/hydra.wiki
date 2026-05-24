@@ -49,6 +49,57 @@ which were designed as serialization formats or API languages —
 gain an interoperable peer with the structural depth of an ontology
 and the leanness of a code-generated interchange schema.
 
+LambdaGraph defines an irreducible formal core, *λG-Core*, comprising the term
+and type grammar — the data model on which everything else is built.
+Hydra's `hydra.core` module is its implementation; the algorithms over it
+(inference, checking, reduction, rewriting) live in the surrounding kernel
+modules (`hydra.inference`, `hydra.checking`, `hydra.reduction`,
+`hydra.rewriting`).
+
+### The Hydra kernel
+
+The **Hydra kernel**, which is encapsulated in the `hydra-kernel` package,
+defines Hydra's fundamental data types — `Type`, `Term`, `Graph`, `Module`, and
+the rest — as well as Hydra's fundamental programming logic, including inference
+and checking, validation, rewriting, reduction, and the coder framework.
+The kernel uses the Hydra language to define the Hydra language itself.
+
+All other Hydra packages are peripheral: they give Hydra additional capabilities
+like Haskell or Java support, RDF or property graph functionality, and so on.
+None of them are required for Hydra to be Hydra; the kernel alone is.
+
+The kernel is organized as a set of modules under the `hydra.*` namespace:
+
+- **`hydra.core`** — Hydra's central data model: `Term`, `Type`, `Literal`,
+  `Function`, `Elimination`, and the other foundational variants.
+- **`hydra.graph`** — `Graph`, `Element`, `Primitive`, `TypedTerm`.
+- **`hydra.packaging`** — `Module`, `ModuleName`, dependency declarations.
+- **`hydra.inference`**, **`hydra.checking`**, **`hydra.reduction`**,
+  **`hydra.rewriting`** — the algorithms that operate on terms and types.
+- **`hydra.coders`**, **`hydra.adapt`** — the bidirectional-transformation
+  framework that every per-language coder builds on.
+- **`hydra.validate.*`** — module-level validation rules.
+- **`hydra.lib.*`** — the standard library of ~180 primitive functions.
+
+### Translingual programming
+
+Hydra is **translingual**: a program written once in any of Hydra's host
+languages becomes available in every other supported language, with test-driven
+guarantees that it behaves identically in all of them.
+
+This is stronger than the usual sense of *polyglot* or *multi-language*. A
+polyglot toolkit lets you write code in several languages and exchange data
+between them; it doesn't translate the code itself. A transpiler typically goes
+one source language to one target. Hydra goes one source to many, with each
+host's view generated from a single Hydra-side definition and the common test
+suite as the guarantee that they agree.
+
+The kernel itself is the most thoroughly exercised translingual program — Hydra
+defines its own data model and algorithms in Hydra, then generates the
+implementation in every host. For the architecture that makes this work —
+coders, generated code, the bootstrap pipeline — see
+[Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md).
+
 ## Core data structures
 
 ### Type
@@ -95,7 +146,7 @@ A `Term` represents data or computation. It is the fundamental value type in Hyd
   - **Tuples and Sums**: Unlabeled variants
   - **Either terms**: Left or right values
 - **Functions**:
-  - **Lambda abstractions**: `λx.body`
+  - **Function abstractions**: `λx.body`
   - **Primitive references**: Built-in functions
   - **Eliminations**: Pattern matching (projections, case statements)
 - **Applications**: Function application `f x`
@@ -114,37 +165,53 @@ The complete definition is in the `Term` union type in
 - [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md#primitives) -
   Writing terms with primitive functions
 
-### Element
+### Binding (element)
 
-An `Element` is a named binding in a graph, consisting of:
-- A **name** (unique identifier)
-- A **term** (the data or computation)
-- Optional **metadata** (documentation, annotations)
+A **binding** is the standard lambda-calculus name for the right-hand side
+of `let`: a name paired with a term and an optional type scheme. This is the
+implementation-side name, matching the kernel's `Binding` record in `Core.hs`:
 
-Elements are the basic units of a graph, representing definitions like type declarations,
-function definitions, or data instances.
+- A **name** (unique identifier).
+- A **term** (the data or computation).
+- An optional **type scheme**.
+
+When we shift perspective and think of a program as a *graph* — in the
+property-graph / LambdaGraph sense — the same kernel object is called an
+**element**. Elements are the named entities of a graph; a property-graph
+reader recognizes them as the labeled nodes that the edges connect. Hydra
+uses "binding" when discussing terms and "element" when discussing graphs,
+but the two names refer to the same `Binding` record.
+
+The two perspectives reflect the term/graph correspondence at the heart of
+LambdaGraph: a let-binding inside a term *is* an element of the graph that
+term defines. At the module level, the analogous unit is a `Definition`
+(either a `TermDefinition` or a `TypeDefinition`), which is what a `Module`
+carries in its `definitions` list.
 
 ### Graph
 
-A `Graph` is a collection of elements along with an environment:
+A `Graph` is a flat lexical environment: a snapshot of every name in scope, mapped to
+its bound term, type, and metadata. It is the inference context (what the paper calls
+the "graph" the typechecker sees) and the runtime evaluation context.
 
 ```haskell
 record [
-  "elements">: map Name Binding,
-  "environment">: map Name (optional Term),
-  "types">: map Name TypeScheme,
-  "body">: Term,
-  "primitives">: map Name Primitive,
-  "schema">: optional Graph
+  "boundTerms">:        map Name Term,         -- terms bound by all term variables in scope
+  "boundTypes">:        map Name TypeScheme,   -- type schemes of all term variables in scope
+  "classConstraints">:  map Name TypeVariableMetadata,  -- accumulated class constraints during inference
+  "lambdaVariables">:   set Name,              -- term variables introduced by lambdas
+  "metadata">:          map Name Term,         -- additional metadata bound to term variables
+  "primitives">:        map Name Primitive,    -- all primitive functions and constants in scope
+  "schemaTypes">:       map Name TypeScheme,   -- all schema (nominal-type) schemes in scope
+  "typeVariables">:     set Name               -- type variables introduced by type lambdas
 ]
 ```
 
-Key components:
-- **Elements**: Named bindings (name/term pairs)
-- **Environment**: Lambda and let-binding context
-- **Types**: Type schemes for elements (supporting polymorphism)
-- **Primitives**: Built-in functions with native implementations
-- **Schema**: Every graph has an associated schema graph (which may be itself)
+A graph distinguishes the two namespaces — term variables (whose bound terms live in
+`boundTerms` and whose type schemes live in `boundTypes`) and type variables (tracked
+in `typeVariables` and resolved against `schemaTypes`). Lambdas and type lambdas
+contribute to `lambdaVariables` and `typeVariables` so the inference engine can
+distinguish "introduced here" from "imported".
 
 Graphs are defined in
 [Hydra/Sources/Kernel/Types/Graph.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Types/Graph.hs).
@@ -184,15 +251,16 @@ For practical type inference, Hydra uses **type schemes** with **Hindley-Milner*
 
 - **Type schemes**: `∀α₁...αₙ.T` generalize types over multiple variables
 - **Let-polymorphism**: Variables bound by `let` can be polymorphic
-- **Lambda-monomorphism**: Lambda parameters have monomorphic types
+- **Monomorphic lambdas**: Lambda parameters have monomorphic types
 - **Unification**: Type inference uses Robinson's unification algorithm
 - **Substitution**: Type variables are substituted with concrete types
 
-The inference engine is implemented in
-[Hydra/Sources/Kernel/Terms/Inference.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Terms/Inference.hs).
-
-**Key feature**: Hydra supports bidirectional type inference,
-where type information flows both from the outside in (checking) and inside out (synthesis).
+Inference is HM together with **elaboration of untyped lambda terms into
+fully-typed System F terms**, and it operates bidirectionally — `hydra.inference`
+performs the synthesis half, `hydra.checking` performs the verification half.
+See [[Inference]] for the full picture, including how the [graph](#graph) serves
+as the inference context, what gets generalized, and how class constraints
+propagate.
 
 #### Type classes
 
