@@ -414,21 +414,6 @@ In Hydra/APG, a record type with fields maps to a hyperedge with ports.
 This bridges enterprise data formats (SQL, Avro, Protobuf) with graphs naturally,
 without artificial decomposition into binary edges.
 
-### Property graph mappings
-
-For compatibility with systems like Apache TinkerPop that use binary edges,
-Hydra provides a **property graph mapping** language defined in
-[hydra/pg/mapping](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Sources/Pg/Mapping.hs).
-
-Mappings are expressed as **annotations on source schemas**:
-- `@id`: Specifies vertex/edge identity
-- `@label`: Specifies vertex/edge label
-- `@outVertex`, `@inVertex`: Specifies incident vertices
-- `@key`, `@value`: Specifies property keys and values
-
-**See also:**
-- [Property Graphs](Property-graphs) - Detailed mapping language, annotation format, and schemas
-
 ### RDF and semantic web
 
 Hydra also supports RDF triples and SHACL shapes, providing an alternative graph representation.
