@@ -79,7 +79,7 @@ The kernel is organized as a set of modules under the `hydra.*` namespace:
 - **`hydra.coders`**, **`hydra.adapt`** — the bidirectional-transformation
   framework that every per-language coder builds on.
 - **`hydra.validate.*`** — module-level validation rules.
-- **`hydra.lib.*`** — the standard library of ~180 primitive functions.
+- **`hydra.lib.*`** — the standard library of 241 primitive functions across 13 namespaces.
 
 ### Translingual programming
 
@@ -99,6 +99,16 @@ defines its own data model and algorithms in Hydra, then generates the
 implementation in every host. For the architecture that makes this work —
 coders, generated code, the bootstrap pipeline — see
 [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md).
+
+The current set of host languages — Haskell, Java, Python, Scala, four Lisp
+dialects (Clojure, Scheme, Common Lisp, Emacs Lisp), TypeScript, and Go — is
+the result of many factors rather than a deliberate selection: Haskell was the
+starting point for its proximity to Hydra's intended syntax and semantics;
+Python and Java came in via TinkerPop interoperability; Scala from an
+unfinished head-bud at the project's earliest days; the Lisp dialects to test
+whether one coder could generate several closely related languages (it can);
+TypeScript and Go more recently for their reach. A future release is expected
+to consolidate the lineup against industry needs.
 
 ## Core data structures
 
@@ -242,8 +252,9 @@ which extends simply-typed lambda calculus with:
 - **Type abstraction**: `Λα.e` introduces type parameters
 - **Type application**: `e[T]` instantiates type parameters
 
-This provides the foundation for parametric polymorphism (generics),
-enabling code reuse while maintaining type safety.
+System F is the simplest polymorphic calculus expressive enough to type the
+kernel's primitives and adapter framework, providing the foundation for
+parametric polymorphism (generics) while keeping inference decidable.
 
 ### Type schemes and Hindley-Milner
 
@@ -318,13 +329,20 @@ All core Hydra operations (term reduction, type inference, encoding, decoding) u
 They bridge the gap between Hydra's abstract computation model and concrete execution.
 
 Each primitive has:
-- A **name** (e.g., `hydra.lib.lists.map`)
-- A **type signature** (type scheme)
-- **Native implementations** in Haskell, Java, Python
+- A **`PrimitiveDefinition`** — universal metadata: name (e.g.,
+  `hydra.lib.lists.map`), description, type signature (`TermSignature`),
+  isPure / isTotal flags, and an optional `defaultImplementation` in pure
+  Hydra terms.
+- **Native implementations** in each target language, paired with the
+  universal metadata into a `Primitive` record at host-side registration.
 
 Primitives are defined in:
-- **Type definitions**:
+- **Canonical registry** (universal metadata, the source of truth):
+  [Hydra/Sources/Kernel/Lib/](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Lib) —
+  one `PrimitiveDefinition`-emitting module per `hydra.lib.<sub>` namespace.
+- **Host-side bindings** (pairs each name with its native implementation):
   [Hydra/Sources/Libraries.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Libraries.hs)
+  (Haskell side), with analogous registries for Java and Python.
 - **Haskell implementation**:
   [Hydra/Lib](https://github.com/CategoricalData/hydra/tree/main/heads/haskell/src/main/haskell/Hydra/Lib)
 - **Java implementation**:
@@ -332,8 +350,12 @@ Primitives are defined in:
 - **Python implementation**:
   [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/heads/python/src/main/python/hydra/lib)
 
-Examples include list operations (`map`, `filter`, `fold`), string operations,
-arithmetic, comparison, and logical operations.
+Hydra ships 241 primitives across 13 `hydra.lib.<sub>` namespaces:
+`chars`, `eithers`, `equality`, `lists`, `literals`, `logic`, `maps`,
+`math`, `maybes`, `pairs`, `regex`, `sets`, `strings`. Examples include
+list operations (`map`, `filter`, `foldl`), string operations, arithmetic,
+comparison, and logical operations. See [`docs/hydra-lexicon.txt`](https://github.com/CategoricalData/hydra/blob/main/docs/hydra-lexicon.txt)
+for the complete primitive catalog with type signatures.
 
 ### Reduction and evaluation
 
@@ -411,8 +433,9 @@ Hydra traces its origins to **Algebraic Property Graphs** (APG), which generaliz
 - **Algebraic Property Graph**: Strongly-typed hypergraph where records naturally map to hyperedges
 
 In Hydra/APG, a record type with fields maps to a hyperedge with ports.
-This bridges enterprise data formats (SQL, Avro, Protobuf) with graphs naturally,
-without artificial decomposition into binary edges.
+N-ary hyperedges fit relational data (SQL rows) and record-shaped data of all
+kinds (Avro, Protobuf, JSON, GraphQL, etc.) directly, without artificial
+decomposition into binary edges.
 
 ### RDF and semantic web
 

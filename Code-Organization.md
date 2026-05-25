@@ -154,7 +154,9 @@ DSL helpers, code generation drivers, tests). Generated code lives under `dist/h
 
 - **`packages/hydra-kernel/src/main/haskell/`** contains:
   - Kernel type and term DSL specifications (`Hydra/Sources/Kernel/Types/`, `Hydra/Sources/Kernel/Terms/`)
-  - Primitive function registration (`Hydra/Sources/Libraries.hs`)
+  - Canonical primitive registry — one `PrimitiveDefinition`-emitting module per `hydra.lib.<sub>` namespace
+    (`Hydra/Sources/Kernel/Lib/`)
+  - Host-side primitive bindings — pairs primitive names with native impls (`Hydra/Sources/Libraries.hs`)
 - **`packages/hydra-haskell/src/main/haskell/`** contains:
   - Haskell coder DSL sources (`Hydra/Sources/Haskell/`)
 
