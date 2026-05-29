@@ -68,6 +68,10 @@ All other Hydra packages are peripheral: they give Hydra additional capabilities
 like Haskell or Java support, RDF or property graph functionality, and so on.
 None of them are required for Hydra to be Hydra; the kernel alone is.
 
+This packaging is conventional — every Hydra package follows the same
+DSL → JSON → consumers shape; what makes the kernel distinct is only that
+everything else depends on it.
+
 The kernel is organized as a set of modules under the `hydra.*` namespace:
 
 - **`hydra.core`** — Hydra's central data model: `Term`, `Type`, `Literal`,

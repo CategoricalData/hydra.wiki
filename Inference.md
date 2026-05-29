@@ -108,6 +108,10 @@ gives Hydra three properties that matter for a translingual language:
 - **Decidable inference.** Restricting polymorphism to let-bindings and
   keeping lambdas monomorphic means inference terminates; the user pays the
   cost of explicit `Λ` only when reaching for genuinely higher-rank patterns.
+- **No annotations required.** HM constructs principal types from untyped
+  DSL sources, which is essential for usability: the developer writes Hydra
+  programs in any DSL flavor without needing to know what type information
+  each downstream coder will expect.
 
 ## Cross-references
 
