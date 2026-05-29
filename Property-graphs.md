@@ -21,7 +21,7 @@ Hydra's property graph support includes:
 
 The property graph data model is defined in
 [Pg/Model.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Sources/Pg/Model.hs)
-and code-generated into Haskell, Java, Python, Scala, and Lisp.
+and code-generated into Haskell, Java, Python, Scala, TypeScript, and the Lisp dialects.
 The key types are parameterized by the value types for ids and properties,
 allowing the same model to be used with different concrete representations:
 
@@ -219,7 +219,7 @@ provides human-readable formatting:
 | GraphSON syntax | [Pg/Graphson/Syntax.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Sources/Pg/Graphson/Syntax.hs) |
 | GraphSON coder | [Pg/Graphson/Coder.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Sources/Pg/Graphson/Coder.hs) |
 | Query model | [Pg/Query.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Sources/Pg/Query.hs) |
-| Validation | [Pg/Validation.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Sources/Pg/Validation.hs) |
+| Validation | [Validate/Pg.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Sources/Validate/Pg.hs) |
 | GQL syntax | [Gql/OpenGql.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Sources/Gql/OpenGql.hs) |
 | PG coder | [Pg/Coder.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Sources/Pg/Coder.hs) |
 | PG to RDF | [Pg/Rdf/Mappings.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Sources/Pg/Rdf/Mappings.hs) |

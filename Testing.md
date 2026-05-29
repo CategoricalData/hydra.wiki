@@ -35,7 +35,8 @@ and can interoperate in heterogeneous environments.
 The common test suite is part of Hydra's "test kernel" and is written in the Hydra DSL at
 [Hydra/Sources/Test](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test).
 Like the rest of Hydra's kernel,
-these test definitions are code-generated into Haskell, Java, Python, Scala, and Lisp using Hydra's own coders.
+these test definitions are code-generated into Haskell, Java, Python, Scala, TypeScript, and the Lisp dialects
+using Hydra's own coders.
 
 ### Kernel tests vs generation tests
 
@@ -61,7 +62,7 @@ In other words, kernel tests exercise Hydra-as-interpreter, while generation tes
 | Purpose | Test the Hydra runtime | Test code generation |
 | Source | Common test suite DSL | Common test suite DSL |
 | Instantiation | Generated test harness runs against kernel | Generated target-language code is compiled and executed |
-| Update script | `./bin/update-kernel-tests.sh` | `./bin/update-generation-tests.sh` |
+| Regeneration | `bin/sync.sh` (or per-language `bin/sync-<lang>.sh`) emits both kernel-test and generation-test artifacts to `dist/<lang>/hydra-kernel/src/test/` |
 
 Both test types are generated to `dist/<lang>/hydra-kernel/src/test/`
 but serve complementary purposes in ensuring Hydra's correctness across both modes of operation.
@@ -118,8 +119,8 @@ Tests for Hydra's type inference system
   Named type definitions
 - **[Fundamentals.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/Inference/Fundamentals.hs)**:
   Basic inference cases
-- **[Simple.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/Inference/Simple.hs)**:
-  Simple type inference
+- **[Classes.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/Inference/Classes.hs)**:
+  Type-class constraint propagation (equality, ordering)
 - **[AlgorithmW.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/Inference/AlgorithmW.hs)**:
   Algorithm W implementation tests
 - **[KernelExamples.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/Inference/KernelExamples.hs)**:
@@ -160,29 +161,15 @@ Test definitions are generated into each target language using Hydra's coders:
 - **Haskell**:
   [dist/haskell/hydra-kernel/src/test/haskell/Hydra/Test/TestSuite.hs](https://github.com/CategoricalData/hydra/blob/main/dist/haskell/hydra-kernel/src/test/haskell/Hydra/Test/TestSuite.hs)
 - **Java**:
-  [dist/java/hydra-kernel/src/test/java/hydra/test/testSuite/](https://github.com/CategoricalData/hydra/tree/main/dist/java/hydra-kernel/src/test/java/hydra/test/testSuite)
+  [dist/java/hydra-kernel/src/test/java/hydra/test/](https://github.com/CategoricalData/hydra/tree/main/dist/java/hydra-kernel/src/test/java/hydra/test)
 - **Python**: Generated to `dist/python/hydra-kernel/src/test/python/hydra/test/`
 
-**Kernel test generation** using convenience scripts:
+**Regenerating tests**: kernel-test and generation-test artifacts are produced by the
+standard sync pipeline. Running `bin/sync-haskell.sh` (or the full `bin/sync.sh`) emits
+both kinds via `bootstrap-from-json`, writing to `dist/<lang>/hydra-kernel/src/test/`.
+
+For a Haskell-only refresh of the generation tests after editing test sources:
 ```bash
-# Haskell kernel tests
-./bin/update-kernel-tests.sh
-
-# Or manually in GHCi
-import Hydra.Generation
-writeHaskell "../../dist/haskell/hydra-kernel/src/test/haskell" testModules Nothing
-```
-
-For Java, Python, Scala, and Lisp, use the `heads/haskell` head:
-```haskell
-import Hydra.ExtGeneration
-writeJava   "../../dist/java/hydra-kernel/src/test/java"     testModules Nothing
-writePython "../../dist/python/hydra-kernel/src/test/python" testModules Nothing
-```
-
-**Generation test creation** (language-specific):
-```bash
-# Haskell generation tests
 heads/haskell/bin/update-generation-tests.sh
 ```
 
@@ -287,11 +274,11 @@ Test.Hspec.hspec Generation.Spec.spec
 
 **Regenerate tests after modifying test sources:**
 ```bash
-# Regenerate kernel tests (test data structures)
-./bin/update-kernel-tests.sh
+# Regenerate Haskell kernel + generation tests via the standard sync pipeline
+heads/haskell/bin/sync-haskell.sh        # or bin/sync-haskell.sh from worktree root
 
-# Regenerate generation tests (executable hspec specs)
-./bin/update-generation-tests.sh
+# Generation tests only (e.g. for fast iteration on hspec specs)
+heads/haskell/bin/update-generation-tests.sh
 
 # Run updated tests
 stack test
@@ -463,28 +450,23 @@ Run with: `pytest` in the `packages/hydra-python/` directory
    - Add test group binding
    - Include in appropriate parent group
 
-3. **Regenerate kernel tests** in all implementations:
+3. **Regenerate tests for all implementations** via the standard sync pipeline:
    ```bash
-   # Haskell
-   ./bin/update-kernel-tests.sh
+   # Single language (host == target)
+   bin/sync-haskell.sh       # also bin/sync-java.sh, bin/sync-python.sh, ...
 
-   # Or manually in GHCi
-   import Hydra.Sources.All
-   import Hydra.Generation
-   let allModules = mainModules ++ testModules
-   writeHaskell "../../dist/haskell/hydra-kernel/src/test/haskell" allModules baseTestModules
+   # Full matrix (every host × every target)
+   bin/sync.sh --hosts all --targets all
 
-   # Java, Python, Scala, and Lisp (from heads/haskell)
-   import Hydra.ExtGeneration
-   import Hydra.Sources.All
-   let allModules = mainModules ++ testModules
-   writeJava   "../../dist/java/hydra-kernel/src/test/java"     allModules baseTestModules
-   writePython "../../dist/python/hydra-kernel/src/test/python" allModules baseTestModules
+   # Triad (Haskell, Java, Python)
+   bin/sync-default.sh
    ```
+   Each invocation emits both kernel-test data and executable generation tests
+   under `dist/<lang>/hydra-kernel/src/test/`.
 
-4. **Update generation tests** if needed:
+4. **Update Haskell generation tests** in isolation (faster iteration):
    ```bash
-   ./bin/update-generation-tests.sh
+   heads/haskell/bin/update-generation-tests.sh
    ```
 
 5. **Run tests** in each language to verify

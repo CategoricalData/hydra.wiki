@@ -12,10 +12,12 @@ so that compatibility of different Hydra artifacts can be understood
 on the basis of their version numbers alone, regardless of the implementation language.
 However, this makes it very important to maintain a unified and consistent release process.
 
-As of March 2026, there are seven complete Hydra bootstrapping hosts -- Hydra-Haskell, Hydra-Java,
-Hydra-Python, Hydra-Scala, Hydra-Clojure, Hydra-Common Lisp, and Hydra-Scheme -- which pass the
-common test suite. Hydra-Emacs Lisp also passes the test suite but does not yet participate
-in bootstrapping. The four Lisp dialects share a single coder and serializer.
+As of May 2026, eight complete Hydra hosts pass the common test suite: Hydra-Haskell, Hydra-Java,
+Hydra-Python, Hydra-Scala, Hydra-Clojure, Hydra-Common Lisp, Hydra-Scheme, and Hydra-Emacs Lisp.
+The four Lisp dialects share a single coder and serializer. Hydra-TypeScript graduated to a full
+head under [#126](https://github.com/CategoricalData/hydra/issues/126); Hydra-Go remains a head bud
+(generator works, runtime partial). The bootstrapping-demo matrix currently exercises four hosts
+(Haskell, Java, Python, Scala) against all eight test-suite targets.
 
 ## Release workflow
 
@@ -68,7 +70,7 @@ The script validates the version format (X.Y.Z), writes it to the `VERSION` file
 | `VERSION` | `0.15.0` |
 | `heads/haskell/package.yaml` | `version: 0.15.0` |
 | `demos/bootstrapping/resources/haskell/package.yaml` | `version: 0.15.0` |
-| `build.gradle` (root) | `version = '0.15.0'` |
+| `heads/java/build.gradle` | `version = '0.15.0'` |
 | `demos/bootstrapping/resources/java/build.gradle` | `version = '0.15.0'` |
 | `packages/hydra-scala/build.sbt` | `version := "0.15.0"` |
 | `heads/python/pyproject.toml` | `version = "0.15.0"` |
@@ -252,10 +254,11 @@ The following are Haskell-specific release steps:
 Hydra-Java is a **complete Hydra implementation** that passes all tests in the common test suite.
 It requires Java 11 or later.
 
-We have Java code in `packages/hydra-java` and `heads/java/`,
-with a master Gradle build in the root directory
-(see [build.gradle](https://github.com/CategoricalData/hydra/blob/main/build.gradle)
-and [settings.gradle](https://github.com/CategoricalData/hydra/blob/main/settings.gradle)).
+We have Java code in `packages/hydra-java` (DSL coder sources) and `heads/java/`
+(the runtime, gradle build, and tests).
+See the Gradle configuration at
+[heads/java/build.gradle](https://github.com/CategoricalData/hydra/blob/main/heads/java/build.gradle)
+and [heads/java/settings.gradle](https://github.com/CategoricalData/hydra/blob/main/heads/java/settings.gradle).
 
 Starting with 0.15, the Java release ships **per-package Maven artifacts** rather than a single
 `hydra-java` rollup.
@@ -469,7 +472,7 @@ all scripts and Stack executables (including internal ones called by the sync sc
 | `sync-packages.sh` | `bin/` | Per-package orchestrator (Phase 1 → Phase 2 → Phase 3). Supports `--target`, `--from`, `--list`, `--no-tests`. |
 | `sync.sh` | `bin/` | Matrix tool for prep before a bootstrapping run. Supports `--hosts`, `--targets`, `--no-tests`. |
 | `sync-default.sh` | `bin/` | Shorthand for `sync.sh --hosts haskell,java,python --targets haskell,java,python`. |
-| `sync-<lang>.sh` | `bin/` | Per-language wrapper (`sync-java.sh`, `sync-python.sh`, `sync-scala.sh`, `sync-clojure.sh`, `sync-scheme.sh`, `sync-common-lisp.sh`, `sync-emacs-lisp.sh`). Each sets host == target for one language. |
+| `sync-<lang>.sh` | `bin/` | Per-language wrapper (`sync-java.sh`, `sync-python.sh`, `sync-scala.sh`, `sync-typescript.sh`, `sync-go.sh`, `sync-clojure.sh`, `sync-scheme.sh`, `sync-common-lisp.sh`, `sync-emacs-lisp.sh`). Each sets host == target for one language. |
 | `prepare-release.sh` | `bin/` | Cross-implementation pre-release preparation: runs all verification steps and produces upload-ready sdist + Haddock-for-Hackage docs in `release-artifacts/`. |
 | `update-javadoc.sh` | `bin/` | Regenerate JavaDoc HTML for `packages/hydra-java`. |
 | `assemble-distribution.sh` | `heads/<lang>/bin/` | Layer 2 per-package assembler. Takes `<pkg>`, writes `dist/<lang>/<pkg>/`. Called by `sync-packages.sh`. For `hydra-kernel`, also copies the hand-written runtime support; for every package, generates a per-package `build.gradle` (Java) or `pyproject.toml` (Python). |

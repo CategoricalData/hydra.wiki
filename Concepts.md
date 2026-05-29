@@ -171,7 +171,8 @@ A `Term` represents data or computation. It is the fundamental value type in Hyd
 - **Wrapped/unwrapped terms**: Nominal type wrappers
 
 The complete definition is in the `Term` union type in
-[Core.hs:427](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Types/Core.hs#L427).
+[Core.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Types/Core.hs)
+(search for `term = define "Term"`).
 
 **See also:**
 - [DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide.md) -
@@ -335,7 +336,9 @@ They bridge the gap between Hydra's abstract computation model and concrete exec
 Each primitive has:
 - A **`PrimitiveDefinition`** — universal metadata: name (e.g.,
   `hydra.lib.lists.map`), description, type signature (`TermSignature`),
-  isPure / isTotal flags, and an optional `defaultImplementation` in pure
+  optional long-form comments, related-primitive references,
+  `isPure` / `isTotal` flags, version metadata (`availableSince`,
+  `deprecatedSince`), and an optional `defaultImplementation` in pure
   Hydra terms.
 - **Native implementations** in each target language, paired with the
   universal metadata into a `Primitive` record at host-side registration.
@@ -348,13 +351,13 @@ Primitives are defined in:
   [Hydra/Sources/Libraries.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Libraries.hs)
   (Haskell side), with analogous registries for Java and Python.
 - **Haskell implementation**:
-  [Hydra/Lib](https://github.com/CategoricalData/hydra/tree/main/heads/haskell/src/main/haskell/Hydra/Lib)
+  [Hydra/Haskell/Lib](https://github.com/CategoricalData/hydra/tree/main/heads/haskell/src/main/haskell/Hydra/Haskell/Lib)
 - **Java implementation**:
   [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/heads/java/src/main/java/hydra/lib)
 - **Python implementation**:
   [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/heads/python/src/main/python/hydra/lib)
 
-Hydra ships 241 primitives across 13 `hydra.lib.<sub>` namespaces:
+Hydra ships ~190 primitives across 13 `hydra.lib.<sub>` namespaces:
 `chars`, `eithers`, `equality`, `lists`, `literals`, `logic`, `maps`,
 `math`, `maybes`, `pairs`, `regex`, `sets`, `strings`. Examples include
 list operations (`map`, `filter`, `foldl`), string operations, arithmetic,
@@ -486,12 +489,18 @@ The codebase follows a clear separation:
 - [Hydra/Sources (hydra-rdf)](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-rdf/src/main/haskell/Hydra/Sources):
   RDF, SHACL, OWL, ShEx, and XML schema models
 - [Hydra/Sources (hydra-ext)](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-ext/src/main/haskell/Hydra/Sources):
-  Long-tail extension coders (Avro, Protobuf, GraphQL, Cpp, Csharp, Go, Rust, TypeScript, ...)
+  Long-tail extension coders (Avro, Protobuf, GraphQL, Cpp, Csharp, Parquet, Rust, SQL, Yaml, ...)
+- [Hydra/Sources (hydra-typescript)](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-typescript/src/main/haskell/Hydra/Sources/Typescript):
+  TypeScript coder (graduated from hydra-ext as a full head; see #126)
+- [Hydra/Sources (hydra-go)](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-go/src/main/haskell/Hydra/Sources):
+  Go coder (head bud)
 - [Hydra/Sources (hydra-coq)](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-coq/src/main/haskell/Hydra/Sources):
   Coq
+- [Hydra/Sources (hydra-wasm)](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-wasm/src/main/haskell/Hydra/Sources):
+  WebAssembly (in progress)
 
 **Native implementations**:
-- [Hydra/Lib](https://github.com/CategoricalData/hydra/tree/main/heads/haskell/src/main/haskell/Hydra/Lib)
+- [Hydra/Haskell/Lib](https://github.com/CategoricalData/hydra/tree/main/heads/haskell/src/main/haskell/Hydra/Haskell/Lib)
   (Haskell primitives)
 - [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/heads/java/src/main/java/hydra/lib)
   (Java primitives)
@@ -519,8 +528,9 @@ Writing Hydra code in the DSL uses builder functions from:
   Type construction
 - [Hydra/Dsl/Terms.hs](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/src/main/haskell/Hydra/Dsl/Terms.hs):
   Term construction
-- [Hydra/Dsl/Expect.hs](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/src/main/haskell/Hydra/Dsl/Expect.hs):
-  Term decoding
+- [Hydra/Dsl/AsTerm.hs](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/src/main/haskell/Hydra/Dsl/AsTerm.hs)
+  and [Hydra/Dsl/AsType.hs](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/src/main/haskell/Hydra/Dsl/AsType.hs):
+  Term and type decoding from JSON-like data
 
 Example type definition:
 ```haskell
@@ -543,7 +553,7 @@ def "Person" $
    enabling round-tripping
 
 4. **Language parity**: The bootstrapping architecture ensures identical behavior
-   across Haskell, Java, Python implementations
+   across all full implementations (Haskell, Java, Python, Scala, TypeScript, Lisp)
 
 5. **Hypergraph generalization**: N-ary records map naturally to hyperedges, avoiding artificial decomposition
 

@@ -80,20 +80,28 @@ third-party-free except for host stdlib + minimal build tooling.
   - `packages/hydra-ext/` - Long-tail extension coders
   - `packages/hydra-bench/` - Synthetic inference benchmark workloads (opt-in via `bin/sync-bench.sh`)
     (Avro, Protobuf, GraphQL, Cpp, Csharp, Go, Rust, TypeScript, Yaml, ...)
-  - `packages/hydra-coq/`, `packages/hydra-javascript/`, `packages/hydra-wasm/` - Additional targets
+  - `packages/hydra-coq/`, `packages/hydra-typescript/`, `packages/hydra-go/`, `packages/hydra-wasm/` - Additional targets (Coq complete; TypeScript complete per #126; Go and Wasm are "head buds" with partial runtimes)
 
 - **`heads/`** - Hand-written runtime code per language
   - `heads/haskell/` - Haskell primitives, DSL helpers, code generation utilities, tests
   - `heads/java/` - Java primitives, utilities, framework classes, tests
   - `heads/python/` - Python primitives, DSL utilities, tests
   - `heads/scala/` - Scala primitives, tests
+  - `heads/lisp/` - Per-dialect Lisp runtimes (`clojure/`, `scheme/`, `common-lisp/`, `emacs-lisp/`) sharing the hydra-lisp coder
+  - `heads/typescript/` - TypeScript runtime (#126)
+  - `heads/go/`, `heads/wasm/` - Head buds; partial runtimes pending completion
 
 - **`dist/`** - Generated code per language
   - `dist/haskell/hydra-kernel/` - Generated Haskell kernel
   - `dist/java/hydra-kernel/` - Generated Java kernel
   - `dist/python/hydra-kernel/` - Generated Python kernel
   - `dist/scala/hydra-kernel/` - Generated Scala kernel
-  - (and similar for Lisp dialects and JSON)
+  - `dist/typescript/hydra-kernel/` - Generated TypeScript kernel
+  - `dist/go/hydra-kernel/` - Generated Go kernel (head bud — kernel only)
+  - `dist/clojure/`, `dist/scheme/`, `dist/common-lisp/`, `dist/emacs-lisp/` - Per-dialect Lisp kernels
+  - `dist/json/` - JSON kernel modules (canonical interchange format; tracked in git)
+
+Only `dist/json/` and `dist/haskell/` are tracked in git; the rest regenerate from `dist/json/` on demand.
 
 ### Benefits
 
@@ -162,7 +170,7 @@ DSL helpers, code generation drivers, tests). Generated code lives under `dist/h
 
 - **`heads/haskell/src/main/haskell/`** contains:
   - DSL helpers and wrappers (`Hydra/Dsl/Meta/`)
-  - Native primitive implementations (`Hydra/Lib/`)
+  - Native primitive implementations (`Hydra/Haskell/Lib/`)
   - Code generation utilities (`Hydra/Generation.hs`)
 
 - **`dist/haskell/hydra-kernel/src/main/haskell/`** contains:

@@ -46,8 +46,14 @@ Welcome to the Hydra wiki!
   RDF, SHACL, and OWL models
 - [Hydra-Coq](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-coq) -
   Coq code generation
-- [Hydra-JavaScript](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-javascript) -
-  JavaScript coder DSL sources (in progress)
+- [Hydra-TypeScript](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-typescript) -
+  TypeScript coder DSL sources (full implementation, #126)
+- [Hydra-Go](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-go) -
+  Go coder DSL sources (head bud — generator works, runtime partial; not yet test-suite green)
+- [Hydra-Wasm](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-wasm) -
+  WebAssembly target (in progress)
+- [Hydra-Bench](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-bench) -
+  Synthetic workloads for cross-host inference benchmarking
 
 ## Runtime heads
 
@@ -56,12 +62,19 @@ Welcome to the Hydra wiki!
 - [`heads/python/`](https://github.com/CategoricalData/hydra/tree/main/heads/python) - Python runtime (primitives, DSL, pyproject.toml)
 - [`heads/scala/`](https://github.com/CategoricalData/hydra/tree/main/heads/scala) - Scala runtime (primitives, bootstrapping host)
 - [`heads/lisp/`](https://github.com/CategoricalData/hydra/tree/main/heads/lisp) - Per-dialect Lisp runtimes (clojure, scheme, common-lisp, emacs-lisp)
+- [`heads/typescript/`](https://github.com/CategoricalData/hydra/tree/main/heads/typescript) - TypeScript runtime (#126)
+- [`heads/go/`](https://github.com/CategoricalData/hydra/tree/main/heads/go) - Go runtime (head bud)
+- [`heads/wasm/`](https://github.com/CategoricalData/hydra/tree/main/heads/wasm) - WebAssembly runtime (in progress)
 
 ## Generated output
 
-- [`dist/json/`](https://github.com/CategoricalData/hydra/tree/main/dist/json) - JSON kernel modules (always checked in)
-- [`dist/haskell/`](https://github.com/CategoricalData/hydra/tree/main/dist/haskell) - Generated Haskell kernel and per-package coders (`hydra-haskell`, `hydra-java`, `hydra-python`, `hydra-scala`, `hydra-lisp`, `hydra-pg`, `hydra-rdf`, `hydra-ext`, `hydra-coq`, ...)
+- [`dist/json/`](https://github.com/CategoricalData/hydra/tree/main/dist/json) - JSON kernel modules (always checked in; canonical interchange format)
+- [`dist/haskell/`](https://github.com/CategoricalData/hydra/tree/main/dist/haskell) - Generated Haskell kernel and per-package coders (`hydra-haskell`, `hydra-java`, `hydra-python`, `hydra-scala`, `hydra-lisp`, `hydra-pg`, `hydra-rdf`, `hydra-ext`, `hydra-coq`, `hydra-typescript`, `hydra-wasm`, ...)
 - [`dist/java/`](https://github.com/CategoricalData/hydra/tree/main/dist/java) - Generated Java kernel
 - [`dist/python/`](https://github.com/CategoricalData/hydra/tree/main/dist/python) - Generated Python kernel
 - [`dist/scala/`](https://github.com/CategoricalData/hydra/tree/main/dist/scala) - Generated Scala kernel
+- [`dist/typescript/`](https://github.com/CategoricalData/hydra/tree/main/dist/typescript) - Generated TypeScript kernel
+- [`dist/go/`](https://github.com/CategoricalData/hydra/tree/main/dist/go) - Generated Go kernel (head bud — kernel only)
 - [`dist/clojure/`](https://github.com/CategoricalData/hydra/tree/main/dist/clojure), [`dist/scheme/`](https://github.com/CategoricalData/hydra/tree/main/dist/scheme), [`dist/common-lisp/`](https://github.com/CategoricalData/hydra/tree/main/dist/common-lisp), [`dist/emacs-lisp/`](https://github.com/CategoricalData/hydra/tree/main/dist/emacs-lisp) - Per-dialect Lisp kernels
+
+Only `dist/json/` and `dist/haskell/` are tracked in git; the rest are regenerated from `dist/json/` on demand via `bin/sync.sh`.

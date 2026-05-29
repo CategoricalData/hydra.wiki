@@ -47,11 +47,12 @@ Even code which is specific to one host or target language should be written in 
 that it can be generalized to other languages in the future.
 
 - Take advantage of language-specific features, but always write code with an eye toward portability.
-- The Hydra kernel is code-generated into Haskell, Java, Python, Scala, and multiple Lisp dialects.
-  Design choices in one implementation should not preclude the same logic working in another.
+- The Hydra kernel is code-generated into Haskell, Java, Python, Scala, TypeScript, and four Lisp dialects
+  (Clojure, Scheme, Common Lisp, Emacs Lisp). Design choices in one implementation should not preclude the
+  same logic working in another.
 - Avoid idioms that are deeply tied to one language's runtime (e.g., Java-specific exception hierarchies,
   Python-specific dynamic dispatch patterns) when writing kernel-level code.
-- When adding primitives, implement the same semantics across all five implementations.
+- When adding primitives, implement the same semantics across all six full implementations.
   See the
   [adding primitives](https://github.com/CategoricalData/hydra/blob/main/docs/recipes/adding-primitives.md) recipe.
 
