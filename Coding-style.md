@@ -152,7 +152,7 @@ Definitions in the `elements` list and their corresponding implementations must 
 definitions = [
   toTermDefinition compactName,
   toTermDefinition localNameOf,
-  toTermDefinition namespaceOf,
+  toTermDefinition moduleNameOf,
   toTermDefinition qualifyName,
   toTermDefinition unqualifyName]
 
@@ -161,7 +161,7 @@ definitions = [
   toTermDefinition qualifyName,
   toTermDefinition unqualifyName,
   toTermDefinition compactName,     -- Out of place
-  toTermDefinition namespaceOf,
+  toTermDefinition moduleNameOf,
   toTermDefinition localNameOf]     -- Out of place
 ```
 
@@ -195,7 +195,7 @@ the same category.
 | Functions | camelCase | `normalizeComment`, `gatherApplications` |
 | Predicates | `is` prefix | `isSimpleAssignment`, `isComplexTerm`, `isTrivialTerm` |
 | Types | PascalCase | `Term`, `Type`, `Binding`, `Module` |
-| Namespaces | dotted lowercase | `hydra.coderUtils`, `hydra.json.decode` |
+| Module names | dotted lowercase | `hydra.coderUtils`, `hydra.json.decode` |
 | Module aliases | short, consistent | `Lists`, `Maps`, `Core`, `Graph` (not `L`, `M`, `C`, `G`) |
 | Standard lib aliases | single letter | `Data.Map` as `M`, `Data.List` as `L`, `Data.Maybe` as `Y` |
 | Name constants | underscore prefix | `_Term`, `_Type_record`, `_Person_name` |
