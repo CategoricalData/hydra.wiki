@@ -203,7 +203,7 @@ hand-written runtime lives under `heads/java/`; generated code under `dist/java/
   - Core utilities (`hydra/util/`)
   - Framework classes (`hydra/tools/`)
   - Core algorithms (`Rewriting.java`, `Reduction.java`)
-  - The self-host driver (`hydra/JavaSelfHostDemo.java`)
+  - The native Java DSL → JSON driver (`hydra/UpdateJavaJson.java`)
   - Language-specific parsers
 
 - **`dist/java/hydra-kernel/src/main/java/`** contains:
