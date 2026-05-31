@@ -240,11 +240,12 @@ This is how Hydra generalizes property graphs to support n-ary relationships nat
 
 A `Module` is an organizational unit consisting of:
 - A **namespace** (e.g., `hydra.core`)
-- A collection of **elements**
-- **Dependencies** on other modules (term-level and type-level)
-- Optional **description**
+- A collection of **definitions**
+- **Dependencies** on other modules
+- Optional **metadata** (documentation and lifecycle information)
 
-Modules provide namespacing and dependency management.
+Modules provide namespacing and dependency management, and are themselves grouped into packages.
+For the full packaging model — packages, modules, definitions, and entity metadata — see [[Packaging]].
 For the kernel's own module breakdown, see [The Hydra kernel](#the-hydra-kernel) above.
 
 ## Type system and inference

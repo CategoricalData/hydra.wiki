@@ -10,6 +10,7 @@ Welcome to the Hydra wiki!
 
 - **[Main README](https://github.com/CategoricalData/hydra)** - Project overview and getting started
 - **[[Concepts]]** - Core concepts, type system, and design principles
+- **[[Packaging]]** - The packaging model: packages, modules, definitions, and entity metadata
 - **[[Inference]]** - Type inference and checking: HM together with elaboration to System F
 - **[DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide.md)** -
   Comprehensive guide to Hydra's domain-specific languages
