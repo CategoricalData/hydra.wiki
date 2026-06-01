@@ -213,7 +213,7 @@ the "graph" the typechecker sees) and the runtime evaluation context.
 record [
   "boundTerms">:        map Name Term,         -- terms bound by all term variables in scope
   "boundTypes">:        map Name TypeScheme,   -- type schemes of all term variables in scope
-  "classConstraints">:  map Name TypeVariableMetadata,  -- accumulated class constraints during inference
+  "classConstraints">:  map Name TypeVariableConstraints,  -- accumulated class constraints during inference
   "lambdaVariables">:   set Name,              -- term variables introduced by lambdas
   "metadata">:          map Name Term,         -- additional metadata bound to term variables
   "primitives">:        map Name Primitive,    -- all primitive functions and constants in scope
@@ -291,7 +291,7 @@ The kernel ships two built-in classes — `hydra.classes.equality` and
 the `hydra.classes` term module. The `TypeClass` record itself (in
 `hydra.typing`) is just a wrapper around a human-readable description.
 Constraints on a type variable are stored as a set of bare local class
-names (e.g. `"ordering"`) in `TypeVariableMetadata.classes`.
+names (e.g. `"ordering"`) in `TypeVariableConstraints.classes`.
 
 #### Typeclass constraint inference
 

@@ -76,7 +76,7 @@ a list of package-level **dependencies**, and its **modules**.
 
 ### Package dependencies and versions
 
-A `PackageDependency` names another package and constrains it with a `PackageVersionSpecifier`.
+A `PackageDependency` names another package and constrains it with a `VersionSpecifier`.
 
 A `Version` is a version string such as `"0.15"` or `"1.0.0"`.
 
@@ -102,7 +102,7 @@ Any packaging entity — a package, a module, or a definition — may carry an o
 
 ### Lifecycle and versioning
 
-An `EntityLifecycle` records version milestones for an entity. Each milestone is independently optional:
+A `LifecycleInfo` records version milestones for an entity. Each milestone is independently optional:
 
 - **availableSince** — the `Version` in which the entity was introduced.
 - **deprecatedSince** — the `Version` in which the entity was deprecated, if applicable.
@@ -136,7 +136,7 @@ field shape.
 
 This is a backward-compatibility measure: it lets the packaging model grow without breaking the
 encoded shape of existing packages, modules, and definitions.
-The same principle motivates the open-ended `PackageVersionSpecifier` and `EntityLifecycle`.
+The same principle motivates the open-ended `VersionSpecifier` and `LifecycleInfo`.
 
 ## See also
 
