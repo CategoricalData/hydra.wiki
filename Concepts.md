@@ -149,6 +149,10 @@ allowing type-level computation and metaprogramming.
 - [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md#type-modules) -
   Type module organization details
 
+Map keys must be orderable, by deliberate design — a total order gives every map a canonical
+form that survives translation into any target. See
+[[Design rationale#ordered-map-keys|Design rationale: Ordered map keys]] for the reasoning.
+
 ### Term
 
 A `Term` represents data or computation. It is the fundamental value type in Hydra. Terms mirror the structure of types:
