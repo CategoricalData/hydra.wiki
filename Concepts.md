@@ -436,6 +436,15 @@ which is critical for heterogeneous environments like Apache TinkerPop.
 
 ## Property graphs and hypergraphs
 
+Hydra treats three graph-modeling traditions as first-class targets: property
+graphs (Apache TinkerPop and the broader Neo4j / openCypher / GQL ecosystem),
+RDF (and the semantic-web stack: SHACL, OWL, ShEx), and GraphQL (schema and
+query). Together these span the major traditions a translingual modeling
+language has to address — graph databases, knowledge graphs, and API-shaped
+graph data. Deep integration is feasible under the hypergraph model because
+records map directly to hyperedges in each tradition; the same Hydra type can
+project to all three.
+
 ### Algebraic property graphs
 
 Hydra traces its origins to **Algebraic Property Graphs** (APG), which generalize traditional property graphs:
