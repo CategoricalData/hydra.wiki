@@ -48,8 +48,17 @@ symmetric pair and is kept deliberately.
 ## Annotations as a separate type and term variant
 
 Hydra makes `annotated` a distinct variant of `Type` and `Term` (a record pairing an
-inner type/term with a `map<Name, Term>` of metadata), rather than baking metadata fields
-into every variant or carrying a parallel metadata map alongside each module.
+inner type/term with an annotation `Term`/`Type` carrying its metadata), rather than
+baking metadata fields into every variant or carrying a parallel metadata map alongside
+each module.
+
+The annotation field is typed as `Term` (resp. `Type`) since #386; the canonical
+encoding for what host code thinks of as a `Map<Name, Term>` is a `TermMap`
+keyed by `TermVariable`s, bridged by the kernel helpers `wrapAnnotationMap`
+and `getAnnotationMap`. Treating the annotation slot as a `Term` rather than
+a fixed `Map<Name, Term>` lets specialised users substitute a different
+representation (e.g. a list of pairs, an injection into a richer ADT) without
+re-shaping every annotated node.
 
 This choice has three load-bearing consequences:
 
@@ -59,7 +68,7 @@ This choice has three load-bearing consequences:
   type or term they apply to.
 - **Small grammar.** Every non-annotation variant has exactly the fields its
   semantic role requires. Adding a new annotation key never modifies the grammar of
-  `Type` or `Term` — it just goes into the annotation map of an enclosing `annotated`
+  `Type` or `Term` — it just goes into the annotation `Term` of an enclosing `annotated`
   node.
 - **Easy traversal of the unannotated core.** A traversal that doesn't care about
   metadata can call a single helper (kernel `Annotations.deannotateType` / `…Term`)
