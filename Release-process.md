@@ -144,24 +144,29 @@ and produces the upload-ready artifacts in `release-artifacts/`:
 6. **Lisp tests** — runs `run-tests.sh` for each dialect (Clojure, Common Lisp, Emacs Lisp, Scheme).
 7. **JSON kernel** — verifies the exported JSON kernel round-trips correctly.
 8. **Lexicon freshness** — `docs/hydra-lexicon.txt` matches the current Haskell kernel.
-9. **Hackage sdist on case-sensitive filesystem** —
+9. **Per-package Hackage sdists on case-sensitive filesystem** —
    the Hackage build infrastructure runs on Linux (case-sensitive ext4),
    while macOS HFS+/APFS hides duplicate-with-different-case directory clashes.
-   This step assembles the sdist on a case-sensitive disk image (macOS) or
-   plain temp dir (Linux), then runs `cabal v2-build --dry-run` against it
-   to catch GHC-28623 ("file name does not match module name") errors
-   without paying for a full compile.
-10. **Haddock-for-Hackage docs** —
-   builds the Haddock tarball from the validated sdist.
+   Hydra publishes per-package Hackage distributions — `hydra-kernel`,
+   `hydra-haskell`, and the `hydra` umbrella — rather than one monolithic
+   `hydra` sdist. This step assembles all three (leaves first) on a
+   case-sensitive disk image (macOS) or plain temp dir (Linux) via
+   `heads/haskell/bin/publish-hackage.sh`, extracts them into one
+   `cabal.project`, and runs `cabal v2-build --dry-run` to catch GHC-28623
+   ("file name does not match module name") errors without a full compile.
+   The publish script also asserts the publish set is **dependency-closed**
+   (no published package may depend on an unpublished Hydra package).
+10. **Per-package Haddock-for-Hackage docs** —
+   builds a Haddock tarball per package from the validated sdists.
    Hackage's auto-doc-builder is best-effort and frequently fails on packages
    with many transitive deps, so we pre-build locally and upload via
    `cabal upload --documentation --publish` after release
    (see "Haskell releases" below).
 
-On success the script writes:
+On success the script writes, for each of `hydra-kernel`, `hydra-haskell`, `hydra`:
 
-- `release-artifacts/hydra-<version>.tar.gz`      — the Hackage sdist
-- `release-artifacts/hydra-<version>-docs.tar.gz` — the Haddock-for-Hackage docs
+- `release-artifacts/<pkg>-<version>.tar.gz`      — the Hackage sdist
+- `release-artifacts/<pkg>-<version>-docs.tar.gz` — the Haddock-for-Hackage docs
 
 Per-step logs land in `verify-logs/`. All checks must pass before proceeding with the release.
 
@@ -217,37 +222,52 @@ The following are Haskell-specific release steps:
   [heads/haskell/package.yaml](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/package.yaml)
   for compatibility with the new Stack LTS version,
   and also remove any no-longer-needed dependencies.
-* Initiate the release of the Haskell head to Hackage
-  (note that only the Haskell head is currently published to Hackage):
-  * `bin/prepare-release.sh` already produced the upload-ready sdist and
-    Haddock-for-Hackage tarball under `release-artifacts/`.
-    The `assemble-hackage-sdist.sh` step inside it is a 0.15-only bridge:
-    the hydra-haskell head's `package.yaml` declares many `hs-source-dirs:`
-    entries pointing at sibling trees (`../../packages/...`,
-    `../../dist/haskell/...`, `../../demos/...`), which Cabal forbids in a
-    published package.
-    The assembler stages every referenced source tree into a flat
-    self-contained layout, rewrites `package.yaml` to drop the external paths,
-    and runs `stack sdist` from there.
-    Starting with 0.16, this assembler will be removed:
-    `stack sdist` will run directly from each `dist/haskell/<pkg>/` directory,
-    matching the per-package layout already used for Java + Python in 0.15.
-  * Upload the sdist:
+* Initiate the release of the Haskell packages to Hackage.
+  Starting with 0.16, Hydra publishes **per-package** Hackage distributions
+  rather than one monolithic `hydra` package (#418), mirroring the per-package
+  layout already used for Java (Maven Central) and Python (PyPI).
+  The 0.16.0 publish set is the trio `hydra-kernel`, `hydra-haskell`, and the
+  `hydra` umbrella (which re-exports the kernel surface plus `moduleToHaskell`);
+  later releases may add more packages (`hydra-pg`, `hydra-rdf`, the other
+  coders), always **dependency-closed**.
+  * `bin/prepare-release.sh` already produced the upload-ready per-package sdists
+    and Haddock-for-Hackage tarballs under `release-artifacts/` (one
+    `<pkg>-<version>.tar.gz` + `<pkg>-<version>-docs.tar.gz` per package).
+    Each package is assembled by `heads/haskell/bin/assemble-haskell-distribution.sh`,
+    which stages the generated `dist/haskell/<pkg>/` tree plus the hand-written
+    head modules it needs (for `hydra-kernel`, the `Hydra.Haskell.Lib.*` primitive
+    implementations and the `Hydra.Settings`/`Hydra.Kernel` entry points) into a
+    self-contained tree and runs `stack sdist`. (This replaces the 0.15-era
+    `assemble-hackage-sdist.sh`, which flattened everything into one tarball.)
+  * Upload **leaves first** — order matters, because the umbrella and dependents
+    pin their siblings with `== <version>`; uploading a dependent before its
+    dependency leaves it transiently unsatisfiable on Hackage. The publish
+    script enforces this order:
     ```bash
+    heads/haskell/bin/publish-hackage.sh --publish
+    ```
+    Or upload manually in order (`hydra-kernel`, then `hydra-haskell`, then `hydra`):
+    ```bash
+    cabal upload --publish release-artifacts/hydra-kernel-<version>.tar.gz
+    cabal upload --publish release-artifacts/hydra-haskell-<version>.tar.gz
     cabal upload --publish release-artifacts/hydra-<version>.tar.gz
     ```
-    (or click the Upload link at <https://hackage.haskell.org/upload> and select
-    the same file). The version becomes visible on the package page immediately.
-  * Upload pre-built docs:
+    (or click the Upload link at <https://hackage.haskell.org/upload>). Each
+    version becomes visible on its package page immediately.
+  * Upload pre-built docs (same leaves-first order):
     ```bash
-    cabal upload --documentation --publish \
-                 release-artifacts/hydra-<version>-docs.tar.gz
+    cabal upload --documentation --publish release-artifacts/hydra-kernel-<version>-docs.tar.gz
+    cabal upload --documentation --publish release-artifacts/hydra-haskell-<version>-docs.tar.gz
+    cabal upload --documentation --publish release-artifacts/hydra-<version>-docs.tar.gz
     ```
     Hackage's auto-doc-builder is unreliable for packages with many transitive
     deps, so we always upload pre-built docs rather than trusting the
-    auto-build. The docs tarball was already validated by `prepare-release.sh`,
+    auto-build. The docs tarballs were already validated by `prepare-release.sh`,
     so this is just an upload — no second build.
-  * Check the Hackage release [here](https://hackage.haskell.org/package/hydra) when it is ready.
+  * Check the Hackage releases when ready:
+    [hydra](https://hackage.haskell.org/package/hydra),
+    [hydra-kernel](https://hackage.haskell.org/package/hydra-kernel),
+    [hydra-haskell](https://hackage.haskell.org/package/hydra-haskell).
 
 ## Java releases
 
@@ -281,8 +301,8 @@ see [issue #TBD](https://github.com/CategoricalData/hydra/issues) for the 0.16 w
 Each artifact's `build.gradle` is regenerated from `packages/<pkg>/package.json` (which declares
 the inter-package `dependencies` array) and the worktree's `VERSION` file by
 `bin/lib/generate-java-package-build.py`.
-The kernel additionally has the hand-written runtime support copied in by
-`heads/java/bin/copy-kernel-runtime.sh`.
+The kernel additionally has the hand-written runtime support overlaid in from
+`overlay/java/hydra-kernel/` by `heads/java/bin/copy-kernel-runtime.sh` (#418).
 Both are invoked automatically from `heads/java/bin/assemble-distribution.sh`,
 so a clean `bin/sync.sh` produces ready-to-publish trees.
 
@@ -371,8 +391,8 @@ The published wheels are:
 
 Each wheel's `pyproject.toml` is regenerated from `packages/<pkg>/package.json` and the
 worktree's `VERSION` file by `bin/lib/generate-python-package-build.py`.
-The kernel additionally has the hand-written runtime support copied in by
-`heads/python/bin/copy-kernel-runtime.sh`.
+The kernel additionally has the hand-written runtime support overlaid in from
+`overlay/python/hydra-kernel/` by `heads/python/bin/copy-kernel-runtime.sh` (#418).
 Both are invoked automatically from `heads/python/bin/assemble-distribution.sh`.
 
 The following are Python-specific release steps:
@@ -473,12 +493,15 @@ all scripts and Stack executables (including internal ones called by the sync sc
 | `sync.sh` | `bin/` | Matrix tool for prep before a bootstrapping run. Supports `--hosts`, `--targets`, `--no-tests`. |
 | `sync-default.sh` | `bin/` | Shorthand for `sync.sh --hosts haskell,java,python --targets haskell,java,python`. |
 | `sync-<lang>.sh` | `bin/` | Per-language wrapper (`sync-java.sh`, `sync-python.sh`, `sync-scala.sh`, `sync-typescript.sh`, `sync-go.sh`, `sync-clojure.sh`, `sync-scheme.sh`, `sync-common-lisp.sh`, `sync-emacs-lisp.sh`). Each sets host == target for one language. |
-| `prepare-release.sh` | `bin/` | Cross-implementation pre-release preparation: runs all verification steps and produces upload-ready sdist + Haddock-for-Hackage docs in `release-artifacts/`. |
+| `prepare-release.sh` | `bin/` | Cross-implementation pre-release preparation: runs all verification steps and produces upload-ready per-package Hackage sdists + Haddock-for-Hackage docs in `release-artifacts/`. |
 | `update-javadoc.sh` | `bin/` | Regenerate JavaDoc HTML for `packages/hydra-java`. |
 | `assemble-distribution.sh` | `heads/<lang>/bin/` | Layer 2 per-package assembler. Takes `<pkg>`, writes `dist/<lang>/<pkg>/`. Called by `sync-packages.sh`. For `hydra-kernel`, also copies the hand-written runtime support; for every package, generates a per-package `build.gradle` (Java) or `pyproject.toml` (Python). |
 | `test-distribution.sh` | `heads/<lang>/bin/` | Layer 2.5 per-target tester. |
-| `copy-kernel-runtime.sh` | `heads/{java,python}/bin/` | Per-language helper invoked by `assemble-distribution.sh hydra-kernel` to copy the hand-written runtime classes from `heads/<lang>/src/main/<lang>/` into the kernel dist. Skips multi-coder driver classes (e.g. `Bootstrap`, `Generation`) and third-party-binding files (cypher/gql/RDF native). |
-| `assemble-hackage-sdist.sh` | `heads/haskell/bin/` | 0.15-only bridge that flattens the multi-source-dir hydra-haskell head into a self-contained Hackage sdist tarball at `build/hackage/hydra-<version>.tar.gz`. To be removed in 0.16 once `stack sdist` runs per-package from `dist/haskell/<pkg>/`. |
+| `copy-kernel-runtime.sh` | `heads/{java,python}/bin/` | Per-language helper invoked by `assemble-distribution.sh hydra-kernel` to overlay the hand-written kernel runtime from `overlay/<lang>/hydra-kernel/` into the kernel dist (#418). The overlay tree holds only runtime, so this is a dumb full-tree merge — no selective lists. (Multi-coder drivers, json-io stubs, and the per-language coder stay in `heads/<lang>/src`, not in the overlay.) |
+| `assemble-haskell-distribution.sh` | `heads/haskell/bin/` | Layer 2 per-package Haskell assembler (Haskell analog of `assemble-distribution.sh`). Takes `<pkg>` (`hydra-kernel`/`hydra-haskell`/`hydra`) and tarballs the already-complete `dist/haskell/<pkg>/` tree (made complete by `sync-haskell.sh`, which overlays the hand-written runtime from `overlay/haskell/`): generates `package.yaml` + `stack.yaml` and runs `stack sdist`. A uniform `dist/` consumer — no per-package special-casing. Replaces the 0.15 monolithic `assemble-hackage-sdist.sh`. |
+| `publish-hackage.sh` | `heads/haskell/bin/` | Assembles (and optionally uploads, `--upload`/`--publish`) the per-package Hackage distributions in leaves-first order. Asserts the publish set is dependency-closed before assembling. |
+| `verify-haskell-distribution.sh` | `heads/haskell/bin/` | Stages all per-package distributions into one multi-package stack project and `stack build`s them, proving the trio compiles as published (the dependents' `== <version>` pins resolve against the local staged siblings). |
+| `generate-haskell-package-build.py` | `bin/lib/` | Emits a standalone `dist/haskell/<pkg>/package.yaml` (+ `stack.yaml`) from `packages/<pkg>/package.json` (or a built-in spec for the `hydra` umbrella) and `VERSION`. Inter-Hydra deps emit as exact pins `<dep> == <version>`. |
 | `generate-java-package-build.py` | `bin/lib/` | Emits a standalone `dist/java/<pkg>/build.gradle` + `settings.gradle` from `packages/<pkg>/package.json` and `VERSION`. Inter-Hydra deps emit as `api 'net.fortytwo.hydra:<dep>:<version>'`. |
 | `generate-python-package-build.py` | `bin/lib/` | Emits a standalone `dist/python/<pkg>/pyproject.toml` from `packages/<pkg>/package.json` and `VERSION`. Inter-Hydra deps emit as `"<dep> == <version>"`. |
 | `transform-json-to-<lang>.sh` | `heads/haskell/bin/` | Layer 1 transform. Thin wrapper over `bootstrap-from-json` for one (pkg, source-set). |

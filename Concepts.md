@@ -318,7 +318,7 @@ while other target languages handle them appropriately (Java uses `Comparable<T>
 
 ## Computation
 
-### Error handling and context
+### Error handling and threaded state
 
 Computation in Hydra uses `Either Error a` for error handling:
 
@@ -327,9 +327,13 @@ Either Error a  -- A computation that may fail with an error in context
 ```
 
 This provides:
-- **Error handling**: Propagating failures through computations with short-circuit semantics
-- **Debug traces**: The `Context` type carries a stack of trace messages and metadata
-- **Explicit state**: Graph and Context are passed as explicit parameters, not hidden in a monad
+- **Error handling**: failures propagate through computations with short-circuit semantics.
+- **Diagnostic traces**: inference threads an `InferenceContext` record that
+  carries the fresh-type-variable counter and the current subterm-path trace;
+  when an error is constructed the trace is stamped onto it for root-to-leaf
+  context.
+- **Explicit state**: the inference graph (`Graph`) and `InferenceContext` are
+  passed as explicit parameters, not hidden in a monad.
 
 All core Hydra operations (term reduction, type inference, encoding, decoding) use this pattern.
 
@@ -356,11 +360,11 @@ Primitives are defined in:
   [Hydra/Sources/Libraries.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Libraries.hs)
   (Haskell side), with analogous registries for Java and Python.
 - **Haskell implementation**:
-  [Hydra/Haskell/Lib](https://github.com/CategoricalData/hydra/tree/main/heads/haskell/src/main/haskell/Hydra/Haskell/Lib)
+  [Hydra/Haskell/Lib](https://github.com/CategoricalData/hydra/tree/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Haskell/Lib)
 - **Java implementation**:
-  [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/heads/java/src/main/java/hydra/lib)
+  [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/java/hydra-kernel/src/main/java/hydra/lib)
 - **Python implementation**:
-  [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/heads/python/src/main/python/hydra/lib)
+  [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/python/hydra-kernel/src/main/python/hydra/lib)
 
 Hydra ships ~190 primitives across 13 `hydra.lib.<sub>` namespaces:
 `chars`, `eithers`, `equality`, `lists`, `literals`, `logic`, `maps`,
@@ -514,11 +518,11 @@ The codebase follows a clear separation:
   WebAssembly (in progress)
 
 **Native implementations**:
-- [Hydra/Haskell/Lib](https://github.com/CategoricalData/hydra/tree/main/heads/haskell/src/main/haskell/Hydra/Haskell/Lib)
+- [Hydra/Haskell/Lib](https://github.com/CategoricalData/hydra/tree/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Haskell/Lib)
   (Haskell primitives)
-- [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/heads/java/src/main/java/hydra/lib)
+- [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/java/hydra-kernel/src/main/java/hydra/lib)
   (Java primitives)
-- [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/heads/python/src/main/python/hydra/lib)
+- [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/python/hydra-kernel/src/main/python/hydra/lib)
   (Python primitives)
 
 **Generated code**:
@@ -540,7 +544,7 @@ The codebase follows a clear separation:
 Writing Hydra code in the DSL uses builder functions from:
 - [Hydra/Dsl/Types.hs](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/src/main/haskell/Hydra/Dsl/Types.hs):
   Type construction
-- [Hydra/Dsl/Terms.hs](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/src/main/haskell/Hydra/Dsl/Terms.hs):
+- [Hydra/Dsl/Terms.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Dsl/Terms.hs):
   Term construction
 - [Hydra/Dsl/AsTerm.hs](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/src/main/haskell/Hydra/Dsl/AsTerm.hs)
   and [Hydra/Dsl/AsType.hs](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/src/main/haskell/Hydra/Dsl/AsType.hs):

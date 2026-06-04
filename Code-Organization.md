@@ -2,20 +2,28 @@
 
 This page describes Hydra's code organization pattern used across multiple language implementations.
 
-## The packages/heads/dist pattern
+## The packages/heads/overlay/dist pattern
 
 Hydra uses a consistent **separation between hand-written and generated code**
-organized into three top-level directories.
+organized into a small set of top-level directories.
 
 ### Principle
 
 - **`packages/`** holds a package's DSL-based module definitions, plus source-language helpers used to write them.
 - **`heads/`** holds per-host runtimes that run those modules after they have been translated to a target language.
+- **`overlay/`** holds hand-written, language-specific source that is *overlaid onto* the generated
+  distribution packages to make them complete and deployment-ready (the source-package →
+  complete-distribution model). Its shape mirrors `dist/`: `overlay/<lang>/<package>/src/...`. Today it
+  holds each big-three language's `hydra-kernel` runtime (the native primitive implementations, DSL
+  helpers, and kernel entry points) plus the Haskell `hydra` umbrella module. The sync overlays these
+  onto `dist/<lang>/<pkg>/`; they are authored, not generated, and are never compiled in place.
 - **`dist/`** holds generated and copied artifacts, never edited by hand.
 
 The test for whether a file belongs in `packages/` or `heads/`: does it describe (or help describe) Hydra modules,
 or does it run them after translation?
 Description goes in `packages/`; running goes in `heads/`.
+Hand-written source destined for a published distribution package (the kernel runtime, the Haskell
+`hydra` umbrella) — but which is *not* part of the head's own compile — goes in `overlay/`.
 
 A package's source-language helpers (such as extra DSLs convenient for specifying that package's module definitions)
 live alongside the package's DSL sources in `packages/`, written in the same language as the sources.
@@ -29,7 +37,7 @@ Code in `bindings/` is not for runtime or bootstrapping and is not subject to th
 
 ### About `bindings/`
 
-`bindings/` is the third structural category alongside `packages/` and `heads/`,
+`bindings/` is a structural category alongside `packages/`, `heads/`, and `overlay/`,
 introduced after the rollup-everything-into-`hydra-java` design proved unworkable.
 The rules:
 
@@ -82,14 +90,26 @@ third-party-free except for host stdlib + minimal build tooling.
     (Avro, Protobuf, GraphQL, Cpp, Csharp, Go, Rust, TypeScript, Yaml, ...)
   - `packages/hydra-coq/`, `packages/hydra-typescript/`, `packages/hydra-go/`, `packages/hydra-wasm/` - Additional targets (Coq complete; TypeScript complete per #126; Go and Wasm are "head buds" with partial runtimes)
 
-- **`heads/`** - Hand-written runtime code per language
-  - `heads/haskell/` - Haskell primitives, DSL helpers, code generation utilities, tests
-  - `heads/java/` - Java primitives, utilities, framework classes, tests
-  - `heads/python/` - Python primitives, DSL utilities, tests
+- **`heads/`** - Hand-written runtime + generation machinery per language
+  - `heads/haskell/` - Haskell DSL helpers, code generation utilities, generation drivers, tests
+  - `heads/java/` - Java framework classes, generation drivers, tests
+  - `heads/python/` - Python DSL utilities, generation drivers, tests
   - `heads/scala/` - Scala primitives, tests
   - `heads/lisp/` - Per-dialect Lisp runtimes (`clojure/`, `scheme/`, `common-lisp/`, `emacs-lisp/`) sharing the hydra-lisp coder
   - `heads/typescript/` - TypeScript runtime (#126)
   - `heads/go/`, `heads/wasm/` - Head buds; partial runtimes pending completion
+  - (For Haskell/Java/Python the hand-written `hydra-kernel` *runtime* — native primitive
+    implementations and DSL helpers — was relocated to `overlay/<lang>/` by #418; what remains in
+    `heads/<lang>/` is the generation machinery and head-only drivers.)
+
+- **`overlay/`** - Hand-written source overlaid onto distribution packages (#418)
+  - `overlay/haskell/hydra-kernel/` - Native Haskell primitive impls (`Hydra.Haskell.Lib.*`), DSL
+    helpers (`Hydra.Dsl.{Terms,Literals,Meta.Common}`), and kernel entry points (`Hydra.Settings`,
+    `Hydra.Kernel`)
+  - `overlay/haskell/hydra/` - The `hydra` umbrella module
+  - `overlay/java/hydra-kernel/` - Java kernel runtime (`hydra/{util,lib,dsl,tools}`, `Adapters`, `Coders`, ...)
+  - `overlay/python/hydra-kernel/` - Python kernel runtime (`hydra/{lib,dsl,sources}`, `tools.py`)
+  - (TypeScript not yet migrated; its runtime stays in `heads/typescript/src` for now.)
 
 - **`dist/`** - Generated code per language
   - `dist/haskell/hydra-kernel/` - Generated Haskell kernel

@@ -127,3 +127,102 @@ The rationale:
 
 The accepted cost is one more abstraction to learn before writing a
 cross-language coder.
+
+---
+
+## Coders per target language
+
+Each target language has its own coder, packaged separately: `hydra-java`,
+`hydra-python`, `hydra-scala`, `hydra-lisp`, `hydra-typescript`, `hydra-go`,
+`hydra-coq`, `hydra-wasm`. There is no global "all targets" coder.
+
+This mirrors the modular package structure already chosen for everything
+else in Hydra. A change to one coder is bounded to that coder's package
+and its downstream consumers, not the universe of every coder Hydra knows
+how to emit. A new target language is added by writing one new coder
+package, not by extending a central registry. The set of supported target
+languages can be discovered by listing the coder packages, rather than by
+inspecting a hardcoded list in a central module.
+
+The per-language packaging also lets Hydra's composability principle
+operate at the package level: coders compose. The build orchestration in
+`bin/sync.sh` is one application — piping Hydra modules through the JSON
+coder (in `hydra-kernel`) and then through the per-target coders — but the
+per-language coder packages are also independently usable by downstream
+applications that want to compose them with their own coders.
+
+---
+
+## Topological-sort emission
+
+Hydra emits code in topological-sort order over the module-dependency DAG:
+each target module appears in the output stream only after every module it
+depends on. This is host-agnostic: Haskell and Java tolerate forward
+references via the build system, but Lisp dialects, certain Python flavors,
+and WASM-style emission don't, so topo-sort is the granularity that works in
+every host Hydra targets.
+
+The downstream consequence is that emission can stream — a host's coder
+processes one module at a time and never has to look ahead, since every name
+the current module mentions is either already defined or is a known
+primitive.
+
+---
+
+## Explicit `Either` (and `Maybe`) error handling
+
+Hydra's kernel surfaces failures through explicit return types. Operations
+that produce a value on success return `Either SomeError a`; checks that
+only report a finding return `Maybe a`, where `a` is the finding type
+(e.g. `Maybe InvalidTermError` to mean "either there is an invalidity to
+report or there isn't"). The concrete result and error types vary by
+subsystem. The kernel does not use exceptions, monad-transformer stacks,
+`Result<T, E>`-style sugar, or any language-specific error-handling idiom.
+
+The reason is translingual portability. The kernel runs in every host Hydra
+targets, and the error mechanism has to translate cleanly into all of them
+with no host-specific runtime support.
+
+- **Exceptions are host-divergent.** Each host has its own model (checked
+  vs unchecked, condition restarts in Lisp, panics in Go, etc.) and what
+  catches what depends on the host's call-stack semantics.
+- **Monad stacks have no portable representation.** A `StateT (ExceptT Error)`
+  is meaningful in Haskell and unfaithful elsewhere; not every host has
+  Applicative/Monad as a type-level abstraction.
+- **`Result<T, E>` is syntactic sugar over the same sum.** Hydra's `Either`
+  is the language-neutral form; per-host coders render it as `Result` /
+  `Either` / `Maybe` / `Option` / tagged union as appropriate.
+
+Subsystems that need threaded state — notably inference, via
+`InferenceContext` — pass it as an explicit parameter rather than concealing
+it in a monad. The accepted cost is verbosity at every call site; the gain
+is a single error-handling pattern that the entire kernel and every coder
+share.
+
+---
+
+## Module-level dependencies
+
+Each Hydra module carries a `dependencies` field — the set of other modules
+it references. Module-level dependency information is used by:
+
+- **Incremental sync.** The dirty-set closure walks reverse dependency edges:
+  when a module's source changes, every module that depends on it (transitively)
+  must be re-inferred.
+- **Per-host code emission.** Each coder consumes the dependency set to
+  generate the host's `import` / `use` / `require` statements at the top of
+  every emitted file.
+
+Both consumers run at sync time. Without persisted module-level dependency
+information, each consumer would have to scan every module's term and type
+bodies — an O(n · m) walk per consumer per emission, where *n* is the number
+of definitions in the module and *m* is the average size of a definition's
+term-or-type tree. With the field, that scan happens once per module and is
+amortized against every later read.
+
+The same caching argument applies as for inference: term and type analyses
+are expensive, and we persist the results in the JSON layer rather than
+recomputing them at every consumer.
+
+Derivation of the field is tracked in
+[#419](https://github.com/CategoricalData/hydra/issues/419).
