@@ -218,6 +218,34 @@ In I/O code (Generation.hs and similar):
 - Use `--` for inline clarification of non-obvious logic.
 - Comments should explain *why*, not *what*, unless the code is genuinely obscure.
 
+### Doc-string formatting conventions
+
+Hydra has two kinds of doc text, with different formatting rules:
+
+- **Host-local comments** — Haskell `-- |`, Java Javadoc, Python docstrings,
+  Scala Scaladoc, etc. Use each host's native conventions:
+  - Haskell: Haddock — `@code@` for inline code, `'identifier'` for
+    cross-references.
+  - Java: Javadoc — `{@code name}`, `{@link name}`.
+  - Python: project-native (Sphinx reST, mkdocs Markdown, etc.).
+  - Scala: Scaladoc — `` `code` ``, `[[name]]`.
+  - TypeScript: TSDoc — `` `code` ``, `{@link name}`.
+  - These comments never leave their host source file.
+
+- **Translingual `doc "..."` strings** — supplied to the Hydra DSL when
+  defining a type, term, or field; flow through `dist/json/` into every
+  host's generated code. Use **Markdown-style backticks** (`` `name` ``)
+  for inline code references. Per-host coders are expected to translate
+  backticks into the host's monospace convention or strip them.
+  Don't use Haddock, Javadoc, or other host-specific markup in
+  translingual doc strings.
+
+The cross-reference question (how to link an identifier in a translingual
+doc string to its declaration) is open — see
+[#433](https://github.com/CategoricalData/hydra/issues/433). Until that
+lands, use plain identifier names (no link markup) inside translingual
+doc strings; backticks are for code formatting only.
+
 ## Common mistakes
 
 These patterns recur in AI-generated contributions. Avoid them.
