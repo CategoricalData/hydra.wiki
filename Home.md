@@ -18,6 +18,7 @@ Welcome to the Hydra wiki!
 - **[Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md)** -
   Detailed implementation guide covering type modules, DSLs, primitives, and coders
 - **[[Coding style]]** - Guiding principles and coding conventions
+- **[[Contributing]]** - Contributor entry point, development expectations, and pull request guidance
 - **[[Code organization]]** - The `packages/`, `heads/`, `overlay/`, `dist/` layout used across Hydra packages
 - **[Developer Recipes](https://github.com/CategoricalData/hydra/blob/main/docs/recipes/index.md)** -
   Step-by-step guides for common development tasks
