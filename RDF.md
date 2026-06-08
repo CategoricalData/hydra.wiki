@@ -36,7 +36,7 @@ The mapping is defined in [Hydra/Sources/Shacl/Coder.hs](https://github.com/Cate
 |------------|----------------|
 | Record | `NodeShape` with `PropertyShape` constraints for each field |
 | Union | `sh:xone` constraint (exactly one of the variant shapes) |
-| Optional (`Maybe`) | `PropertyShape` with `sh:minCount 0` |
+| Optional | `PropertyShape` with `sh:minCount 0` |
 | Set | `PropertyShape` with no `sh:maxCount` (unbounded) |
 | Literal types | `sh:datatype` constraint with XSD datatype IRI |
 
@@ -86,8 +86,8 @@ generated from the corresponding types.
 | Literal | RDF literal with XSD datatype IRI |
 | Set | Multiple RDF descriptions |
 | Map | RDF description with custom key IRIs (`urn:key:...`) |
-| Optional (Just) | Encoded inner value |
-| Optional (Nothing) | Omitted |
+| Optional (given) | Encoded inner value |
+| Optional (none) | Omitted |
 | Newtype (Wrap) | Unwrapped value with `rdf:type` triple |
 
 ### IRI generation
