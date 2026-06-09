@@ -69,7 +69,11 @@ Published package links:
 - Hackage: [`hydra-kernel-0.16.0`](https://hackage.haskell.org/package/hydra-kernel-0.16.0),
   [`hydra-haskell-0.16.0`](https://hackage.haskell.org/package/hydra-haskell-0.16.0),
   [`hydra-0.16.0`](https://hackage.haskell.org/package/hydra-0.16.0)
-- Maven Central: _publication in progress_
+- Maven Central:
+  [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-kernel/0.16.0),
+  [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-rdf/0.16.0),
+  [`hydra-pg`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-pg/0.16.0),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.16.0)
 - PyPI: _publication in progress_
 - conda-forge: _publication in progress_
 
