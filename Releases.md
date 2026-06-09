@@ -3,7 +3,8 @@
 This page indexes Hydra's published releases and package registries.
 All Hydra packages in a release share a single version number.
 
-For release engineering policy and publish procedure, see [[Release process]].
+For release policy, see [[Release-policy]]; for the publish procedure, see
+[docs/release-workflow.md](https://github.com/CategoricalData/hydra/blob/main/docs/release-workflow.md).
 For release notes, see
 [CHANGELOG.md](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md).
 
@@ -47,9 +48,30 @@ On Maven Central, `hydra-java` is available back to 0.2.0 and `hydra-ext` back t
 ## Release verification
 
 Hydra release verification currently happens through the project release workflow.
-See [[Release process]] for maintainer procedure.
+See [docs/release-workflow.md](https://github.com/CategoricalData/hydra/blob/main/docs/release-workflow.md)
+for the maintainer procedure.
 
 Apache-style source-release signatures, checksums, and mirror/archive instructions are future #441 work.
+
+## 0.16
+
+**0.16.0 — 2026-06-09.**
+[GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.16.0).
+[CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0160---2026-06-09).
+
+Primitive-metadata reification (`PrimitiveDefinition` with host-independent specs for every
+standard-library primitive), self-hosting coder DSLs with all eight hosts passing the common test
+suite, finalized `hydra.packaging`, and a deep kernel-vocabulary cleanup (`maybe`→`optional`,
+order-preserving JSON).
+
+Published package links:
+
+- Hackage: [`hydra-kernel-0.16.0`](https://hackage.haskell.org/package/hydra-kernel-0.16.0),
+  [`hydra-haskell-0.16.0`](https://hackage.haskell.org/package/hydra-haskell-0.16.0),
+  [`hydra-0.16.0`](https://hackage.haskell.org/package/hydra-0.16.0)
+- Maven Central: _publication in progress_
+- PyPI: _publication in progress_
+- conda-forge: _publication in progress_
 
 ## 0.15
 

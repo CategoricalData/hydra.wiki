@@ -1,9 +1,11 @@
-> **Procedure lives in the contributor docs.** This page covers release **policy** —
-> what a release *means*, what is coordinated across implementations, the versioning
-> scheme, and where Hydra is published. The **procedure** — exact commands, script
-> arguments, per-platform publish steps, and the changelog-writing conventions — lives in
-> [docs/release-workflow.md](https://github.com/CategoricalData/hydra/blob/main/docs/release-workflow.md),
-> which is the authoritative source for *how* to cut a release (#383).
+# Release policy
+
+This page covers release **policy**: what a release means, what is coordinated across
+implementations, the versioning scheme, and where Hydra is published. For the **procedure** —
+exact commands, script arguments, per-platform publish steps, and the changelog-writing
+conventions — see
+[docs/release-workflow.md](https://github.com/CategoricalData/hydra/blob/main/docs/release-workflow.md),
+the authoritative source for *how* to cut a release.
 
 All official Hydra implementations are maintained in a single repository,
 and their releases are synchronized,
