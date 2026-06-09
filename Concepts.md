@@ -532,7 +532,7 @@ The codebase follows a clear separation:
 - Python: [dist/python/hydra-kernel/src/main/python](https://github.com/CategoricalData/hydra/tree/main/dist/python/hydra-kernel/src/main/python)
 
 **See also:**
-- [Code organization](Code-organization) -
+- [Code organization](Code-Organization) -
   packages/heads/dist pattern explained
 - [Hydra developers](Developers) -
   Source organization and release process

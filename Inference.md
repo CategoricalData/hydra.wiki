@@ -26,7 +26,7 @@ partial type information is already known.
 ## The graph as inference context
 
 Inference takes place in the context of a particular lexical environment, which
-Hydra (and the LambdaGraph paper) calls a [Graph](Concepts#graph-element). The
+Hydra (and the LambdaGraph paper) calls a [Graph](Concepts#graph). The
 `Graph` record threads through every inference judgment:
 
 - `boundTerms` and `boundTypes` carry the term variables already in scope and
