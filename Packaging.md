@@ -86,6 +86,27 @@ Further variants such as `exact`, `caret`, and `range` can be added later withou
 consumers of the `any` form — an instance of the forward-compatibility principle that runs
 throughout the packaging model.
 
+### Self-bootstrapping and forward-compatibility
+
+Hydra is self-hosting: its kernel is described in DSLs and code-generated into each host language,
+and those hosts are then used to build the distribution.
+A key consequence is that **Hydra can bootstrap itself using an older, already-published version of a
+host** — the build does not always need to rebuild a host from the current sources before it can use one.
+
+This rests entirely on the **forward-compatibility of the data model**.
+A previously-published host can process the current build's data only if the `Module` type and its
+dependencies — the core of `hydra.core` and `hydra.packaging` — have not changed in a backward-incompatible
+way since that host was released.
+In other words, data produced by the newer build must remain readable by the older host.
+When that holds, an older published host produces output equivalent to a freshly-built current host, and
+the build can safely consume the published artifact (from Maven Central, PyPI, or Hackage) instead of
+rebuilding locally.
+
+The stability of `hydra.core` and `hydra.packaging` is therefore not incidental — it is the foundation
+that makes versioned, self-bootstrapping builds possible.
+When a change *is* backward-incompatible, an older host cannot be trusted, and the build falls back to
+building a host locally as a one-time migration shim until a new compatible version is published.
+
 ## Entity metadata
 
 Any packaging entity — a package, a module, or a definition — may carry an optional
