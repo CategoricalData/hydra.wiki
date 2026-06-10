@@ -74,7 +74,11 @@ Published package links:
   [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-rdf/0.16.0),
   [`hydra-pg`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-pg/0.16.0),
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.16.0)
-- PyPI: _publication in progress_
+- PyPI:
+  [`hydra-kernel`](https://pypi.org/project/hydra-kernel/0.16.0/),
+  [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.16.0/),
+  [`hydra-pg`](https://pypi.org/project/hydra-pg/0.16.0/),
+  [`hydra-python`](https://pypi.org/project/hydra-python/0.16.0/)
 - conda-forge: _publication in progress_
 
 ## 0.15
