@@ -55,7 +55,8 @@ Apache-style source-release signatures, checksums, and mirror/archive instructio
 
 ## 0.16
 
-**0.16.0 — 2026-06-09.**
+### 0.16.0 — 2026-06-09
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.16.0).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0160---2026-06-09).
 
@@ -66,9 +67,10 @@ order-preserving JSON).
 
 Published package links:
 
-- Hackage: [`hydra-kernel-0.16.0`](https://hackage.haskell.org/package/hydra-kernel-0.16.0),
-  [`hydra-haskell-0.16.0`](https://hackage.haskell.org/package/hydra-haskell-0.16.0),
-  [`hydra-0.16.0`](https://hackage.haskell.org/package/hydra-0.16.0)
+- Hackage:
+  [`hydra-kernel`](https://hackage.haskell.org/package/hydra-kernel-0.16.0),
+  [`hydra-haskell`](https://hackage.haskell.org/package/hydra-haskell-0.16.0),
+  [`hydra`](https://hackage.haskell.org/package/hydra-0.16.0)
 - Maven Central:
   [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-kernel/0.16.0),
   [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-rdf/0.16.0),
@@ -83,7 +85,8 @@ Published package links:
 
 ## 0.15
 
-**0.15.0 — 2026-04-29.**
+### 0.15.0 — 2026-04-29
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.15.0).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0150---2026-04-29).
 
@@ -92,30 +95,41 @@ Java and Python shifted to per-package published artifacts, and JSON kernel form
 
 Published package links:
 
-- Hackage: [`hydra-0.15.0`](https://hackage.haskell.org/package/hydra-0.15.0)
+- Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.15.0)
 - Maven Central:
   [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-kernel/0.15.0),
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.15.0),
   [`hydra-pg`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-pg/0.15.0),
   [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-rdf/0.15.0)
-- PyPI: [`hydra-kernel`](https://pypi.org/project/hydra-kernel/),
-  [`hydra-python`](https://pypi.org/project/hydra-python/),
-  [`hydra-pg`](https://pypi.org/project/hydra-pg/),
-  [`hydra-rdf`](https://pypi.org/project/hydra-rdf/)
-- conda-forge: [`hydra-kernel`](https://prefix.dev/channels/conda-forge/packages/hydra-kernel),
+- PyPI:
+  [`hydra-kernel`](https://pypi.org/project/hydra-kernel/0.15.0/),
+  [`hydra-python`](https://pypi.org/project/hydra-python/0.15.0/),
+  [`hydra-pg`](https://pypi.org/project/hydra-pg/0.15.0/),
+  [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.15.0/)
+- conda-forge:
+  [`hydra-kernel`](https://prefix.dev/channels/conda-forge/packages/hydra-kernel),
   [`hydra-python`](https://prefix.dev/channels/conda-forge/packages/hydra-python),
   [`hydra-pg`](https://prefix.dev/channels/conda-forge/packages/hydra-pg),
   [`hydra-rdf`](https://prefix.dev/channels/conda-forge/packages/hydra-rdf)
 
 ## 0.14
 
-**0.14.1 — 2026-03-30.**
+### 0.14.1 — 2026-03-30
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.14.1).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0141---2026-03-30).
 
 Patch release regenerating all implementations after a group-eval primitive fix.
 
-**0.14.0 — 2026-03-29.**
+Published package links:
+
+- Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.14.1)
+- Maven Central:
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.14.1),
+  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.14.1)
+
+### 0.14.0 — 2026-03-29
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.14.0).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0140---2026-03-29).
 
@@ -124,19 +138,15 @@ with Avro bidirectional coding and new demos.
 
 Published package links:
 
-- Hackage: [`hydra-0.14.1`](https://hackage.haskell.org/package/hydra-0.14.1),
-  [`hydra-0.14.0`](https://hackage.haskell.org/package/hydra-0.14.0)
+- Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.14.0)
 - Maven Central:
-  0.14.1
-  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.14.1),
-  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.14.1);
-  0.14.0
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.14.0),
   [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.14.0)
 
 ## 0.13
 
-**0.13.0 — 2026-02-27.**
+### 0.13.0 — 2026-02-27
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.13.0).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0130---2026-02-27).
 
@@ -145,14 +155,15 @@ and demonstrating mutual self-hosting across Haskell, Java, and Python.
 
 Published package links:
 
-- Hackage: [`hydra-0.13.0`](https://hackage.haskell.org/package/hydra-0.13.0)
+- Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.13.0)
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.13.0),
   [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.13.0)
 
 ## 0.12
 
-**0.12.0 — 2025-08-28.**
+### 0.12.0 — 2025-08-28
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.12.0).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0120---2025-08-28).
 
@@ -161,68 +172,74 @@ for Java module ports.
 
 Published package links:
 
-- Hackage: [`hydra-0.12.0`](https://hackage.haskell.org/package/hydra-0.12.0)
+- Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.12.0)
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.12.0),
   [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.12.0)
 
 ## 0.11
 
-**0.11.0 — 2025-03-16.**
+### 0.11.0 — 2025-03-16
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.11.0).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0110---2025-03-16).
 
 Type-inference rebase release aligning inference internals with Algorithm W.
 
-Historical note:
+Published package links:
 
-- Documented in
-  [CHANGELOG.md](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0110---2025-03-16).
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.11.0),
   [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.11.0)
 
 ## 0.10
 
-**0.10.0 — 2025-02-19.**
+### 0.10.0 — 2025-02-19
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.10.0).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0100---2025-02-19).
 
 Added initial Hydra-Python completion, GraphSON coding, provisional Hydra-Go, and dot-separated namespaces.
 
-Historical note:
+Published package links:
 
-- Documented in
-  [CHANGELOG.md](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0100---2025-02-19).
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.10.0),
   [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.10.0)
 
 ## 0.9
 
-**0.9.0 — 2025-01-06.**
+### 0.9.0 — 2025-01-06
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.9.0).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#090---2025-01-06).
 
 Bootstrapped Hydra-Python and the JSON Schema coder; added a fluent Java DSL for flows.
 
-Historical note:
+Published package links:
 
-- Documented in
-  [CHANGELOG.md](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#090---2025-01-06).
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.9.0),
   [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.9.0)
 
 ## 0.8
 
-**0.8.1 — 2024-09-24.**
+### 0.8.1 — 2024-09-24
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.8.1).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#081---2024-09-24).
 
 Patch release generalizing property-graph merging.
 
-**0.8.0 — 2024-09-09.**
+Published package links:
+
+- Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.8.1)
+- Maven Central:
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.8.1),
+  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.8.1)
+
+### 0.8.0 — 2024-09-09
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.8.0).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#080---2024-09-09).
 
@@ -230,19 +247,15 @@ Added C# support, Graphviz DOT coding, term accessors, and a Java error-handling
 
 Published package links:
 
-- Hackage: [`hydra-0.8.1`](https://hackage.haskell.org/package/hydra-0.8.1),
-  [`hydra-0.8.0`](https://hackage.haskell.org/package/hydra-0.8.0)
+- Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.8.0)
 - Maven Central:
-  0.8.1
-  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.8.1),
-  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.8.1);
-  0.8.0
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.8.0),
   [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.8.0)
 
 ## 0.7
 
-**0.7.0 — 2024-08-21.**
+### 0.7.0 — 2024-08-21
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.7.0).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#070---2024-08-21).
 
@@ -251,14 +264,15 @@ and promoting property-graph models into `hydra.pg`.
 
 Published package links:
 
-- Hackage: [`hydra-0.7.0`](https://hackage.haskell.org/package/hydra-0.7.0)
+- Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.7.0)
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.7.0),
   [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.7.0)
 
 ## 0.6
 
-**0.6.0 — 2024-08-19.**
+### 0.6.0 — 2024-08-19
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.6.0).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#060---2024-08-19).
 
@@ -267,72 +281,72 @@ expanded language support, and revamped annotations.
 
 Published package links:
 
-- Hackage: [`hydra-0.6.0`](https://hackage.haskell.org/package/hydra-0.6.0)
+- Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.6.0)
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.6.0)
 
 ## 0.5
 
-**0.5.3 — 2024-08-06.**
+### 0.5.3 — 2024-08-06
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.5.3).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#053---2024-08-06).
 
 Patch release preserving map/set ordering during JSON serialization.
 
-**0.5.1 — 2024-08-01.**
+### 0.5.1 — 2024-08-01
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.5.1).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#051---2024-08-01).
 
 Patch release with dependency updates and minor improvements after the 0.5.0 Hydra Core overhaul.
 
-**0.5.0 — 2024-07-26.**
+### 0.5.0 — 2024-07-26
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.5.0).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#050---2024-07-26).
 
 Major Hydra Core overhaul replacing polymorphic core types with explicit type schemes
 and revamping `Let` term encoding.
 
-Historical note:
+Published package links:
 
-- Documented in
-  [CHANGELOG.md](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#050---2024-07-26).
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.5.0)
 
 ## 0.4
 
-**0.4.0 — 2024-07-10.**
+### 0.4.0 — 2024-07-10
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.4.0).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#040---2024-07-10).
 
 Added null checks to generated Java, the Gremlin model, and Protobuf annotation refinements.
 
-Historical note:
+Published package links:
 
-- Documented in
-  [CHANGELOG.md](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#040---2024-07-10).
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.4.0)
 
 ## 0.3
 
-**0.3.0 — 2024-06-05.**
+### 0.3.0 — 2024-06-05
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.3.0).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#030---2024-06-05).
 
 Added an OpenCypher parser, KQL model and serializer, Delta Parquet model,
 and early property-graph query support.
 
-Historical note:
+Published package links:
 
-- Documented in
-  [CHANGELOG.md](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#030---2024-06-05).
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.3.0)
 
 ## 0.2
 
-**0.2.0 — 2024-01-10.**
+### 0.2.0 — 2024-01-10
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.2.0).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#020---2024-01-10).
 
@@ -341,19 +355,25 @@ property-graph validation, JSON support, and early OpenCypher support.
 
 Published package links:
 
-- Hackage: [`hydra-0.2.0`](https://hackage.haskell.org/package/hydra-0.2.0)
+- Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.2.0)
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.2.0)
 
 ## 0.1
 
-**0.1.1 — 2022-12-04.**
+### 0.1.1 — 2022-12-04
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.1.1).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#011---2022-12-04).
 
 Patch release with README polish.
 
-**0.1.0 — 2022-12-04.**
+Published package links:
+
+- Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.1.1)
+
+### 0.1.0 — 2022-12-04
+
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.1.0).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#010---2022-12-04).
 
@@ -363,5 +383,4 @@ and early language support.
 
 Published package links:
 
-- Hackage: [`hydra-0.1.1`](https://hackage.haskell.org/package/hydra-0.1.1),
-  [`hydra-0.1.0`](https://hackage.haskell.org/package/hydra-0.1.0)
+- Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.1.0)
