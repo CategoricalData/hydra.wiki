@@ -81,7 +81,6 @@ Published package links:
   [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.16.0/),
   [`hydra-pg`](https://pypi.org/project/hydra-pg/0.16.0/),
   [`hydra-python`](https://pypi.org/project/hydra-python/0.16.0/)
-- conda-forge: _publication in progress_
 
 ## 0.15
 
