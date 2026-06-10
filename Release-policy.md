@@ -34,12 +34,21 @@ not change the kernel surface.
 
 All implementations share a **single version number**. There is no per-language versioning: a
 consumer can pair `hydra-kernel` artifacts across Haskell, Java, Python, and the other hosts purely
-by matching version strings. The canonical version lives in the `VERSION` file at the repository
-root and is propagated to every per-language build descriptor by tooling before a release is cut.
+by matching version strings. The canonical version lives in `hydra.json` at the repository root as
+the `currentVersion` field and is propagated to every per-language build descriptor by
+`bin/bump-version.sh` before a release is cut.
 
 This single-version invariant is the reason the release process is centralized and gated: a release
 is not done until *every* implementation has been regenerated, tested, and verified consistent at
 the new version.
+
+`hydra.json` carries a second, independent version field, `hostVersion` (with an optional per-host
+`hostVersionOverrides` map). This is *not* a release-version concern: it records which previously
+published host the build depends on when generating distributions, and is the basis of the build
+cache's transform identity (see the [build system docs][build-system]). It is bumped separately by
+`bin/bump-host-version.sh` and is normally left untouched during a release.
+
+[build-system]: https://github.com/CategoricalData/hydra/blob/main/docs/build-system.md
 
 ## Where Hydra is published
 
