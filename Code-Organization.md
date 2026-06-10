@@ -213,10 +213,11 @@ hand-written runtime lives under `heads/java/`; generated code under `dist/java/
   - These are the source of truth for `hydra.java.*` modules; the
     self-host entry point is `bin/generate-hydra-java-from-java.sh`.
 
-  > A legacy Haskell-DSL copy of the same modules still lives under
-  > `packages/hydra-java/src/main/haskell/Hydra/Sources/Java/` and produces
-  > byte-identical output. It will be dropped before 0.16; the main sync
-  > sequence will switch over to the Java-native pipeline in the meantime.
+  > These Java sources are the **sole** source of truth: the former Haskell-DSL
+  > copy under `packages/hydra-java/src/main/haskell/` has been deleted (#346).
+  > The native driver runs against the published `hydra-java` host (Maven) by
+  > default; `--local-host` builds from local source for a backward-incompatible
+  > kernel change.
 
 - **`heads/java/src/main/java/`** contains:
   - Hand-written primitive function implementations (`hydra/lib/`)
@@ -280,10 +281,11 @@ hand-written runtime lives under `heads/python/`; generated code under `dist/pyt
   - These are the source of truth for `hydra.python.*` modules; the
     self-host entry point is `bin/generate-hydra-python-from-python.sh`.
 
-  > A legacy Haskell-DSL copy of the same modules still lives under
-  > `packages/hydra-python/src/main/haskell/Hydra/Sources/Python/` and produces
-  > byte-identical output. It will be dropped before 0.16; the main sync
-  > sequence will switch over to the Python-native pipeline in the meantime.
+  > These Python sources are the **sole** source of truth: the former Haskell-DSL
+  > copy under `packages/hydra-python/src/main/haskell/` has been deleted (#346).
+  > The native driver runs against the published `hydra-python` host (PyPI) by
+  > default; `--local-host` builds from local source for a backward-incompatible
+  > kernel change.
 
 - **`heads/python/src/main/python/`** contains:
   - Hand-written primitive implementations (`hydra/lib/`)

@@ -36,9 +36,9 @@ Welcome to the Hydra wiki!
 - [Hydra-Haskell](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-haskell) -
   Haskell coder (DSL sources + generated Haskell coder output)
 - [Hydra-Java](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-java) -
-  Java coder DSL sources (Haskell-based)
+  Java coder DSL sources (authored in Java)
 - [Hydra-Python](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-python) -
-  Python coder DSL sources (Haskell-based)
+  Python coder DSL sources (authored in Python)
 - [Hydra-Scala](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-scala) -
   Scala coder DSL sources + sbt build
 - [Hydra-Lisp](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-lisp) -

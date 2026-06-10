@@ -104,8 +104,15 @@ rebuilding locally.
 
 The stability of `hydra.core` and `hydra.packaging` is therefore not incidental — it is the foundation
 that makes versioned, self-bootstrapping builds possible.
-When a change *is* backward-incompatible, an older host cannot be trusted, and the build falls back to
-building a host locally as a one-time migration shim until a new compatible version is published.
+
+In practice, the build consumes published hosts **by default** — the Java coder from Maven Central, the
+Python coder from PyPI, and the Haskell kernel runtime (`hydra-kernel`, `hydra-haskell`) from Hackage,
+each pinned to a version in the project's `hostVersion`. When a change *is* backward-incompatible, an
+older host cannot be trusted, and the build falls back to building a host locally as a one-time migration
+shim (the `--local-host` mode) until a new compatible version is published. A single host can also be
+pinned to an earlier good version, or forced local, without affecting the others. The contributor-facing
+mechanics are in [Migration shims](https://github.com/CategoricalData/hydra/wiki/Migration-shims) and the
+[build system docs](https://github.com/CategoricalData/hydra/blob/main/docs/build-system.md).
 
 ## Entity metadata
 
