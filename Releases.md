@@ -123,7 +123,6 @@ Patch release regenerating all implementations after a group-eval primitive fix.
 
 Published package links:
 
-- Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.14.1)
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.14.1),
   [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.14.1)
@@ -233,7 +232,6 @@ Patch release generalizing property-graph merging.
 
 Published package links:
 
-- Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.8.1)
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.8.1),
   [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.8.1)
@@ -264,7 +262,6 @@ and promoting property-graph models into `hydra.pg`.
 
 Published package links:
 
-- Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.7.0)
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.7.0),
   [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.7.0)
@@ -281,7 +278,6 @@ expanded language support, and revamped annotations.
 
 Published package links:
 
-- Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.6.0)
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.6.0)
 
@@ -301,6 +297,10 @@ Patch release preserving map/set ordering during JSON serialization.
 
 Patch release with dependency updates and minor improvements after the 0.5.0 Hydra Core overhaul.
 
+Published package links:
+
+- Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.5.1)
+
 ### 0.5.0 — 2024-07-26
 
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.5.0).
@@ -311,6 +311,7 @@ and revamping `Let` term encoding.
 
 Published package links:
 
+- Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.5.0)
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.5.0)
 
@@ -355,7 +356,6 @@ property-graph validation, JSON support, and early OpenCypher support.
 
 Published package links:
 
-- Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.2.0)
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.2.0)
 
