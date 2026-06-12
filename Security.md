@@ -91,11 +91,19 @@ The practical contribution rules live in [[Contributing]].
 ## Release and supply-chain follow-up
 
 Security overlaps with release trust and supply-chain hygiene.
-Future #441 work should add or verify:
 
-- source-release buildability checks
-- checksums and signatures for release artifacts
-- dependency and license audit workflow
+In place today: the release tooling produces a signed, checksummed canonical source archive
+(`hydra-<version>-src.tar.gz` + `.sha512` + `.asc`), with public signing keys in the repo-root
+[KEYS](https://github.com/CategoricalData/hydra/blob/main/KEYS) file — see
+[Releases](https://github.com/CategoricalData/hydra/wiki/Releases#release-verification) for how to
+verify a download.
+
+Remaining #441 work should add or verify:
+
+- registration of a release manager's signing key in `KEYS` (no key registered yet)
+- a CI job that verifies `LICENSE`/`NOTICE` presence, build, and signature on each tagged release
+- dependency and license audit workflow (a first audit exists in
+  [docs/release-audit.md](https://github.com/CategoricalData/hydra/blob/main/docs/release-audit.md))
 - vulnerability scanning expectations for bindings and demos
 - software bill of materials (SBOM) or dependency-manifest recommendations
 - use of GitHub Security Advisories or an Apache-aligned private reporting process once the project enters incubation
