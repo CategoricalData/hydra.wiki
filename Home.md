@@ -24,10 +24,10 @@ Welcome to the Hydra wiki!
   Step-by-step guides for common development tasks
 - **[[Property graphs]]** - Property graph data model, GraphSON, GQL, mapping language
 - **[[RDF]]** - RDF, SHACL, and OWL support
+- **[[Release-policy]]** - Release meaning, versioning scheme, and where Hydra is published
 - **[[Releases]]** - Published package registries and historical release index
 - **[[Security]]** - Security posture, dependency surface, vulnerability reporting, and provenance
 - **[[Testing]]** - Common test suite and language-specific testing
-- **Wiki pages** (see sidebar) - Release process and feature documentation
 
 ## Package documentation
 

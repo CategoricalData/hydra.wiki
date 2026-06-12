@@ -30,5 +30,7 @@ See [Contributors](https://github.com/CategoricalData/hydra/graphs/contributors)
 
 ## Releases
 
-See the **[[Release process]]** page for the full release workflow,
-including version synchronization, sync scripts, and publishing to Hackage, Maven Central, and PyPI.
+See [docs/release-workflow.md](https://github.com/CategoricalData/hydra/blob/main/docs/release-workflow.md)
+for the full release procedure, including version synchronization, sync scripts, and publishing to
+Hackage, Maven Central, and PyPI. For release policy and the versioning scheme, see [[Release-policy]];
+for the published-artifact index, see [[Releases]].
