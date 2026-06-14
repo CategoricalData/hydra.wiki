@@ -564,20 +564,27 @@ def "Person" $
 1. **Graphs are programs, programs are graphs**: The fundamental isomorphism that enables
    computational knowledge graphs and graph-structured code
 
-2. **Strong typing everywhere**: System F polymorphism with Hindley-Milner inference
+2. **Formal rigor as a north star**: Hydra aims at correctness that is *demonstrable*, not merely
+   assumed — behavior that can be reasoned about and, ultimately, mechanically proven. The strongly
+   typed System F core and the common test suite are steps toward that aim, and a mapping into Coq
+   is under active development as the intended foundation for actual correctness proofs. A direct
+   corollary is that Hydra never continues past an error: a failed inference, a broken round-trip,
+   or a mismatched cross-language result halts rather than degrading silently.
+
+3. **Strong typing everywhere**: System F polymorphism with Hindley-Milner inference
    ensures type safety while enabling generic programming
 
-3. **Bidirectionality**: Transformations (coders/adapters) work in both directions,
+4. **Bidirectionality**: Transformations (coders/adapters) work in both directions,
    enabling round-tripping
 
-4. **Language parity**: The bootstrapping architecture ensures identical behavior
+5. **Language parity**: The bootstrapping architecture ensures identical behavior
    across all full implementations (Haskell, Java, Python, Scala, TypeScript, Lisp)
 
-5. **Hypergraph generalization**: N-ary records map naturally to hyperedges, avoiding artificial decomposition
+6. **Hypergraph generalization**: N-ary records map naturally to hyperedges, avoiding artificial decomposition
 
-6. **Primitives as bridges**: Built-in functions connect abstract computation to concrete execution
+7. **Primitives as bridges**: Built-in functions connect abstract computation to concrete execution
 
-7. **Metadata and annotations**: Types and terms carry rich metadata for documentation,
+8. **Metadata and annotations**: Types and terms carry rich metadata for documentation,
    validation, and transformation hints
 
 ## Further reading
