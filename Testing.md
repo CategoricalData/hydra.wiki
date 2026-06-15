@@ -74,7 +74,7 @@ The common test suite currently includes:
 #### 1. **Primitive function tests**
 
 Tests for Hydra's standard library functions in
-[hydra.lib](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Libraries.hs):
+[hydra.lib](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Lib):
 
 **List primitives**
 ([Test/Lib/Lists.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/Lib/Lists.hs)):

@@ -357,7 +357,7 @@ Primitives are defined in:
   [Hydra/Sources/Kernel/Lib/](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Lib) —
   one `PrimitiveDefinition`-emitting module per `hydra.lib.<sub>` namespace.
 - **Host-side bindings** (pairs each name with its native implementation):
-  [Hydra/Sources/Libraries.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Libraries.hs)
+  [Hydra/Dsl/Libraries.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Dsl/Libraries.hs)
   (Haskell side), with analogous registries for Java and Python.
 - **Haskell implementation**:
   [Hydra/Haskell/Lib](https://github.com/CategoricalData/hydra/tree/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Haskell/Lib)
@@ -366,9 +366,9 @@ Primitives are defined in:
 - **Python implementation**:
   [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/python/hydra-kernel/src/main/python/hydra/lib)
 
-Hydra ships ~190 primitives across 13 `hydra.lib.<sub>` namespaces:
+Hydra ships ~214 primitives across 13 `hydra.lib.<sub>` namespaces:
 `chars`, `eithers`, `equality`, `lists`, `literals`, `logic`, `maps`,
-`math`, `maybes`, `pairs`, `regex`, `sets`, `strings`. Examples include
+`math`, `optionals`, `pairs`, `regex`, `sets`, `strings`. Examples include
 list operations (`map`, `filter`, `foldl`), string operations, arithmetic,
 comparison, and logical operations. See [`docs/hydra-lexicon.txt`](https://github.com/CategoricalData/hydra/blob/main/docs/hydra-lexicon.txt)
 for the complete primitive catalog with type signatures.
