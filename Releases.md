@@ -20,25 +20,30 @@ Current package registries used by Hydra:
 
 - **Hackage (Haskell)**:
   [`hydra`](https://hackage.haskell.org/package/hydra),
-  [`hydra-kernel`](https://hackage.haskell.org/package/hydra-kernel),
-  [`hydra-haskell`](https://hackage.haskell.org/package/hydra-haskell)
+  [`hydra-haskell`](https://hackage.haskell.org/package/hydra-haskell),
+  [`hydra-kernel`](https://hackage.haskell.org/package/hydra-kernel)
 - **Maven Central (Java)**:
-  [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-kernel),
+  [`hydra-haskell`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-haskell),
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java),
+  [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-kernel),
+  [`hydra-lisp`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-lisp),
   [`hydra-pg`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-pg),
-  [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-rdf);
+  [`hydra-python`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-python),
+  [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-rdf),
+  [`hydra-scala`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-scala),
+  [`hydra-typescript`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-typescript);
   historical artifacts:
-  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext),
-  [`hydra`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra)
+  [`hydra`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra),
+  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext)
 - **PyPI (Python)**:
   [`hydra-kernel`](https://pypi.org/project/hydra-kernel/),
-  [`hydra-python`](https://pypi.org/project/hydra-python/),
   [`hydra-pg`](https://pypi.org/project/hydra-pg/),
+  [`hydra-python`](https://pypi.org/project/hydra-python/),
   [`hydra-rdf`](https://pypi.org/project/hydra-rdf/)
 - **conda-forge (Python)**:
   [`hydra-kernel`](https://prefix.dev/channels/conda-forge/packages/hydra-kernel),
-  [`hydra-python`](https://prefix.dev/channels/conda-forge/packages/hydra-python),
   [`hydra-pg`](https://prefix.dev/channels/conda-forge/packages/hydra-pg),
+  [`hydra-python`](https://prefix.dev/channels/conda-forge/packages/hydra-python),
   [`hydra-rdf`](https://prefix.dev/channels/conda-forge/packages/hydra-rdf)
 
 The package set has changed over time.
@@ -68,6 +73,30 @@ manager's key in `KEYS`. Apache mirror/archive distribution remains future #441 
 
 ## 0.16
 
+### 0.16.1 — 2026-06-16
+
+Published package links:
+
+- Hackage:
+  [`hydra`](https://hackage.haskell.org/package/hydra-0.16.1),
+  [`hydra-haskell`](https://hackage.haskell.org/package/hydra-haskell-0.16.1),
+  [`hydra-kernel`](https://hackage.haskell.org/package/hydra-kernel-0.16.1)
+- Maven Central:
+  [`hydra-haskell`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-haskell/0.16.1),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.16.1),
+  [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-kernel/0.16.1),
+  [`hydra-lisp`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-lisp/0.16.1),
+  [`hydra-pg`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-pg/0.16.1),
+  [`hydra-python`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-python/0.16.1),
+  [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-rdf/0.16.1),
+  [`hydra-scala`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-scala/0.16.1),
+  [`hydra-typescript`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-typescript/0.16.1)
+- PyPI:
+  [`hydra-kernel`](https://pypi.org/project/hydra-kernel/0.16.1/),
+  [`hydra-pg`](https://pypi.org/project/hydra-pg/0.16.1/),
+  [`hydra-python`](https://pypi.org/project/hydra-python/0.16.1/),
+  [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.16.1/)
+
 ### 0.16.0 — 2026-06-09
 
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.16.0).
@@ -81,19 +110,19 @@ order-preserving JSON).
 Published package links:
 
 - Hackage:
-  [`hydra-kernel`](https://hackage.haskell.org/package/hydra-kernel-0.16.0),
+  [`hydra`](https://hackage.haskell.org/package/hydra-0.16.0),
   [`hydra-haskell`](https://hackage.haskell.org/package/hydra-haskell-0.16.0),
-  [`hydra`](https://hackage.haskell.org/package/hydra-0.16.0)
+  [`hydra-kernel`](https://hackage.haskell.org/package/hydra-kernel-0.16.0)
 - Maven Central:
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.16.0),
   [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-kernel/0.16.0),
-  [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-rdf/0.16.0),
   [`hydra-pg`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-pg/0.16.0),
-  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.16.0)
+  [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-rdf/0.16.0)
 - PyPI:
   [`hydra-kernel`](https://pypi.org/project/hydra-kernel/0.16.0/),
-  [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.16.0/),
   [`hydra-pg`](https://pypi.org/project/hydra-pg/0.16.0/),
-  [`hydra-python`](https://pypi.org/project/hydra-python/0.16.0/)
+  [`hydra-python`](https://pypi.org/project/hydra-python/0.16.0/),
+  [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.16.0/)
 
 ## 0.15
 
@@ -109,19 +138,19 @@ Published package links:
 
 - Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.15.0)
 - Maven Central:
-  [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-kernel/0.15.0),
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.15.0),
+  [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-kernel/0.15.0),
   [`hydra-pg`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-pg/0.15.0),
   [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-rdf/0.15.0)
 - PyPI:
   [`hydra-kernel`](https://pypi.org/project/hydra-kernel/0.15.0/),
-  [`hydra-python`](https://pypi.org/project/hydra-python/0.15.0/),
   [`hydra-pg`](https://pypi.org/project/hydra-pg/0.15.0/),
+  [`hydra-python`](https://pypi.org/project/hydra-python/0.15.0/),
   [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.15.0/)
 - conda-forge:
   [`hydra-kernel`](https://prefix.dev/channels/conda-forge/packages/hydra-kernel),
-  [`hydra-python`](https://prefix.dev/channels/conda-forge/packages/hydra-python),
   [`hydra-pg`](https://prefix.dev/channels/conda-forge/packages/hydra-pg),
+  [`hydra-python`](https://prefix.dev/channels/conda-forge/packages/hydra-python),
   [`hydra-rdf`](https://prefix.dev/channels/conda-forge/packages/hydra-rdf)
 
 ## 0.14
@@ -136,8 +165,8 @@ Patch release regenerating all implementations after a group-eval primitive fix.
 Published package links:
 
 - Maven Central:
-  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.14.1),
-  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.14.1)
+  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.14.1),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.14.1)
 
 ### 0.14.0 — 2026-03-29
 
@@ -151,8 +180,8 @@ Published package links:
 
 - Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.14.0)
 - Maven Central:
-  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.14.0),
-  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.14.0)
+  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.14.0),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.14.0)
 
 ## 0.13
 
@@ -168,8 +197,8 @@ Published package links:
 
 - Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.13.0)
 - Maven Central:
-  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.13.0),
-  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.13.0)
+  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.13.0),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.13.0)
 
 ## 0.12
 
@@ -185,8 +214,8 @@ Published package links:
 
 - Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.12.0)
 - Maven Central:
-  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.12.0),
-  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.12.0)
+  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.12.0),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.12.0)
 
 ## 0.11
 
@@ -200,8 +229,8 @@ Type-inference rebase release aligning inference internals with Algorithm W.
 Published package links:
 
 - Maven Central:
-  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.11.0),
-  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.11.0)
+  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.11.0),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.11.0)
 
 ## 0.10
 
@@ -215,8 +244,8 @@ Added initial Hydra-Python completion, GraphSON coding, provisional Hydra-Go, an
 Published package links:
 
 - Maven Central:
-  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.10.0),
-  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.10.0)
+  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.10.0),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.10.0)
 
 ## 0.9
 
@@ -230,8 +259,8 @@ Bootstrapped Hydra-Python and the JSON Schema coder; added a fluent Java DSL for
 Published package links:
 
 - Maven Central:
-  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.9.0),
-  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.9.0)
+  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.9.0),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.9.0)
 
 ## 0.8
 
@@ -245,8 +274,8 @@ Patch release generalizing property-graph merging.
 Published package links:
 
 - Maven Central:
-  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.8.1),
-  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.8.1)
+  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.8.1),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.8.1)
 
 ### 0.8.0 — 2024-09-09
 
@@ -259,8 +288,8 @@ Published package links:
 
 - Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.8.0)
 - Maven Central:
-  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.8.0),
-  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.8.0)
+  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.8.0),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.8.0)
 
 ## 0.7
 
@@ -275,8 +304,8 @@ and promoting property-graph models into `hydra.pg`.
 Published package links:
 
 - Maven Central:
-  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.7.0),
-  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.7.0)
+  [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.7.0),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.7.0)
 
 ## 0.6
 
