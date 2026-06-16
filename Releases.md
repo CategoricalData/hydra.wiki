@@ -75,7 +75,12 @@ manager's key in `KEYS`. Apache mirror/archive distribution remains future #441 
 
 ### 0.16.1 — 2026-06-16
 
-Published package links:
+Production hardening and bootstrapping release: builds Hydra
+from previously published host packages, does a full 9 × 9
+cross-implementation bootstrapping sweep, and fixes self-containment issues in
+the Hackage, Maven Central, and PyPI packages those bootstraps rely on.
+
+Published packages:
 
 - Hackage:
   [`hydra`](https://hackage.haskell.org/package/hydra-0.16.1),
@@ -107,7 +112,7 @@ standard-library primitive), self-hosting coder DSLs with all eight hosts passin
 suite, finalized `hydra.packaging`, and a deep kernel-vocabulary cleanup (`maybe`→`optional`,
 order-preserving JSON).
 
-Published package links:
+Published packages:
 
 - Hackage:
   [`hydra`](https://hackage.haskell.org/package/hydra-0.16.0),
@@ -134,7 +139,7 @@ Published package links:
 Structural cleanup release: the repository moved to the `packages/` / `heads/` / `dist/` layout,
 Java and Python shifted to per-package published artifacts, and JSON kernel format v1 was formalized.
 
-Published package links:
+Published packages:
 
 - Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.15.0)
 - Maven Central:
@@ -162,7 +167,7 @@ Published package links:
 
 Patch release regenerating all implementations after a group-eval primitive fix.
 
-Published package links:
+Published packages:
 
 - Maven Central:
   [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.14.1),
@@ -176,7 +181,7 @@ Published package links:
 Major release adding Scala, Clojure, Common Lisp, and Scheme as complete implementations,
 with Avro bidirectional coding and new demos.
 
-Published package links:
+Published packages:
 
 - Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.14.0)
 - Maven Central:
@@ -193,7 +198,7 @@ Published package links:
 Major release completing Hydra-Python and Hydra-Java as self-hosting implementations
 and demonstrating mutual self-hosting across Haskell, Java, and Python.
 
-Published package links:
+Published packages:
 
 - Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.13.0)
 - Maven Central:
@@ -210,7 +215,7 @@ Published package links:
 Consolidation release with significant Python progress, kernel cleanup, and bookkeeping closures
 for Java module ports.
 
-Published package links:
+Published packages:
 
 - Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.12.0)
 - Maven Central:
@@ -226,7 +231,7 @@ Published package links:
 
 Type-inference rebase release aligning inference internals with Algorithm W.
 
-Published package links:
+Published packages:
 
 - Maven Central:
   [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.11.0),
@@ -241,7 +246,7 @@ Published package links:
 
 Added initial Hydra-Python completion, GraphSON coding, provisional Hydra-Go, and dot-separated namespaces.
 
-Published package links:
+Published packages:
 
 - Maven Central:
   [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.10.0),
@@ -256,7 +261,7 @@ Published package links:
 
 Bootstrapped Hydra-Python and the JSON Schema coder; added a fluent Java DSL for flows.
 
-Published package links:
+Published packages:
 
 - Maven Central:
   [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.9.0),
@@ -271,7 +276,7 @@ Published package links:
 
 Patch release generalizing property-graph merging.
 
-Published package links:
+Published packages:
 
 - Maven Central:
   [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.8.1),
@@ -284,7 +289,7 @@ Published package links:
 
 Added C# support, Graphviz DOT coding, term accessors, and a Java error-handling change for Spark.
 
-Published package links:
+Published packages:
 
 - Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.8.0)
 - Maven Central:
@@ -301,7 +306,7 @@ Published package links:
 Major module-organization release establishing DNS-style namespaces in `hydra-ext`
 and promoting property-graph models into `hydra.pg`.
 
-Published package links:
+Published packages:
 
 - Maven Central:
   [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.7.0),
@@ -317,7 +322,7 @@ Published package links:
 Type-system improvement release with System F type abstraction/application,
 expanded language support, and revamped annotations.
 
-Published package links:
+Published packages:
 
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.6.0)
@@ -338,7 +343,7 @@ Patch release preserving map/set ordering during JSON serialization.
 
 Patch release with dependency updates and minor improvements after the 0.5.0 Hydra Core overhaul.
 
-Published package links:
+Published packages:
 
 - Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.5.1)
 
@@ -350,7 +355,7 @@ Published package links:
 Major Hydra Core overhaul replacing polymorphic core types with explicit type schemes
 and revamping `Let` term encoding.
 
-Published package links:
+Published packages:
 
 - Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.5.0)
 - Maven Central:
@@ -365,7 +370,7 @@ Published package links:
 
 Added null checks to generated Java, the Gremlin model, and Protobuf annotation refinements.
 
-Published package links:
+Published packages:
 
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.4.0)
@@ -380,7 +385,7 @@ Published package links:
 Added an OpenCypher parser, KQL model and serializer, Delta Parquet model,
 and early property-graph query support.
 
-Published package links:
+Published packages:
 
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.3.0)
@@ -395,7 +400,7 @@ Published package links:
 Hydra-Java release with major Java tooling, Protobuf bidirectional coding,
 property-graph validation, JSON support, and early OpenCypher support.
 
-Published package links:
+Published packages:
 
 - Maven Central:
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.2.0)
@@ -409,7 +414,7 @@ Published package links:
 
 Patch release with README polish.
 
-Published package links:
+Published packages:
 
 - Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.1.1)
 
@@ -422,6 +427,6 @@ First packaged Hydra release.
 Included the core language, graph/module models, type inference, adapters, coders,
 and early language support.
 
-Published package links:
+Published packages:
 
 - Hackage: [`hydra`](https://hackage.haskell.org/package/hydra-0.1.0)
