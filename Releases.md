@@ -75,6 +75,9 @@ manager's key in `KEYS`. Apache mirror/archive distribution remains future #441 
 
 ### 0.16.1 — 2026-06-16
 
+[GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.16.1).
+[CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0161---2026-06-16).
+
 Production hardening and bootstrapping release: builds Hydra
 from previously published host packages, does a full 9 × 9
 cross-implementation bootstrapping sweep, and fixes self-containment issues in
