@@ -102,8 +102,8 @@ Remaining #441 work should add or verify:
 
 - registration of a release manager's signing key in `KEYS` (no key registered yet)
 - a CI job that verifies `LICENSE`/`NOTICE` presence, build, and signature on each tagged release
-- dependency and license audit workflow (a first audit exists in
-  [docs/release-audit.md](https://github.com/CategoricalData/hydra/blob/main/docs/release-audit.md))
+- dependency and license audit workflow (a dependency license attestation exists in
+  [docs/incubator-readiness.md](https://github.com/CategoricalData/hydra/blob/main/docs/incubator-readiness.md))
 - vulnerability scanning expectations for bindings and demos
 - software bill of materials (SBOM) or dependency-manifest recommendations
 - use of GitHub Security Advisories or an Apache-aligned private reporting process once the project enters incubation

@@ -65,7 +65,7 @@ shasum -a 512 -c hydra-<version>-src.tar.gz.sha512   # or sha512sum -c on Linux
 
 See [docs/release-workflow.md](https://github.com/CategoricalData/hydra/blob/main/docs/release-workflow.md)
 ("Verifying a release") for details, and
-[docs/release-audit.md](https://github.com/CategoricalData/hydra/blob/main/docs/release-audit.md)
+[docs/incubator-readiness.md](https://github.com/CategoricalData/hydra/blob/main/docs/incubator-readiness.md)
 for how this measures up against Apache source-release expectations and what remains.
 
 The signing tooling is in place; the first signed release is pending registration of a release
