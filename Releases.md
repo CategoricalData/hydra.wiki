@@ -104,6 +104,11 @@ Published packages:
   [`hydra-pg`](https://pypi.org/project/hydra-pg/0.16.1/),
   [`hydra-python`](https://pypi.org/project/hydra-python/0.16.1/),
   [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.16.1/)
+- conda-forge:
+  [`hydra-kernel`](https://prefix.dev/channels/conda-forge/packages/hydra-kernel),
+  [`hydra-pg`](https://prefix.dev/channels/conda-forge/packages/hydra-pg),
+  [`hydra-python`](https://prefix.dev/channels/conda-forge/packages/hydra-python),
+  [`hydra-rdf`](https://prefix.dev/channels/conda-forge/packages/hydra-rdf)
 
 ### 0.16.0 — 2026-06-09
 
@@ -131,6 +136,11 @@ Published packages:
   [`hydra-pg`](https://pypi.org/project/hydra-pg/0.16.0/),
   [`hydra-python`](https://pypi.org/project/hydra-python/0.16.0/),
   [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.16.0/)
+- conda-forge:
+  [`hydra-kernel`](https://prefix.dev/channels/conda-forge/packages/hydra-kernel),
+  [`hydra-pg`](https://prefix.dev/channels/conda-forge/packages/hydra-pg),
+  [`hydra-python`](https://prefix.dev/channels/conda-forge/packages/hydra-python),
+  [`hydra-rdf`](https://prefix.dev/channels/conda-forge/packages/hydra-rdf)
 
 ## 0.15
 
