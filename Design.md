@@ -208,6 +208,12 @@ it in a monad. The accepted cost is verbosity at every call site; the gain
 is a single error-handling pattern that the entire kernel and every coder
 share.
 
+Host *interaction* follows the same discipline: rather than impure primitives
+or a host-specific IO monad, Hydra makes effects explicit in the type via the
+`effect<t>` type constructor, with recoverable failures still expressed as
+`either<e, t>`. See [[Effects]] for the effect model and the standard effect
+libraries.
+
 ---
 
 ## Module-level dependencies
