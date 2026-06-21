@@ -132,6 +132,7 @@ Hydra's type system is based on
 - **Application types**: Type-level application for higher-kinded types
 - **Forall types**: Universal quantification `∀α.T` (System F polymorphism)
 - **Collection types**: Lists, sets, optional values, maps
+- **Effect types**: `effect<t>`, marking a computation that performs host interaction when run (see [[Effects]])
 - **Special types**: Unit (inhabited by a single value) and Void (uninhabited / bottom type)
 - **Nominal types**: Named type references
 

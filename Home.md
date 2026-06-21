@@ -13,6 +13,7 @@ Welcome to the Hydra wiki!
 - **[[Design rationale|Design]]** - Why Hydra is the way it is: settled design decisions and their reasoning
 - **[[Packaging]]** - The packaging model: packages, modules, definitions, and entity metadata
 - **[[Inference]]** - Type inference and checking: HM together with elaboration to System F
+- **[[Effects]]** - The `effect<t>` type constructor, effect libraries (`hydra.lib.files`, `hydra.lib.text`), and effectful testing
 - **[DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide.md)** -
   Comprehensive guide to Hydra's domain-specific languages
 - **[Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md)** -

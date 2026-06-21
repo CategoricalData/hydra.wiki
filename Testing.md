@@ -136,6 +136,11 @@ The common test suite supports multiple test case types:
 2. **Case conversion tests**: Verify string case convention transformations
 3. **Inference tests**: Verify that type inference produces the expected type
 4. **Inference failure tests**: Verify that type inference fails as expected for invalid terms
+5. **Effectful tests**: Run an `effect<t>` term (performing real host interactions such as file I/O)
+   and compare the produced result, validating the [[Effects]] libraries across all hosts
+
+The first four are *universal* test cases compared by string equality; the fifth is the *effectful*
+variant.
 
 ### How it works
 
