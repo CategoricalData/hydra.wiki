@@ -54,7 +54,7 @@ See [[Code organization]] for the full model.
 ## Development expectations
 
 Hydra is strongly typed and fail-loud by design — a corollary of
-[[Concepts#key-design-principles|formal rigor as a north star]].
+[formal rigor as a north star](Concepts#key-design-principles).
 Contributions should preserve that discipline:
 
 - Do not silently swallow errors or return defaults for failed computations.

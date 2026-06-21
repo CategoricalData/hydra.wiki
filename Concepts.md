@@ -152,7 +152,7 @@ allowing type-level computation and metaprogramming.
 
 Map keys must be orderable, by deliberate design — a total order gives every map a canonical
 form that survives translation into any target. See
-[[Design rationale#ordered-map-keys|Design rationale: Ordered map keys]] for the reasoning.
+[Design rationale: Ordered map keys](Design#ordered-map-keys) for the reasoning.
 
 ### Term
 

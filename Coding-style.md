@@ -8,7 +8,7 @@ These apply to all Hydra implementations and to contributions from both humans a
 Hydra is a strongly-typed language built on the composition of functions.
 It aims for mathematical precision, and does not tolerate or hide failures.
 This discipline follows from a design principle — see
-[[Concepts#key-design-principles|Formal rigor as a north star]], of which failing fast is a
+[Formal rigor as a north star](Concepts#key-design-principles), of which failing fast is a
 direct corollary.
 
 - **If there is an error, the application should fail immediately with an informative error message.**

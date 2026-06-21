@@ -47,48 +47,14 @@ effect<boolean>
 effect<list<string>>
 ```
 
-The constructor is not a named type such as `Effect<t>`.
-It is part of the type grammar.
-
-## Why a type constructor, not a named type?
-
-Hydra's built-in primitives do not depend on named Hydra types in their signatures.
-Their domains and codomains are built from core `Type` constructors, literal types,
-and type variables bound by the primitive's own type scheme.
-
-For example, a primitive may have a signature such as:
-
-```hydra
-forall a. a -> (a, a)
-```
-
-but built-in primitives should not have signatures such as:
-
-```hydra
-hydra.core.Term -> hydra.core.Type
-```
-
-where `Term` and `Type` are named types defined outside the primitive's own signature.
-
-This rule is specific to built-in primitives which ship with the Hydra kernel.
-Application developers may still define UDFs whose signatures consume or produce
-instances of named types from their own models.
-
-When an abstraction is foundational enough to appear in built-in primitive
-signatures, it should be represented as a core type constructor rather than as a
-named type.
-The old named `Flow` monad was removed from Hydra in favor of `either<l, r>`.
-Effects follow the same pattern:
-
-```hydra
-effect<t>
-```
-
-rather than:
-
-```hydra
-Effect<t>
-```
+The constructor is `effect<t>`, part of the type grammar, rather than a named type
+such as `Effect<t>` defined in a model module.
+This follows the same precedent that replaced Hydra's old named `Flow` monad with the
+core `either<l, r>`: an abstraction foundational enough to appear throughout the kernel
+and in primitive signatures is best represented as a core type constructor.
+For the general convention on when to prefer a core constructor over a named type in
+primitive signatures, see
+[Adding primitives § Prefer core type constructors](https://github.com/CategoricalData/hydra/blob/main/docs/recipes/adding-primitives.md#prefer-core-type-constructors-in-signatures).
 
 ## Standard combinators
 
@@ -267,7 +233,7 @@ Hydra.
 ## Safety and totality
 
 Hydra avoids primitives which hide failure or partiality.
-The [[Coding-style#strictness-and-precision|strictness and precision]] guidance
+The [strictness and precision](Coding-style#strictness-and-precision) guidance
 states that Hydra should fail immediately with informative errors and should not
 silently recover by returning defaults.
 This principle motivated [#201](https://github.com/CategoricalData/hydra/issues/201),
