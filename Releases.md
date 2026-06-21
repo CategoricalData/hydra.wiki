@@ -35,10 +35,16 @@ Current package registries used by Hydra:
   historical artifacts:
   [`hydra`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra),
   [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext)
-- **Maven Central (Scala)** *(coming in 0.18)*:
+- **Maven Central (Scala)** *(coming in 0.17)*:
   per-package Scala 3 artifacts under `net.fortytwo.hydra` — same package set as Java
   (hydra-kernel, hydra-haskell, hydra-java, hydra-python, hydra-scala, hydra-lisp, hydra-typescript, hydra-rdf);
   see [#491](https://github.com/CategoricalData/hydra/issues/491)
+- **npm (TypeScript)** *(coming in 0.17)*:
+  [`hydra-kernel`](https://www.npmjs.com/package/hydra-kernel),
+  [`hydra-pg`](https://www.npmjs.com/package/hydra-pg),
+  [`hydra-rdf`](https://www.npmjs.com/package/hydra-rdf),
+  [`hydra-typescript`](https://www.npmjs.com/package/hydra-typescript);
+  see [#492](https://github.com/CategoricalData/hydra/issues/492)
 - **PyPI (Python)**:
   [`hydra-kernel`](https://pypi.org/project/hydra-kernel/),
   [`hydra-pg`](https://pypi.org/project/hydra-pg/),
