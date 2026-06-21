@@ -18,7 +18,8 @@ direct corollary.
   Do not catch exceptions and return defaults. Do not use `Data.Maybe.fromJust`,
   `Maybes.fromMaybe defaultValue`, or equivalent patterns to silently paper over failures.
   (Hydra removed `hydra.lib.maybes.fromJust` as a primitive in v0.15.0 for this reason;
-  if you need to collapse a `Maybe` in a way that expresses "this cannot be Nothing,"
+  see [#201](https://github.com/CategoricalData/hydra/issues/201).
+  If you need to collapse a `Maybe` in a way that expresses "this cannot be Nothing,"
   return `Either Error a` and propagate the error instead.)
 - **Error messages must be informative.** Include context about what was being attempted and what went wrong.
   In Haskell, use `fail $ "Context: " ++ formatError err` in I/O code, and propagate
