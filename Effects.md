@@ -141,14 +141,33 @@ File contents are `binary` (not `string`): reads and writes move raw bytes, so t
 host moves the data without imposing a text encoding.
 To work with text, decode/encode explicitly with `hydra.lib.text` (see below).
 
-Other effectful libraries may cover console I/O, streams, clocks, randomness,
+The second such library is `hydra.lib.system`, Hydra's "System Interfaces" library —
+process execution, the environment, and the clock (the capabilities of the POSIX XSH
+volume, which holds `system()`/`getenv` and `clock_gettime` alike):
+
+```hydra
+execute                : Command -> effect<either<SystemError, ProcessResult>>
+exit                   : StatusCode -> effect<unit>
+getEnvironment         : effect<map<EnvironmentVariable, string>>
+getEnvironmentVariable : EnvironmentVariable -> effect<optional<string>>
+getTime                : effect<Timespec>
+getWorkingDirectory    : effect<either<SystemError, FilePath>>
+```
+
+`execute` runs a program directly (no shell), capturing stdout and stderr as `binary`
+and the exit code; `Command` carries the program, arguments, and an optional working
+directory and replacement environment. Like `hydra.lib.files`, it uses a small
+POSIX-based vocabulary (`hydra.system`, `hydra.error.system`) so signatures stay
+self-describing.
+
+Other effectful libraries may cover console I/O, streams, randomness,
 networking, databases, or application-specific host capabilities.
 
-### Supporting types: `hydra.file` and `hydra.time`
+### Supporting types: `hydra.file`, `hydra.system`, and `hydra.time`
 
-`hydra.lib.files` is built on a small POSIX-based type vocabulary in `hydra.file`
-(and `hydra.time`), so signatures stay self-describing rather than using bare
-strings and integers:
+`hydra.lib.files` and `hydra.lib.system` are built on small POSIX-based type
+vocabularies (`hydra.file`, `hydra.system`, and the shared `hydra.time`), so
+signatures stay self-describing rather than using bare strings and integers:
 
 - **`FilePath`** — a host file-system path (a POSIX *pathname*, XBD §3.254),
   modeled as a `wrap` of `string`.
@@ -157,12 +176,19 @@ strings and integers:
 - **`FileStatus`** — the subset of POSIX `struct stat` Hydra exposes:
   `fileType`, `size` (bytes), `modificationTime`, and the optional `accessTime`
   and `statusChangeTime`.
+- **`Command`** / **`ProcessResult`** (in `hydra.system`) — the inputs and outputs
+  of `execute`: a program plus arguments, optional working directory and environment;
+  and the captured `exitCode` (a **`StatusCode`**), `stdout`, and `stderr` (`binary`).
+- **`EnvironmentVariable`** — an environment-variable *name* (a `wrap` of `string`).
 - **`Timespec`** (in `hydra.time`) — the POSIX `struct timespec`: `seconds`
   (`int64`, signed, since the Unix Epoch) and `nanoseconds` (`uint32`, in
-  `[0, 999999999]`). File timestamps use this type.
+  `[0, 999999999]`). Both file timestamps and `getTime` use this type.
 
-`FileError` is the structured error type returned in the `left` branch of file
-results (e.g. not-found, already-exists, permission-denied, invalid-path, other).
+`FileError` and `SystemError` (in `hydra.error.file` / `hydra.error.system`) are the
+structured error types returned in the `left` branch of file and system results — e.g.
+not-found / already-exists / permission-denied / invalid-path for files, and
+command-not-found / permission-denied / invalid-working-directory / interrupted / other
+for system calls.
 
 ### Text codecs: `hydra.lib.text`
 
@@ -265,7 +291,7 @@ for how these cases are authored and mapped into each target.
 
 ## Open questions
 
-- Which additional effect libraries (console I/O, clocks, randomness, networking)
+- Which additional effect libraries (console I/O, randomness, networking)
   should the standard library grow next?
 - What conventions should hosts use for discovering and running `effect<unit>`
   entry points?

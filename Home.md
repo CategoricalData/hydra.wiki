@@ -13,7 +13,7 @@ Welcome to the Hydra wiki!
 - **[[Design rationale|Design]]** - Why Hydra is the way it is: settled design decisions and their reasoning
 - **[[Packaging]]** - The packaging model: packages, modules, definitions, and entity metadata
 - **[[Inference]]** - Type inference and checking: HM together with elaboration to System F
-- **[[Effects]]** - The `effect<t>` type constructor, effect libraries (`hydra.lib.files`, `hydra.lib.text`), and effectful testing
+- **[[Effects]]** - The `effect<t>` type constructor, effect libraries (`hydra.lib.files`, `hydra.lib.system`), and effectful testing
 - **[DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide.md)** -
   Comprehensive guide to Hydra's domain-specific languages
 - **[Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md)** -
@@ -45,7 +45,7 @@ Welcome to the Hydra wiki!
 - [Hydra-Lisp](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-lisp) -
   Lisp coder DSL sources (Clojure, Scheme, Common Lisp, Emacs Lisp)
 - [Hydra-Ext](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-ext) -
-  Extension coders (Avro, Protobuf, GraphQL, C++, Go, Rust, TypeScript, ...)
+  Extension coders (Avro, Protobuf, GraphQL, C++, Go, Rust, ...)
 - [Hydra-PG](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-pg) -
   Property graph models and coders
 - [Hydra-RDF](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-rdf) -

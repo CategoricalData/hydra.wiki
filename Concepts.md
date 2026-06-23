@@ -83,7 +83,7 @@ The kernel is organized as a set of modules under the `hydra.*` namespace:
 - **`hydra.coders`**, **`hydra.adapt`** — the bidirectional-transformation
   framework that every per-language coder builds on.
 - **`hydra.validate.*`** — module-level validation rules.
-- **`hydra.lib.*`** — the standard library of 241 primitive functions across 13 namespaces.
+- **`hydra.lib.*`** — the standard library of ~260 primitive functions across 16 namespaces.
 
 ### Translingual programming
 
@@ -367,11 +367,13 @@ Primitives are defined in:
 - **Python implementation**:
   [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/python/hydra-kernel/src/main/python/hydra/lib)
 
-Hydra ships ~214 primitives across 13 `hydra.lib.<sub>` namespaces:
-`chars`, `eithers`, `equality`, `lists`, `literals`, `logic`, `maps`,
-`math`, `optionals`, `pairs`, `regex`, `sets`, `strings`. Examples include
+Hydra ships ~270 primitives across 17 `hydra.lib.<sub>` namespaces:
+`chars`, `effects`, `eithers`, `equality`, `files`, `lists`, `literals`, `logic`, `maps`,
+`math`, `optionals`, `pairs`, `regex`, `sets`, `strings`, `system`, `text`. Examples include
 list operations (`map`, `filter`, `foldl`), string operations, arithmetic,
-comparison, and logical operations. See [`docs/hydra-lexicon.txt`](https://github.com/CategoricalData/hydra/blob/main/docs/hydra-lexicon.txt)
+comparison, logical operations, and (new in 0.17) effectful byte-level file I/O
+and system interfaces (process execution, environment, clock). See
+[`docs/hydra-lexicon.txt`](https://github.com/CategoricalData/hydra/blob/main/docs/hydra-lexicon.txt)
 for the complete primitive catalog with type signatures.
 
 ### Reduction and evaluation
