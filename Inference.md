@@ -94,6 +94,29 @@ This is a lightweight implementation of the type-class machinery and not the
 full dictionary-passing translation found in Haskell — Hydra's constraints are
 informational guards rather than runtime evidence.
 
+## Annotated terms
+
+Hydra terms may carry application-specific metadata via `AnnotatedTerm`, a record with two fields:
+`body` (the term being annotated) and `annotation` (an arbitrary `Term` used as metadata).
+Inference treats an `AnnotatedTerm` as follows:
+
+- The inferred type of an `AnnotatedTerm` is the type of its `body`.
+  The `annotation` does not contribute to that type.
+- Inference descends into both `body` and `annotation`, elaborating each to a fully typed term.
+- Both fields inherit the same lexical context — the same variable bindings, primitives, and
+  schema types as the parent term.
+  There is no special annotation schema; vocabulary used in an `annotation` must appear in the
+  overall graph schema.
+- Unification is shared across the two fields: type variables resolved while inferring `body`
+  are visible when inferring `annotation`, and vice versa.
+  A constraint introduced in the `annotation` can therefore propagate into the elaborated `body`,
+  and a type error in either field fails the whole judgment.
+
+*Footnote:* Types are not currently subjected to inference — only terms are.
+However, `Type.annotated` (`AnnotatedType`) carries a `Term` annotation just as `AnnotatedTerm`
+does, so the same elaboration could in principle be applied to those annotation terms.
+There are no current use cases for doing so.
+
 ## Why this shape
 
 The split into inference + checking, with elaboration to typed System F,
