@@ -98,19 +98,22 @@ informational guards rather than runtime evidence.
 
 Hydra terms may carry application-specific metadata via `AnnotatedTerm`, a record with two fields:
 `body` (the term being annotated) and `annotation` (an arbitrary `Term` used as metadata).
-Inference treats an `AnnotatedTerm` as follows:
+Inference treats an `AnnotatedTerm` as a transparent wrapper:
 
-- The inferred type of an `AnnotatedTerm` is the type of its `body`.
-  The `annotation` does not contribute to that type.
-- Inference descends into both `body` and `annotation`, elaborating each to a fully typed term.
-- Both fields inherit the same lexical context — the same variable bindings, primitives, and
-  schema types as the parent term.
-  There is no special annotation schema; vocabulary used in an `annotation` must appear in the
-  overall graph schema.
-- Unification is shared across the two fields: type variables resolved while inferring `body`
-  are visible when inferring `annotation`, and vice versa.
-  A constraint introduced in the `annotation` can therefore propagate into the elaborated `body`,
-  and a type error in either field fails the whole judgment.
+- The inferred type of an `AnnotatedTerm` is always the type of its `body`.
+  The `annotation` field does not affect the inferred type.
+- Inference descends into `body` only.
+  The `annotation` is carried through unchanged — it is not type-checked or elaborated.
+- A type error in `body` fails the judgment in the normal way;
+  a type error in `annotation` is not detected, because the annotation is not inferred.
+
+*Why the annotation is not inferred:* The conventional annotation encoding uses `TermMap` with
+`TermVariable` keys (e.g., `TermVariable "description"` as a map key, not as a bound variable).
+This is a structural encoding, not a reference to a term variable, so running inference over the
+annotation map would incorrectly trigger "no such binding" errors for every annotation key.
+Fixing this would require changing the annotation encoding to use `TermWrap` or a dedicated
+literal representation for name keys (tracked in
+[#229](https://github.com/CategoricalData/hydra/issues/229)).
 
 *Footnote:* Types are not currently subjected to inference — only terms are.
 However, `Type.annotated` (`AnnotatedType`) carries a `Term` annotation just as `AnnotatedTerm`
