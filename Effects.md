@@ -1,4 +1,12 @@
-# Effects
+# Effects in Hydra
+
+The core of Hydra is a purely functional language: no global state, no side effects.
+This allows us to make formal guarantees about the behavior of Hydra programs,
+regardless of which programming environment they are evaluated in.
+However, a programming language which cannot interact with the operating system and
+the file system would be severely limited. In order to interface with the outside
+world, Hydra also provides *effectful* features which are kept strictly separate
+from the pure features: effectful programs can include pure programs, but not the reverse.
 
 Hydra's `effect<t>` type constructor represents an effectful computation which,
 when interpreted by a host application, may perform host interactions and produce
