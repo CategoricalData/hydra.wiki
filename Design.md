@@ -80,6 +80,24 @@ The accepted cost is the "peel through annotations" step that consumers of the
 annotated form have to perform; in practice this is one helper call per traversal
 and is mechanical.
 
+### Granularity: whole terms and types only
+
+Annotations attach only to whole `Term` and `Type` nodes, never to finer-grained
+constructs such as record fields, individual function parameters, or lambda binders.
+To annotate one of those, wrap the enclosing term or type in an `annotated` node.
+
+This is a deliberate trade of expressivity for simplicity.
+Per-field or per-binder annotations would mean either adding an annotation slot to
+many sub-constructs (enlarging the grammar and forcing every traversal and every host
+to thread metadata through them) or introducing additional `annotated`-style variants
+at each level — both of which undercut the "small grammar / easy traversal of the
+unannotated core" benefits above.
+The single whole-node annotation point keeps the model uniform and the kernel small,
+at the cost of not being able to attach metadata *directly* to a field or binder.
+In practice the enclosing-node granularity has been sufficient, so the extra
+expressivity has not been worth the cost.
+(See [#215](https://github.com/CategoricalData/hydra/issues/215), closed as wontfix.)
+
 ---
 
 ## Coders bundle encode and decode
