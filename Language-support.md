@@ -81,58 +81,58 @@ them.
 
 ## Support tiers
 
-### Tier 1 — Production-supported
-
-Two-level coder; a complete head (all non-ignored hydra-kernel tests pass); the language can be used
-to build and run Hydra in production. Bootstrapping reach and published artifacts vary across the tier
-(see the columns) — not every Tier-1 language is published yet, but each has a complete, dependable
-head.
-
-Two of the columns capture a distinction worth stating plainly: **"Authoring"** is host-native DSL
+The two extra columns capture distinctions worth stating plainly: **"Authoring"** is host-native DSL
 support for *writing* Hydra sources (the frontier — planned everywhere, demonstrated in H/J/P only);
 **"Published"** is whether versioned release artifacts actually ship for that language today
-(*published* / *ready, not yet published* / *not yet*).
+(*published* / *ready, not yet* / *not yet*).
+
+### Tier 1 — Production-supported ("everything green")
+
+Every axis is satisfied: a complete head, all non-ignored hydra-kernel tests pass, the language is in
+the `main` bootstrapping gate, published, and production-tested. These are the languages to build on
+in production.
 
 | Language | Head | Bootstrapping | Authoring | Published |
 |----------|------|---------------|-----------|-----------|
 | Haskell | Complete (reference / original bootstrap) | In the `main` gate (H⇄J⇄P) | ✅ (most modules) | ✅ Hackage |
 | Java | Complete | In the `main` gate (H⇄J⇄P) | ✅ (`hydra-java`) | ✅ Maven Central |
 | Python | Complete | In the `main` gate (H⇄J⇄P) | ✅ (`hydra-python`) | ✅ PyPI + conda-forge |
-| Scala | Complete | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | Planned | Ready (machinery in place; not yet published — Maven Central, Scala 3) |
+
+The Haskell/Java/Python triad is exactly the set that gates `main`: each must generate and test-run the
+others before any change lands.
+
+### Tier 2 — Complete heads, not yet production-grade
+
+Complete, self-hosting heads (all non-ignored hydra-kernel tests pass), but **far less
+production-tested than the big three** and not yet shipped as published releases. Dependable for
+development and self-hosting; not yet at the Tier-1 "everything green" bar. **Scala** is expected to
+reach Tier 1 in the 0.17 cycle (its publishing machinery is ready); **TypeScript** is in much the same
+position, only slightly behind Scala (publish-ready, with a host-side stack-limit caveat — it can host
+every language except Java).
+
+| Language | Head | Bootstrapping | Authoring | Published |
+|----------|------|---------------|-----------|-----------|
+| Scala | Complete | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | Planned | Ready, not yet (Maven Central, Scala 3) |
+| TypeScript | Complete (hosts all but Java — [stack-limit caveat](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-typescript/README.md)) | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | Planned | Ready, not yet (npm — [#492](https://github.com/CategoricalData/hydra/issues/492)) |
 | Clojure | Complete (shared Lisp runtime) | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | Planned | Not yet |
 | Scheme | Complete (shared Lisp runtime) | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | Planned | Not yet |
 | Common Lisp | Complete (shared Lisp runtime) | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | Planned | Not yet |
 
-**Published releases exist today for the big three only — Haskell, Java, and Python.** Scala's
-publishing machinery is ready and its packages are expected to ship in the 0.17 cycle; TypeScript
-(Tier 2) is likewise publish-ready. The Lisp dialects are not yet published.
-
-Only the **Haskell/Java/Python triad is guaranteed to mutually bootstrap** (it gates `main`). The other
-Tier-1 languages have complete heads but do not yet bootstrap every other head;
-[#409](https://github.com/CategoricalData/hydra/issues/409) (the full 8 × 8 everything-to-everything
-run) is closing those gaps. The four Lisp dialects share a single coder and runtime.
-
-### Tier 2 — Conformance target
-
-A two-level coder whose head passes the hydra-kernel test suite as a *target* (generated code is
-correct), but which is not yet fully production-supported — self-hosting/bootstrapping reach is
-incomplete, the runtime is still maturing, or artifacts are only now reaching a registry. Safe to
-*generate to*; not yet a drop-in production host for all paths.
-
-| Language | Head / test status | Notes |
-|----------|--------------------|-------|
-| TypeScript | Passes as target | Can host every language except Java ([stack-limit caveat](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-typescript/README.md)); npm publishing ready, not yet published ([#492](https://github.com/CategoricalData/hydra/issues/492)) |
-| Emacs Lisp | Passes as target | Maturing as a host; shares the Lisp runtime |
+Full all-pairs bootstrapping for this tier is tracked by
+[#409](https://github.com/CategoricalData/hydra/issues/409) (the 8 × 8 everything-to-everything run).
+The four Lisp dialects share a single coder and runtime.
 
 ### Tier 3 — Experimental
 
-Two kinds of early work sit here. A **two-level coder** generates both types and terms but has no
-`heads/` machinery — it is a generation target, not a host. A **head bud** adds the `heads/` runtime
-scaffolding but the head is still partial: no test runner, an incomplete runtime, or not yet
-test-suite-green. Both are useful for exploration and contribution, not for reliance.
+Earlier-stage work. **Emacs Lisp** passes the test suite as a target but is still maturing as a host.
+A **head bud** has `heads/` runtime scaffolding but the head is still partial (no test runner /
+incomplete runtime / not yet test-suite-green); a **two-level coder** generates types and terms but
+has no `heads/` machinery, so it is a generation target, not a host. Useful for exploration and
+contribution, not for reliance.
 
 | Language | Kind | State |
 |----------|------|-------|
+| Emacs Lisp | Conformance target | Passes as target; maturing as a host; shares the Lisp runtime. |
 | Go | Head bud | `heads/go/` exists; coder works, runtime partial, not yet test-suite-green. |
 | WebAssembly | Head bud | `heads/wasm/` exists; in progress. |
 | Rust | Coder (no head yet) | Two-level coder in `hydra-ext`; no `heads/` machinery yet. |
