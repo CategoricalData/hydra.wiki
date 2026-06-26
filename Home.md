@@ -23,6 +23,7 @@ Welcome to the Hydra wiki!
 - **[[Code organization]]** - The `packages/`, `heads/`, `overlay/`, `dist/` layout used across Hydra packages
 - **[Developer Recipes](https://github.com/CategoricalData/hydra/blob/main/docs/recipes/index.md)** -
   Step-by-step guides for common development tasks
+- **[[Language support]]** - How well-supported each target language is: tiers, heads, authoring, publishing
 - **[[Property graphs]]** - Property graph data model, GraphSON, GQL, mapping language
 - **[[RDF]]** - RDF, SHACL, and OWL support
 - **[[Release-policy]]** - Release meaning, versioning scheme, and where Hydra is published
