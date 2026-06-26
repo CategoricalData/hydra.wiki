@@ -78,8 +78,9 @@ See [docs/release-workflow.md](https://github.com/CategoricalData/hydra/blob/mai
 [docs/incubator-readiness.md](https://github.com/CategoricalData/hydra/blob/main/docs/incubator-readiness.md)
 for how this measures up against Apache source-release expectations and what remains.
 
-The signing tooling is in place; the first signed release is pending registration of a release
-manager's key in `KEYS`. Apache mirror/archive distribution remains future #441 work.
+The signing tooling is in place and the release manager's signing key is registered in `KEYS`, so the
+next release can ship a signed source archive. Apache mirror/archive distribution remains future #441
+work.
 
 ## 0.16
 
