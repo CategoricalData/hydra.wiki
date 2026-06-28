@@ -73,16 +73,17 @@ third-party-free except for host stdlib + minimal build tooling.
 
 - **`packages/`** - DSL source packages. Most are Haskell-based, but `hydra-java`
   and `hydra-python` are now host-language-native (Java and Python sources
-  respectively); see the per-package notes below.
+  respectively); `hydra-scala` joined them in 0.17 (Scala sources). See the per-package notes below.
   - `packages/hydra-kernel/` - Kernel type and term modules (the heart of Hydra,
     written in the Hydra DSL — Haskell-based)
   - `packages/hydra-haskell/` - Haskell coder DSL sources (Haskell-based)
   - `packages/hydra-java/` - Java coder DSL sources (**Java-based** as of 0.15;
-    legacy Haskell sources retained as backup until 0.16)
+    legacy Haskell sources deleted in 0.16)
   - `packages/hydra-python/` - Python coder DSL sources (**Python-based** as of 0.15;
-    legacy Haskell sources retained as backup until 0.16)
-  - `packages/hydra-scala/`, `packages/hydra-lisp/` - Per-target coder DSL sources
-    (Haskell-based)
+    legacy Haskell sources deleted in 0.16)
+  - `packages/hydra-scala/` - Scala coder DSL sources (**Scala-based** as of 0.17;
+    legacy Haskell sources deleted, #509)
+  - `packages/hydra-lisp/` - Per-target coder DSL sources (Haskell-based)
   - `packages/hydra-pg/` - Property graph models and coders (Pg, Cypher, Tinkerpop, Graphviz)
   - `packages/hydra-rdf/` - RDF, SHACL, OWL, ShEx, and XML schema models
   - `packages/hydra-ext/` - Long-tail extension coders
