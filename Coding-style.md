@@ -288,6 +288,16 @@ definitions = [
 The function definitions that follow the `elements` list must appear in the same
 (alphabetical) order.
 
+### Field ordering within records and unions
+
+The alphabetical rule above governs **definition order** — the `definitions`/`elements` list and the
+function bodies that follow it. It does **not** require the *fields within a record* or the *variants
+within a union* to be alphabetical. Fields and variants may follow a meaningful, domain-driven order.
+
+The kernel's core types (`hydra.core.Term`, `hydra.core.Type`) do keep their variants alphabetical as
+a local convention, but that is a choice for those schema types, not a general requirement. When in
+doubt, order definitions alphabetically and order fields meaningfully.
+
 ### Inconsistent import qualification
 
 ```haskell
