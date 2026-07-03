@@ -56,11 +56,13 @@ Starting with 0.16, every language ships **per-package distributions** rather th
 artifact, so consumers depend only on the packages they need and transitive resolution pulls the
 rest:
 
-| Registry | Packages (0.16) | Notes |
+| Registry | Packages (0.17) | Notes |
 |----------|-----------------|-------|
 | [Hackage](https://hackage.haskell.org/package/hydra) (Haskell) | `hydra-kernel`, `hydra-haskell`, `hydra` (umbrella) | Published leaves-first; the `hydra` umbrella re-exports the kernel surface plus `moduleToHaskell`. |
-| [Maven Central](https://central.sonatype.com/search?q=net.fortytwo.hydra) (Java) | `hydra-kernel`, `hydra-rdf`, `hydra-pg`, `hydra-java` | Group `net.fortytwo.hydra`; transitive POM resolution. |
-| [PyPI](https://pypi.org/) / [conda-forge](https://github.com/conda-forge/hydra-python-feedstock) (Python) | `hydra-kernel`, `hydra-rdf`, `hydra-pg`, `hydra-ext`, `hydra-python` | PEP 420 implicit namespace packages; conda multi-output feedstock. |
+| [Maven Central](https://central.sonatype.com/search?q=net.fortytwo.hydra) (Java) | `hydra-kernel`, `hydra-jvm`, `hydra-java`, `hydra-pg`, `hydra-rdf`, and the other coder packages | Group `net.fortytwo.hydra.java` (#519); transitive POM resolution. |
+| [Maven Central](https://central.sonatype.com/search?q=net.fortytwo.hydra.scala) (Scala 3) | Same set as Java (minus `hydra-pg`), with sbt's `_3` suffix | Group `net.fortytwo.hydra.scala` (#519); first published at 0.17.0. |
+| [PyPI](https://pypi.org/) / [conda-forge](https://github.com/conda-forge/hydra-python-feedstock) (Python) | `hydra-kernel`, `hydra-rdf`, `hydra-pg`, `hydra-python` | PEP 420 implicit namespace packages; conda multi-output feedstock. |
+| [npm](https://www.npmjs.com/package/hydra-kernel) (TypeScript) | `hydra-kernel`, `hydra-typescript`, `hydra-pg`, `hydra-rdf` | ESM with bundled type declarations; first published at 0.17.0. |
 
 The published set is always **dependency-closed** — a published package never depends on an
 unpublished Hydra package.
