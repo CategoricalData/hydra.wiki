@@ -58,7 +58,7 @@ rest:
 
 | Registry | Packages (0.17) | Notes |
 |----------|-----------------|-------|
-| [Hackage](https://hackage.haskell.org/package/hydra) (Haskell) | `hydra-kernel`, `hydra-jvm`, `hydra-haskell`, `hydra-java`, `hydra-python`, `hydra-scala`, `hydra-lisp`, `hydra-typescript`, `hydra` (umbrella) | Published leaves-first; the `hydra` umbrella re-exports the kernel surface plus `moduleToHaskell`. Since 0.17.0 the per-language coder packages are published too (#376). |
+| [Hackage](https://hackage.haskell.org/package/hydra) (Haskell) | Every Hydra Haskell package, per-package: `hydra-kernel`, `hydra-jvm`, the per-language coder packages, `hydra-pg`, `hydra-rdf`, and the `hydra` umbrella | Published leaves-first; the `hydra` umbrella re-exports the kernel surface plus `moduleToHaskell`. Per-package coder/pg/rdf publishing began with 0.17.x (#376). |
 | [Maven Central](https://central.sonatype.com/search?q=net.fortytwo.hydra) (Java) | `hydra-kernel`, `hydra-jvm`, `hydra-java`, `hydra-pg`, `hydra-rdf`, and the other coder packages | Group `net.fortytwo.hydra.java` (#519); transitive POM resolution. |
 | [Maven Central](https://central.sonatype.com/search?q=net.fortytwo.hydra.scala) (Scala 3) | Same set as Java (minus `hydra-pg`), with sbt's `_3` suffix | Group `net.fortytwo.hydra.scala` (#519); first published at 0.17.0. |
 | [PyPI](https://pypi.org/) / [conda-forge](https://github.com/conda-forge/hydra-python-feedstock) (Python) | `hydra-kernel`, `hydra-rdf`, `hydra-pg`, `hydra-python` | PEP 420 implicit namespace packages; conda multi-output feedstock. |
