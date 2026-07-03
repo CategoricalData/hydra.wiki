@@ -18,10 +18,25 @@ work under [#441](https://github.com/CategoricalData/hydra/issues/441), as Hydra
 
 Current package registries used by Hydra:
 
-- **Hackage (Haskell)**:
+- **Hackage (Haskell)**: since 0.17 every Hydra Haskell package publishes per-package (the coder
+  packages joined `hydra` / `hydra-haskell` / `hydra-kernel`,
+  [#376](https://github.com/CategoricalData/hydra/issues/376)):
   [`hydra`](https://hackage.haskell.org/package/hydra),
   [`hydra-haskell`](https://hackage.haskell.org/package/hydra-haskell),
-  [`hydra-kernel`](https://hackage.haskell.org/package/hydra-kernel)
+  [`hydra-kernel`](https://hackage.haskell.org/package/hydra-kernel),
+  [`hydra-bench`](https://hackage.haskell.org/package/hydra-bench),
+  [`hydra-coq`](https://hackage.haskell.org/package/hydra-coq),
+  [`hydra-ext`](https://hackage.haskell.org/package/hydra-ext),
+  [`hydra-go`](https://hackage.haskell.org/package/hydra-go),
+  [`hydra-java`](https://hackage.haskell.org/package/hydra-java),
+  [`hydra-jvm`](https://hackage.haskell.org/package/hydra-jvm),
+  [`hydra-lisp`](https://hackage.haskell.org/package/hydra-lisp),
+  [`hydra-pg`](https://hackage.haskell.org/package/hydra-pg),
+  [`hydra-python`](https://hackage.haskell.org/package/hydra-python),
+  [`hydra-rdf`](https://hackage.haskell.org/package/hydra-rdf),
+  [`hydra-scala`](https://hackage.haskell.org/package/hydra-scala),
+  [`hydra-typescript`](https://hackage.haskell.org/package/hydra-typescript),
+  [`hydra-wasm`](https://hackage.haskell.org/package/hydra-wasm)
 - **Maven Central (Java)**:
   since 0.17 the Java artifacts publish under the `net.fortytwo.hydra.java` group, kept distinct from
   the Scala set's `net.fortytwo.hydra.scala` group so the two never collide on coordinates
@@ -109,10 +124,24 @@ the JVM Maven artifact groups so Java and Scala publish sets never collide on co
 
 Published packages:
 
-- Hackage:
+- Hackage (all Hydra Haskell packages now publish per-package; the coder packages were published
+  at 0.17.0 on 2026-07-03, [#376](https://github.com/CategoricalData/hydra/issues/376)):
   [`hydra`](https://hackage.haskell.org/package/hydra-0.17.0),
   [`hydra-haskell`](https://hackage.haskell.org/package/hydra-haskell-0.17.0),
-  [`hydra-kernel`](https://hackage.haskell.org/package/hydra-kernel-0.17.0)
+  [`hydra-kernel`](https://hackage.haskell.org/package/hydra-kernel-0.17.0),
+  [`hydra-bench`](https://hackage.haskell.org/package/hydra-bench-0.17.0),
+  [`hydra-coq`](https://hackage.haskell.org/package/hydra-coq-0.17.0),
+  [`hydra-ext`](https://hackage.haskell.org/package/hydra-ext-0.17.0),
+  [`hydra-go`](https://hackage.haskell.org/package/hydra-go-0.17.0),
+  [`hydra-java`](https://hackage.haskell.org/package/hydra-java-0.17.0),
+  [`hydra-jvm`](https://hackage.haskell.org/package/hydra-jvm-0.17.0),
+  [`hydra-lisp`](https://hackage.haskell.org/package/hydra-lisp-0.17.0),
+  [`hydra-pg`](https://hackage.haskell.org/package/hydra-pg-0.17.0),
+  [`hydra-python`](https://hackage.haskell.org/package/hydra-python-0.17.0),
+  [`hydra-rdf`](https://hackage.haskell.org/package/hydra-rdf-0.17.0),
+  [`hydra-scala`](https://hackage.haskell.org/package/hydra-scala-0.17.0),
+  [`hydra-typescript`](https://hackage.haskell.org/package/hydra-typescript-0.17.0),
+  [`hydra-wasm`](https://hackage.haskell.org/package/hydra-wasm-0.17.0)
 - PyPI:
   [`hydra-kernel`](https://pypi.org/project/hydra-kernel/0.17.0/),
   [`hydra-pg`](https://pypi.org/project/hydra-pg/0.17.0/),
