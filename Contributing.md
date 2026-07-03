@@ -46,7 +46,7 @@ Hydra separates source descriptions, host runtimes, runtime overlays, bindings, 
 - `packages/` holds DSL source packages.
 - `heads/` holds host runtimes, generators, tests, and build descriptors.
 - `overlay/` holds hand-written runtime source copied into generated distribution packages.
-- `bindings/` holds host-specific integrations with external systems.
+- Host-specific integrations with external systems live in `overlay/<lang>/<pkg>/` (the former `bindings/` tree; folded into overlays in #511).
 - `dist/` holds generated and copied artifacts.
 
 See [[Code organization]] for the full model.

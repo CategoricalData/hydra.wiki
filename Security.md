@@ -50,7 +50,7 @@ dependency surface by themselves.
 
 The larger third-party dependency surface lives in:
 
-- `bindings/` — hand-written integrations with external systems such as RDF, parser, graph, or database libraries.
+- `overlay/<lang>/<pkg>/` — hand-written, host-specific source, including integrations with external systems such as RDF, parser, graph, or database libraries (formerly the `bindings/` tree).
 - `demos/` — runnable examples that may pull in external libraries or services for illustration.
 
 Bindings and demos should be reviewed separately from the kernel and heads.

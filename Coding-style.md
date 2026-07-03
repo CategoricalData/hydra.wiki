@@ -302,10 +302,10 @@ doubt, order definitions alphabetically and order fields meaningfully.
 
 ```haskell
 -- WRONG: Using a non-standard alias
-import qualified Hydra.Dsl.Meta.Lib.Lists as L      -- Should be Lists, not L
+import qualified Hydra.Dsl.Lib.Lists as L           -- Should be Lists, not L
 
 -- WRONG: Unqualifying a module that should be qualified
-import Hydra.Dsl.Meta.Lib.Maps                       -- Should be qualified as Maps
+import Hydra.Dsl.Lib.Maps                            -- Should be qualified as Maps
 
 -- WRONG: Qualifying a module that is conventionally unqualified
 import qualified Hydra.Kernel as K                    -- Should be unqualified

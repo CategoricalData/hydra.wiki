@@ -358,10 +358,10 @@ Primitives are defined in:
   [Hydra/Sources/Kernel/Lib/](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Lib) —
   one `PrimitiveDefinition`-emitting module per `hydra.lib.<sub>` namespace.
 - **Host-side bindings** (pairs each name with its native implementation):
-  [Hydra/Dsl/Libraries.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Dsl/Libraries.hs)
+  [Hydra/Dsl/Libraries.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/Libraries.hs)
   (Haskell side), with analogous registries for Java and Python.
 - **Haskell implementation**:
-  [Hydra/Haskell/Lib](https://github.com/CategoricalData/hydra/tree/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Haskell/Lib)
+  [Hydra/Haskell/Lib](https://github.com/CategoricalData/hydra/tree/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/Lib)
 - **Java implementation**:
   [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/java/hydra-kernel/src/main/java/hydra/lib)
 - **Python implementation**:
@@ -521,7 +521,7 @@ The codebase follows a clear separation:
   WebAssembly (in progress)
 
 **Native implementations**:
-- [Hydra/Haskell/Lib](https://github.com/CategoricalData/hydra/tree/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Haskell/Lib)
+- [Hydra/Haskell/Lib](https://github.com/CategoricalData/hydra/tree/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/Lib)
   (Haskell primitives)
 - [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/java/hydra-kernel/src/main/java/hydra/lib)
   (Java primitives)
@@ -545,11 +545,11 @@ The codebase follows a clear separation:
 ### DSLs for source definitions
 
 Writing Hydra code in the DSL uses builder functions from:
-- [Hydra/Dsl/Types.hs](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/src/main/haskell/Hydra/Dsl/Types.hs):
+- [Hydra/Dsl/Types.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/Dsl/Types.hs):
   Type construction
-- [Hydra/Dsl/Terms.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Dsl/Terms.hs):
+- [Hydra/Dsl/Terms.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/Dsl/Terms.hs):
   Term construction
-- [Hydra/Dsl/AsTerm.hs](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/src/main/haskell/Hydra/Dsl/AsTerm.hs)
+- [Hydra/Dsl/AsTerm.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/AsTerm.hs)
   and [Hydra/Dsl/AsType.hs](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/src/main/haskell/Hydra/Dsl/AsType.hs):
   Term and type decoding from JSON-like data
 

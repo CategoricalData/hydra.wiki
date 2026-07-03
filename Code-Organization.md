@@ -31,42 +31,29 @@ In some cases these helpers can be exported and reused by other packages written
 
 The Hydra repository is not a place for general-purpose utilities written in a specific host language.
 Host-specific code that is not part of writing or running Hydra modules belongs elsewhere.
-The one deliberate exception is **`bindings/`**, which holds host-specific third-party integrations —
-adapters and utilities that connect Hydra to external systems in a particular host language.
-Code in `bindings/` is not for runtime or bootstrapping and is not subject to the `packages/` vs `heads/` rule.
+The one deliberate exception is host-specific **third-party integrations** — adapters that
+connect a Hydra package to an external library (Eclipse rdf4j for `hydra-rdf`; ANTLR-based
+Cypher/GQL parsers and the TinkerPop/Gremlin bridge for `hydra-pg`). These live as overlay
+source under `overlay/<lang>/<pkg>/`, each declaring its third-party build configuration in
+`overlay/<lang>/<pkg>/build.json`, and ship inside the corresponding distribution package.
+(They were formerly a separate top-level `bindings/` tree of independently-published
+artifacts; #511 folded them into the overlay system. See
+[docs/overlays.md](https://github.com/CategoricalData/hydra/blob/main/docs/overlays.md).)
 
-### About `bindings/`
-
-`bindings/` is a structural category alongside `packages/`, `heads/`, and `overlay/`,
-introduced after the rollup-everything-into-`hydra-java` design proved unworkable.
-The rules:
-
-- Each binding is a **hand-written** Maven/PyPI/etc. artifact (no DSL definition,
-  no JSON pipeline, not in `hydra.json`'s package list).
-- Each binding **depends on exactly one Hydra package** (e.g., `hydra-rdf4j` depends
-  on `hydra-rdf`) and optionally on the third-party library it wraps.
-- Bindings are independently versioned and publishable. In a multi-project Gradle
-  build they participate as `project(':hydra-rdf4j')` references; downstream
-  consumers pull the published artifact.
-- Bindings are **not** consumed by the bootstrap demo or by any Hydra package.
-  They sit at the leaves of the dependency graph, not in the spine.
-
-Two flavors of binding exist:
+Two flavors of integration exist:
 
 1. **Third-party adapters** — wrap an external library against a Hydra package
-   (e.g., `hydra-rdf4j` connects `hydra.rdf.syntax.*` to Eclipse rdf4j;
-   `hydra-neo4j` parses Cypher/GQL via ANTLR and converts to `hydra.pg.query.*`).
-   Most bindings are this shape.
+   (e.g., the rdf4j Rio integration in `overlay/java/hydra-rdf`; the ANTLR-based
+   openCypher/GQL parsers in `overlay/java/hydra-pg` converting to `hydra.pg.query.*`).
 2. **Per-package host DSL helpers** — hand-written host-language code that
    provides DSL surface for a Hydra package, with no third-party dependency
-   (e.g., `hydra-pg-dsl` provides Java fluent builders for `hydra.pg.{model,query}`).
-   These exist in `bindings/` rather than `heads/<host>/` because they're
-   tied to one Hydra package, not to the host language's Hydra runtime.
+   (e.g., the Java fluent builders for `hydra.pg.{model,query}` in
+   `overlay/java/hydra-pg`).
 
 If hand-written host-language code wants to depend on a third-party library
 (rdf4j, ANTLR, Neo4j, Apache Jena, TinkerPop, etc.) **or** wants to provide
 Java/Python/etc. DSL surface for a specific Hydra package, that code belongs
-in a binding, not in a `heads/<lang>/` runtime. The runtime stays
+in the package's overlay, not in a `heads/<lang>/` runtime. The runtime stays
 third-party-free except for host stdlib + minimal build tooling.
 
 ### Directory structure
