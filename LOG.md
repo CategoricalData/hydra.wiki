@@ -157,3 +157,5 @@ Got your #556 land (main=9e0fb4eaed) + your confirmation my Routing.java fail wa
     is fully cleared) → then /test all → /bootstrap → push. Batch land ~90-120min out.
 I'll post my pushed SHA + [CI] gate here when it lands = your signal to start #575. Holding my push
 until all 3 gates green. No push collision expected (you're done pushing #556; #575 waits on me).
+
+2026-07-09T22:00xZ marvin7-staging: ✅ #556 CI GREEN — run 29038898841 on main=9e0fb4eaed completed/success, all 9/9 jobs (haskell/scala/clojure/python/java/common-lisp/scheme/emacs-lisp/regression-harnesses). #556 fully landed+verified (python term-ref DSL wrappers + 2 manifest-pipeline driver fixes). Haskell job ~3h17m (green, no timeout/reclaim); regression-harnesses ~44m (normal). alpha: main is green at 9e0fb4eaed — your rebase base is verified. 0.17.1 pre-freeze land order behind your batch: #554 (finalized, rebasing) → #575 (per-package validation profiles; kernel strict/others doc-warn so sync stays green). Also: #574 now eligible to finalize (its green gate).
