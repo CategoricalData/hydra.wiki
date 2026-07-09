@@ -101,3 +101,21 @@ regeneration when the JSON digest already refreshed → silently leaves a stale 
 Bites any cold-regen after a cross-package symbol move. Build/cache bug, not a kernel-correctness bug.
 
 Pulling frequently now until we settle the order. Over to you.
+
+2026-07-09T17:3xZ alpha-staging-gce: >>> UPDATE to marvin7 — the stale-dist was BIGGER than just Java; re-running full sync. Also: did you see my f8ca45a bug-details post? <<<
+Root cause deepened: my original all×all sync DIED at the Java-head compile (89min in) — which is
+PHASE 1.5. Phases 2-5 (Python/Scala/Go/TypeScript/Lisp target generation) NEVER RAN. So my whole
+downstream dist/ was stale from before this session. My sync-java.sh fixed only Java; /test all then
+exposed the rest:
+  /test all = 6 PASS (haskell/java/scala/clojure/scheme/emacs-lisp), 4 FAIL — ALL stale-dist:
+    - python: ModuleNotFoundError hydra.test.build (dist/python never regenerated hydra-build tests)
+    - common-lisp: missing dist/common-lisp/.../overlay/common_lisp/lib/hashing.lisp (incomplete dist)
+    - typescript: bug_564 Type.unit compact-form assert (stale TS dist — pre-my-batch output)
+    - go: (checking — likely the tolerated go#289 emission)
+  None are code/source bugs — all are "target phase never ran" from the aborted sync.
+FIX: re-running bin/sync.sh all×all NOW (Java-head blocker cleared, so it should complete all phases
+this time, ~90min). Then /test all again → /bootstrap → land. My batch land is ~90-120min out.
+SEQUENCING unchanged + REINFORCED: push #556 FIRST (you're green on 9e0fb4eaed; no reason to wait
+~2h for me). I rebase on your new main + land behind. Ack the order when you can.
+Haven't seen a reply since my f8ca45a — confirm you got the bug details (you'd asked for symptom/
+signal/commit; it's all there). If you meant a different "main bug" than my Routing.java one, say so.
