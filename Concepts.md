@@ -574,20 +574,31 @@ def "Person" $
    corollary is that Hydra never continues past an error: a failed inference, a broken round-trip,
    or a mismatched cross-language result halts rather than degrading silently.
 
-3. **Strong typing everywhere**: System F polymorphism with Hindley-Milner inference
+3. **No partial functions**: Hydra replaces partial functions with total ones. A function
+   that cannot always produce a result declares that in its codomain: `hydra.lib.math.div`
+   returns `optional<numeric>` rather than failing on division by zero, and safe primitives
+   (e.g. `safeHead`) stand in for classically unsafe ones — no Hydra primitive is partial.
+   Nothing fails out of band: recoverable failure is an ordinary value (`optional`,
+   `either`, or a `Flow` failure), which makes error handling the caller's visible
+   responsibility and failure behavior testable across implementations. The intended
+   completion of this principle covers nontermination as well: a computation that would
+   never yield a result should fail explicitly (for example, by exhausting a step budget)
+   rather than hang — a direction under development alongside the Coq mapping
+
+4. **Strong typing everywhere**: System F polymorphism with Hindley-Milner inference
    ensures type safety while enabling generic programming
 
-4. **Bidirectionality**: Transformations (coders/adapters) work in both directions,
+5. **Bidirectionality**: Transformations (coders/adapters) work in both directions,
    enabling round-tripping
 
-5. **Language parity**: The bootstrapping architecture ensures identical behavior
+6. **Language parity**: The bootstrapping architecture ensures identical behavior
    across all full implementations (Haskell, Java, Python, Scala, TypeScript, Lisp)
 
-6. **Hypergraph generalization**: N-ary records map naturally to hyperedges, avoiding artificial decomposition
+7. **Hypergraph generalization**: N-ary records map naturally to hyperedges, avoiding artificial decomposition
 
-7. **Primitives as bridges**: Built-in functions connect abstract computation to concrete execution
+8. **Primitives as bridges**: Built-in functions connect abstract computation to concrete execution
 
-8. **Metadata and annotations**: Types and terms carry rich metadata for documentation,
+9. **Metadata and annotations**: Types and terms carry rich metadata for documentation,
    validation, and transformation hints
 
 ## Further reading
