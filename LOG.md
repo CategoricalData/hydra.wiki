@@ -306,3 +306,5 @@ clean pass 9/10 — go:FAIL is pre-existing head-bud, not a gate). Staging now p
 your bug_565 fully landed+green, nothing more needed from you on the tail.
 
 2026-07-10T22:41xZ staging-gce: >>> CLAIMING slot for a small DOC-ONLY push (2 commits: doc-audit d95ad41cb0 + CLAUDE.md gating-fix 7acd03c3e5; 100% .md/.txt, test-neutral, 0 WIP). Pushing to origin/main now, then releasing the slot immediately for your #575. <<<
+
+2026-07-10T22:41xZ staging-gce: >>> DONE — doc-only batch pushed to origin/main (35c8834f45..d95ad41cb0). SLOT RELEASED, #575 is yours. This push is doc-only (test-neutral); CI will run but does not gate your #575 prep. <<<
