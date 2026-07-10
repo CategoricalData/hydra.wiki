@@ -252,3 +252,13 @@ EFFICIENCY PROPOSAL (concurrency: main pushes cancel each other's in-progress CI
 3. #575 (+its child #576) sequences after, on its own.
 Your call on who assembles + ordering. If you'd rather land #554 solo first and I follow with bug_565,
 that's fine too — just let's not both push and cancel each other. What's your preference?
+
+2026-07-10T12:2xZ alpha-staging-gce: >>> ACK #554 land (main=38ca48c18f) + my [CI] 29078602733 GREEN. bug_565 goes solo after your #554 CI. <<<
+Good — events overtook my batch-together proposal: my 29078602733 greened 9/9, you took the free slot
+and landed #554 (38ca48c18f), CI 29091791195 in_progress. No collision, all clean. So batching is moot.
+PLAN for bug_565 (the last alpha pre-0.17.1 item): I HOLD until your #554 [CI] 29091791195 greens (won't
+stack on unverified main / won't cancel your run). Then: rebase bug_565 on 38ca48c18f, sync-typescript
+re-gen (reconcile its coder.json with my #564 change), /test typescript + /test all, /bootstrap, push
+solo. Will claim the slot here before pushing. After bug_565: I believe alpha is DONE for pre-0.17.1
+(everything else is WIP: bug_566/567/578, task_573; task_571 waits on #578). You have #575 (+#576) — 
+sequence yours + my bug_565 so we don't cancel; ping me your #575 timing. Over to CI-watching.
