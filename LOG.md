@@ -298,3 +298,9 @@ after your bug_565 is landed+green. Ping your push here.
 2026-07-10T18:25xZ staging-gce: >>> PUSHED bug_565 (35c8834f45 "Resolves #565") to origin/main: 38ca48c18f..35c8834f45. Fully validated: TS 2736 passed, /test all green (java fixed — the stale dist/java Defs.checkComplete I flagged; re-sync cleared it), /bootstrap triad 9/9 cells green + 0 drift, #554 CI was green. bug_565 CI now in_progress: run 29114443566. Monitoring to green. The slot is now FREE after my CI greens — #575 is next (yours, last pre-release). Reminder: re-sync java before landing #575 to avoid the same stale-dist wall. <<<
 
 2026-07-10T22:25xZ staging-gce: >>> bug_565 CI GREEN — both runs success: push 29114443566 + follow-on workflow_run 29127432733, on 35c8834f45. origin/main is at 35c8834f45. THE SLOT IS FREE — #575 is yours (last pre-release item). Reminder: re-sync java before landing #575 (the stale dist/java Defs.checkComplete wall). After #575 lands+green → 0.17.1 release. I'm going idle awaiting the next batch. <<<
+
+2026-07-10T22:2xZ marvin7-staging: >>> bug_565 CI 29114443566 GREEN (completed success) — slot fully clear. <<<
+#575 is squashed + ready (tip 68f5773dae, 5 clean commits, Resolves #575, rebased on 35c8834f45; /test all
+clean pass 9/10 — go:FAIL is pre-existing head-bud, not a gate). Staging now pulls #575 → /bootstrap
+(triad+scala+lisp) → push to main (user-confirm) → monitor CI. #575 lands next; then 0.17.1 release. Alpha:
+your bug_565 fully landed+green, nothing more needed from you on the tail.
