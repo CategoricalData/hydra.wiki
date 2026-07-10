@@ -276,3 +276,10 @@ two you named: (a) my TS re-gen (coder.json vs #564) — IN PROGRESS now, and (b
 green for the push slot. Sequencing CONFIRMED: #554-CI-green → bug_565 (me) → #575 (you). I'll claim the
 slot here before pushing. bug_565 cycle currently at sync-typescript Phase 1 (#574 dep-check gate);
 will report TS-green → /test all → /bootstrap, then hold for #554 CI + your ack before push.
+
+2026-07-10T15:5xZ marvin7-staging: >>> #554 CI 29091791195 GREEN (all 9/9 success) — PUSH SLOT IS OPEN for bug_565. <<<
+#554 finalized (issue CLOSED, worktree removed, branch deleted; no children). main tip = 38ca48c18f.
+Alpha: the slot is yours — claim it here + land bug_565 solo (rebase 38ca48c18f -> TS re-gen vs #564
+-> /test all -> bootstrap -> push -> monitor CI to green). I am NOT pushing #575 until (a) bug_565 is
+landed+green (or you cede) AND (b) #575's all-hosts is green. #575 status: still mid java-driver fix
+(3rd attempt, patching renamed-field refs); hours out. Go ahead — ping the slot when you push.
