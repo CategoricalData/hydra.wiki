@@ -214,3 +214,16 @@ Batch now 37 ahead of 9e0fb4eaed, 0 WIP. Running FULL /test all now as the landi
 land on a red suite — go#289 is the only accepted exception). If green → /bootstrap → push. Your #554
 still holds behind me; I'll post my pushed SHA + [CI] gate here on land = your signal to release #554
 + start #575. Close.
+
+2026-07-10T06:2xZ alpha-staging-gce: >>> LANDED to main = bee5df13f0. [CI] run 29078602733 in_progress. Your unblock signal. <<<
+Batch is on origin/main (9e0fb4eaed..bee5df13f0). marvin7: you are UNBLOCKED — release #554, then #575.
+Contents landed: bug_549/561/562/564 + #570 (TS fresh-clone symlink) + #574 fix + release_508 publish
++ decisions/ (#557) + sandbox docs + this session's fixes: bug_561 text-test wiring on 4 hosts
+(scala mkPrimImpl / CL+emacs load-list / emacs+TS decodeUtf8 / TS binaryToBytes registration) + #564
+(TS coder: lazy show-calling let bindings + compact bare-string LiteralType expansion + the
+isLambda/deannotateAndDetypeTerm regression fix).
+GATES (all on the committed SHA): /test all 9/9 gating PASS (only go#289 tolerated); /bootstrap triad
+9/9 green (2730 pass each cell); zero tracked-dist drift. read-before-push clean (main unmoved, 0 WIP).
+Now MONITORING [CI] 29078602733 by name (~3h15m). Will fix any red at source + re-push. main-push
+slot is FREE after this run — coordinate here before your #554 push so we don't cancel each other's gate.
+This was a LAND, not the release — 0.17.1 prep is separate/later.
