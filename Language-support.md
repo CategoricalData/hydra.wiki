@@ -68,13 +68,13 @@ The fullest expression of "translingual": can Hydra source modules be *authored*
 write Hydra and a target everything else can be generated from.
 
 This is the frontier, and it is **orthogonal to the head tier** — a language can have a complete,
-production-supported head yet not (yet) support authoring. Demonstrated today in three languages:
+production-supported head yet not (yet) support authoring. Demonstrated today in four languages:
 
 - **Haskell** — the original authoring language; most kernel and package modules have Haskell-based
   sources.
-- **Java** (`hydra-java`) and **Python** (`hydra-python`) — their coder DSL sources are authored
-  host-natively (in Java and Python), and are the sole source of truth for the generated output —
-  demonstrating native authoring beyond Haskell.
+- **Java** (`hydra-java`), **Python** (`hydra-python`), and **Scala** (`hydra-scala`) — their coder
+  DSL sources are authored host-natively (in Java, Python, and Scala), and are the sole source of
+  truth for the generated output — demonstrating native authoring beyond Haskell.
 
 No other language supports authoring translingual sources yet, though that is the plan for all of
 them.
@@ -82,7 +82,7 @@ them.
 ## Support tiers
 
 The two extra columns capture distinctions worth stating plainly: **"Authoring"** is host-native DSL
-support for *writing* Hydra sources (the frontier — planned everywhere, demonstrated in H/J/P only);
+support for *writing* Hydra sources (the frontier — planned everywhere, demonstrated in H/J/P/S only);
 **"Published"** is whether versioned release artifacts actually ship for that language today
 (*published* / *ready, not yet* / *not yet*).
 
@@ -112,7 +112,7 @@ every language except Java).
 
 | Language | Head | Bootstrapping | Authoring | Published |
 |----------|------|---------------|-----------|-----------|
-| Scala | Complete | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | Planned | Ready, not yet (Maven Central, Scala 3) |
+| Scala | Complete | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | ✅ (`hydra-scala`) | Ready, not yet (Maven Central, Scala 3) |
 | TypeScript | Complete (hosts all but Java — [stack-limit caveat](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-typescript/README.md)) | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | Planned | Ready, not yet (npm — [#492](https://github.com/CategoricalData/hydra/issues/492)) |
 | Clojure | Complete (shared Lisp runtime) | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | Planned | Not yet |
 | Scheme | Complete (shared Lisp runtime) | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | Planned | Not yet |
@@ -145,7 +145,7 @@ Typical path: type-level coder → two-level coder → add `heads/` machinery (h
 hydra-kernel suite as a target (conformance) → complete head with a test runner and full pass → mutual
 bootstrapping with other heads → published artifacts (production) → host-native authoring DSL (the
 frontier). The authoring step is orthogonal — a production-supported language need not have it yet —
-and is the plan for every language though demonstrated only in Haskell, Java, and Python today. An
+and is the plan for every language though demonstrated only in Haskell, Java, Python, and Scala today. An
 effect-less host (one without I/O) can reach "complete for the pure subset" but, by design, not full
 effectful completeness; none is in use today.
 

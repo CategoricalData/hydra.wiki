@@ -13,9 +13,12 @@ organized into a small set of top-level directories.
 - **`heads/`** holds per-host runtimes that run those modules after they have been translated to a target language.
 - **`overlay/`** holds hand-written, language-specific source that is *overlaid onto* the generated
   distribution packages to make them complete and deployment-ready (the source-package →
-  complete-distribution model). Its shape mirrors `dist/`: `overlay/<lang>/<package>/src/...`. Today it
-  holds each big-three language's `hydra-kernel` runtime (the native primitive implementations, DSL
-  helpers, and kernel entry points) plus the Haskell `hydra` umbrella module. The sync overlays these
+  complete-distribution model). Its shape mirrors `dist/`: `overlay/<lang>/<package>/src/...`. It holds
+  each host's `hydra-kernel` runtime (the native primitive implementations, DSL helpers, and kernel
+  entry points), the Haskell `hydra` umbrella module, and downstream-package overlays where
+  host-specific integrations live (`overlay/java/hydra-pg`, `overlay/java/hydra-rdf`,
+  `overlay/python/hydra-pg`). Overlay files use the `hydra.overlay.<lang>.*` namespace (#501), keeping a
+  hard boundary between translingual `hydra.*` code and host-native overlay code. The sync overlays these
   onto `dist/<lang>/<pkg>/`; they are authored, not generated, and are never compiled in place.
 - **`dist/`** holds generated and copied artifacts, never edited by hand.
 
@@ -90,14 +93,16 @@ third-party-free except for host stdlib + minimal build tooling.
     implementations and DSL helpers — was relocated to `overlay/<lang>/` by #418; what remains in
     `heads/<lang>/` is the generation machinery and head-only drivers.)
 
-- **`overlay/`** - Hand-written source overlaid onto distribution packages (#418)
-  - `overlay/haskell/hydra-kernel/` - Native Haskell primitive impls (`Hydra.Haskell.Lib.*`), DSL
-    helpers (`Hydra.Dsl.{Terms,Literals,Meta.Common}`), and kernel entry points (`Hydra.Settings`,
-    `Hydra.Kernel`)
+- **`overlay/`** - Hand-written source overlaid onto distribution packages (#418). Overlay files use
+  the `hydra.overlay.<lang>.*` namespace (#501).
+  - `overlay/haskell/hydra-kernel/` - Native Haskell primitive impls, DSL helpers, and kernel entry
+    points (under the `Hydra.Overlay.Haskell.*` namespace)
   - `overlay/haskell/hydra/` - The `hydra` umbrella module
   - `overlay/java/hydra-kernel/` - Java kernel runtime (`hydra/{util,lib,dsl,tools}`, `Adapters`, `Coders`, ...)
   - `overlay/python/hydra-kernel/` - Python kernel runtime (`hydra/{lib,dsl,sources}`, `tools.py`)
-  - (TypeScript not yet migrated; its runtime stays in `heads/typescript/src` for now.)
+  - `overlay/scala/hydra-kernel/`, `overlay/typescript/hydra-kernel/` - Scala and TypeScript kernel runtimes
+  - `overlay/java/hydra-pg`, `overlay/java/hydra-rdf`, `overlay/python/hydra-pg` - Downstream-package
+    overlays for host-specific third-party integrations
 
 - **`dist/`** - Generated code per language
   - `dist/haskell/hydra-kernel/` - Generated Haskell kernel
@@ -178,9 +183,11 @@ DSL helpers, code generation drivers, tests). Generated code lives under `dist/h
 - **`packages/hydra-haskell/src/main/haskell/`** contains:
   - Haskell coder DSL sources (`Hydra/Sources/Haskell/`)
 
+- **`overlay/haskell/hydra-kernel/src/main/haskell/`** contains (host-native, `hydra.overlay.haskell.*`, #501/#418):
+  - DSL helpers and wrappers (`Hydra/Overlay/Haskell/Dsl/`)
+  - Native primitive implementations (`Hydra/Overlay/Haskell/Lib/`)
+
 - **`heads/haskell/src/main/haskell/`** contains:
-  - DSL helpers and wrappers (`Hydra/Dsl/Meta/`)
-  - Native primitive implementations (`Hydra/Haskell/Lib/`)
   - Code generation utilities (`Hydra/Generation.hs`)
 
 - **`dist/haskell/hydra-kernel/src/main/haskell/`** contains:

@@ -83,7 +83,7 @@ The kernel is organized as a set of modules under the `hydra.*` namespace:
 - **`hydra.coders`**, **`hydra.adapt`** — the bidirectional-transformation
   framework that every per-language coder builds on.
 - **`hydra.validate.*`** — module-level validation rules.
-- **`hydra.lib.*`** — the standard library of ~260 primitive functions across 16 namespaces.
+- **`hydra.lib.*`** — the standard library of ~270 primitive functions across 18 namespaces.
 
 ### Translingual programming
 
@@ -367,9 +367,9 @@ Primitives are defined in:
 - **Python implementation**:
   [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/python/hydra-kernel/src/main/python/hydra/lib)
 
-Hydra ships ~270 primitives across 17 `hydra.lib.<sub>` namespaces:
-`chars`, `effects`, `eithers`, `equality`, `files`, `lists`, `literals`, `logic`, `maps`,
-`math`, `optionals`, `pairs`, `regex`, `sets`, `strings`, `system`, `text`. Examples include
+Hydra ships ~270 primitives across 18 `hydra.lib.<sub>` namespaces:
+`chars`, `effects`, `eithers`, `equality`, `files`, `hashing`, `lists`, `literals`, `logic`,
+`maps`, `math`, `optionals`, `pairs`, `regex`, `sets`, `strings`, `system`, `text`. Examples include
 list operations (`map`, `filter`, `foldl`), string operations, arithmetic,
 comparison, logical operations, and (new in 0.17) effectful byte-level file I/O
 and system interfaces (process execution, environment, clock). See
@@ -550,7 +550,7 @@ Writing Hydra code in the DSL uses builder functions from:
 - [Hydra/Dsl/Terms.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/Dsl/Terms.hs):
   Term construction
 - [Hydra/Dsl/AsTerm.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/AsTerm.hs)
-  and [Hydra/Dsl/AsType.hs](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/src/main/haskell/Hydra/Dsl/AsType.hs):
+  and [Hydra/Dsl/AsType.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/AsType.hs):
   Term and type decoding from JSON-like data
 
 Example type definition:

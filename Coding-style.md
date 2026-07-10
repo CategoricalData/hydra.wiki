@@ -79,7 +79,6 @@ Writing code in a standardized way improves maintainability and extensibility.
   - `hydra.decode.core` -- same function names
   - `hydra.extract.core` -- same function names
   - `hydra.error.core` -- same function names
-  - `hydra.path.core` -- same function names
   - `hydra.dsl.core` (generated DSL) -- same function names
 
   Each family member provides a different operation (showing, encoding, decoding, extracting, etc.)

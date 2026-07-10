@@ -16,8 +16,9 @@ See [Contributors](https://github.com/CategoricalData/hydra/graphs/contributors)
   code generation, and more
 - **[DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide.md)** --
   comprehensive Haskell DSL reference
-  (also available for [Java](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide-java.md)
-  and [Python](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide-python.md))
+  (also available for [Java](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide-java.md),
+  [Python](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide-python.md),
+  and [Scala](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide-scala.md))
 - **[Hydra lexicon](https://github.com/CategoricalData/hydra/blob/main/docs/hydra-lexicon.txt)** --
   complete listing of all kernel types and primitive function signatures
 - **[Troubleshooting](https://github.com/CategoricalData/hydra/blob/main/docs/troubleshooting.md)** --

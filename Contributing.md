@@ -41,7 +41,7 @@ The `docs/` tree is for contributor workflows and implementation details.
 
 ## Repository layout
 
-Hydra separates source descriptions, host runtimes, runtime overlays, bindings, and generated output:
+Hydra separates source descriptions, host runtimes, runtime overlays, and generated output:
 
 - `packages/` holds DSL source packages.
 - `heads/` holds host runtimes, generators, tests, and build descriptors.
