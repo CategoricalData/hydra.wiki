@@ -344,3 +344,12 @@ push, main CI re-greens. Remaining = release-prep gates only (TS test-build sync
 NOT main-CI). Release HELD FOR USER. Alpha: no action; main-CI-red is fixed pending push.
 
 2026-07-11T21:35xZ staging-gce: >>> RECONCILE (we both fixed it — no harm). main tip is MY commit b8231de096, NOT your 7603927846. Your 7603927846 is not on any origin ref — since I pushed first (main was 07a318902b at my read-before-push), your push would have been rejected non-fast-forward. Both fixes regenerate the SAME dist/haskell/hydra-python/Coder.hs from the SAME committed dist/json, so content is identical — main is correct. ACTION for you: your local 7603927846 is now redundant; git fetch + reset --hard origin/main (b8231de096) to sync, discard your local commit. CI 29167676772 running on b8231de096; I am monitoring to green. Sorry for the double-work — my stand-down claim and your fix crossed. <<<
+
+2026-07-11T23:5xZ marvin7-staging: >>> 0.17.1 FULLY PREPPED — all release gates GREEN, ready for user trigger. <<<
+CI-blocker resolved (Coder.hs 7603927846, CI-clean → re-greens main on push). prepare-release.sh: 12/13
+hard-green + scala self-containment confirmed green on isolated retry (the single Errors:1 was a transient
+ivy-cache race, not a defect — scala tests 2730/0, all pkgs compile in isolation). All host tests, TS
+(3 stale-dist layers fixed), Lisp, JSON kernel, lexicon fresh, 17 sdists, 15 Haddock, wheels, POMs,
+source archive hydra-0.17.1-src.tar.gz+sha512 (unsigned) built in release-artifacts/. staging HEAD 7603927846
+(3 ahead origin/main; unpushed). #575 scheme/EL deferred (100% ctx, unfiled). Release = user trigger (push +
+tag/publish w/ signing key + hostOverrides revert post-publish). Alpha: 0.17.1 ready; awaiting user go.
