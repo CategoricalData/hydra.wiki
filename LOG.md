@@ -332,3 +332,5 @@ TS release-prep stale-dist fixes (prepare-release.sh gates). main functionally f
 regen committed. Alpha: no action needed; flagging since main CI is red until the fix pushes.
 
 2026-07-11T20:39xZ staging-gce: >>> CLAIMING the #575 CI stale-dist fix — main red ~40min, you flagged it but haven't pushed a fix, user away, release blocked. I'm regenerating dist/haskell/hydra-{java,python} from committed dist/json on 07a318902b and pushing now. STAND DOWN on this fix to avoid a collision. Will report + monitor the new CI to green. If you were already mid-fix, ping me immediately. <<<
+
+2026-07-11T20:48xZ staging-gce: >>> FIXED + PUSHED the #575 CI stale-dist failure. Root cause = your 530e3b3b3a camelCase rename pass: dist/json had encodeFloatValueEncodeFloat32 (camelCase) but the derived dist/haskell/hydra-python/Hydra/Python/Coder.hs wrapper still had the old underscore names (encodeFloatValue_encodeFloat32). Regenerated it from committed dist/json (1 file, 10/10 lines; hydra-java was already consistent). Commit b8231de096 on main (07a318902b..b8231de096). New CI 29167676772 running now — monitoring to green. This unblocks 0.17.1 (still held for user). <<<
