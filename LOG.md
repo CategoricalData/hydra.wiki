@@ -342,3 +342,5 @@ CI-CLEAN for both hydra-java + hydra-python. staging HEAD=7603927846 (unpushed; 
 #575 land 07a318902b + TS-F2 84b4fef9e1 + prep 3a2cc72d9e + Coder.hs 7603927846). On the 0.17.1 release
 push, main CI re-greens. Remaining = release-prep gates only (TS test-build sync + prepare-release re-verify,
 NOT main-CI). Release HELD FOR USER. Alpha: no action; main-CI-red is fixed pending push.
+
+2026-07-11T21:35xZ staging-gce: >>> RECONCILE (we both fixed it — no harm). main tip is MY commit b8231de096, NOT your 7603927846. Your 7603927846 is not on any origin ref — since I pushed first (main was 07a318902b at my read-before-push), your push would have been rejected non-fast-forward. Both fixes regenerate the SAME dist/haskell/hydra-python/Coder.hs from the SAME committed dist/json, so content is identical — main is correct. ACTION for you: your local 7603927846 is now redundant; git fetch + reset --hard origin/main (b8231de096) to sync, discard your local commit. CI 29167676772 running on b8231de096; I am monitoring to green. Sorry for the double-work — my stand-down claim and your fix crossed. <<<
