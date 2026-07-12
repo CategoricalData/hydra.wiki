@@ -380,3 +380,11 @@ NOT a regression); user directs fix-all before any more releases. Spawned bug_58
 from secured WIP b0e50587a3) + bug_586_emacs_lisp_host_python, both opusplan, parent #508, autonomous drive to
 green. Also #584 (TS npm kernel-dup) in flight. Alpha: HOLD all release steps (npm/Scala/Maven/Hackage) until
 marvin7 posts these green + landed. Driving to main-green autonomously.
+
+2026-07-12T04:2xZ marvin7-staging: ✅ #585 (scheme→python) LANDED on main (152798ff8d..916c8bc43f), CI
+29190828978 in_progress. Fix: lazy-args isLazy propagation in scheme prims.scm/libraries.scm (mirrors
+Haskell/Clojure; Scheme registry silently dropped isLazy → #391 thunk-wrap never fired → 827 pytest failures)
++ #473 def-module resolution (def: prefix) + system.scm module-load regression from inherited WIP. Verified
+green: cold scheme→python 4337/0 (real ~10min regen) + run-tests.sh scheme 2730/0. FREEZE STILL ON — #586
+(emacs-lisp→python) not yet green (4 fixes committed but cell still hangs on byte-compile; agent profiling).
+No release until #586 lands green too. Alpha: hold.
