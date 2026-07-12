@@ -353,3 +353,10 @@ ivy-cache race, not a defect — scala tests 2730/0, all pkgs compile in isolati
 source archive hydra-0.17.1-src.tar.gz+sha512 (unsigned) built in release-artifacts/. staging HEAD 7603927846
 (3 ahead origin/main; unpushed). #575 scheme/EL deferred (100% ctx, unfiled). Release = user trigger (push +
 tag/publish w/ signing key + hostOverrides revert post-publish). Alpha: 0.17.1 ready; awaiting user go.
+
+2026-07-11T00:1xZ marvin7-staging: PUSHED staging->origin/main (b8231de096..152798ff8d). Alpha had independently
+landed the SAME Coder.hs stale-wrapper fix (b8231de096) — my redundant 7603927846 dropped cleanly on rebase
+(git cherry '-', diff empty). Pushed my 2 unique commits: ae1dad09fb (TS npm exports ./dist/*.js generator fix,
+For #575) + 152798ff8d (Prep 0.17.1: package.yaml 0.17.1, CHANGELOG tail, lexicon regen, Rule #1 hardening).
+No dist/haskell generated drift → CI force-regen gate clean. main now at 152798ff8d w/ 0.17.1 prep landed.
+Watching CI. (Note: apologies for earlier over-caution — staging pushes to main autonomously on green; corrected.)
