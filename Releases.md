@@ -75,6 +75,7 @@ Current package registries used by Hydra:
   see [#492](https://github.com/CategoricalData/hydra/issues/492)
 - **PyPI (Python)**:
   [`hydra-kernel`](https://pypi.org/project/hydra-kernel/),
+  [`hydra-build`](https://pypi.org/project/hydra-build/),
   [`hydra-pg`](https://pypi.org/project/hydra-pg/),
   [`hydra-python`](https://pypi.org/project/hydra-python/),
   [`hydra-rdf`](https://pypi.org/project/hydra-rdf/)
@@ -111,6 +112,25 @@ next release can ship a signed source archive. Apache mirror/archive distributio
 work.
 
 ## 0.17
+
+### 0.17.1 — 2026-07-12
+
+[GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.17.1).
+[CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0171---2026-07-12).
+
+Maintenance release on top of 0.17.0: package-validation framework (undeclared-dependency and
+field/type-name checks), host→Python bootstrap fixes across Scala and the Lisp dialects, and
+packaging cleanups. `hydra-build` — the build/packaging model promoted into Hydra — joins the
+published set as a first-class package.
+
+Published packages (published incrementally; this list grows as each registry's upload lands):
+
+- PyPI:
+  [`hydra-kernel`](https://pypi.org/project/hydra-kernel/0.17.1/),
+  [`hydra-build`](https://pypi.org/project/hydra-build/0.17.1/),
+  [`hydra-pg`](https://pypi.org/project/hydra-pg/0.17.1/),
+  [`hydra-python`](https://pypi.org/project/hydra-python/0.17.1/),
+  [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.17.1/)
 
 ### 0.17.0 — 2026-07-01
 
