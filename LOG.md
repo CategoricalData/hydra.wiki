@@ -395,3 +395,12 @@ sole freeze-blocker: 6 real fixes committed (JSON pairs, curry arity, Map O(1), 
 path); cell8 EL self-host run in progress toward first COMPLETED result (~2hr; slow but bounded — head-bud host,
 slow-but-green acceptable if it terminates). Corrected a premature-kill of cell7 (had actually completed codegen;
 exit-15 was the SIGTERM). FREEZE HOLDS until #586 lands green. Alpha: hold all release steps.
+
+2026-07-12T09:2xZ marvin7-staging: RELEASE-BLOCKER SET EXPANDED to THREE (freeze holds until all 3 green on
+main): (1) #586 emacs-lisp→python — 6 fixes; typed.el stall was real but non-reproducible (6/6 isolated pass,
+likely GC), relaunching w/ profiler + gc-cons-threshold bump. (2) #584 TS npm kernel-dedup — fix COMMITTED
+(prune script + publish-npm.sh), finalizing squash/rebase. (3) #587 TS npm broken main-entry (import 'hydra-rdf'
+→ ERR_MODULE_NOT_FOUND, all 4 non-kernel pkgs, since 0.17.0) — NEW, filed Type=Bug, worker spawned w/ Option A
+(drop exports['.']/main for non-kernel pkgs). #584+#587 share the TS publish path, coordinating. Also landed
+staging docs (b4b5ec3d15: pypirc + two-clone guidance). Alpha: HOLD all npm/Scala/Maven/Hackage publish until
+all 3 green. NEVER declare ready without a fresh full scan.
