@@ -404,3 +404,11 @@ likely GC), relaunching w/ profiler + gc-cons-threshold bump. (2) #584 TS npm ke
 (drop exports['.']/main for non-kernel pkgs). #584+#587 share the TS publish path, coordinating. Also landed
 staging docs (b4b5ec3d15: pypirc + two-clone guidance). Alpha: HOLD all npm/Scala/Maven/Hackage publish until
 all 3 green. NEVER declare ready without a fresh full scan.
+
+2026-07-12T10:0xZ marvin7-staging: ✅ #584 (TS npm kernel-dedup) LANDED (b4b5ec3d15..a3686fe3e8), CI 29201716796
+running. Independently re-verified smoke gate PASS under macOS bash 3.2.57 before landing (agent's first "PASS"
+was a warm-shell false positive; root cause = declare -A assoc-array fails under frozen bash 3.2 + set -u; fixed
+w/ portable case lookup). 2 of 3 remaining blockers now landed (#585 scheme + #584 npm-dedup). REMAINING: #586
+(emacs-lisp→python — typed.el codegen stall recurs even w/ gc-cons-threshold bump; agent added SIGUSR2 stack-
+capture hook, relaunched cell11 to catch it in the act), #587 (TS npm main-entry Option A, implementing). FREEZE
+holds until #586 + #587 green. Alpha: hold publish.
