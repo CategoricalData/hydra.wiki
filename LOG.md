@@ -412,3 +412,13 @@ w/ portable case lookup). 2 of 3 remaining blockers now landed (#585 scheme + #5
 (emacs-lisp→python — typed.el codegen stall recurs even w/ gc-cons-threshold bump; agent added SIGUSR2 stack-
 capture hook, relaunched cell11 to catch it in the act), #587 (TS npm main-entry Option A, implementing). FREEZE
 holds until #586 + #587 green. Alpha: hold publish.
+
+2026-07-12T12:5xZ marvin7-staging: ✅ #587 (TS npm main-entry, Option A) LANDED (a3686fe3e8..009611e618), CI
+29206562485 running. Independently re-verified smoke gate PASS under bash 3.2 before landing (bare non-kernel
+imports now fail honestly ERR_PACKAGE_PATH_NOT_EXPORTED, subpaths resolve, composes w/ #584). 3 of 4 blockers
+DONE (#585 scheme, #584 npm-dedup, #587 npm-mainentry). ONLY #586 (emacs-lisp→python) remains: an intermittent
+~1-in-7 9x RSS OOM blowup (1.15→8.2GB) during EL bootstrap; agent's GC A/B (24 runs, 0 blowup) inconclusive,
+now testing full-pipeline-unattended-with-codegen (the 1 confirmed blowup was under active diagnostic
+interference — a real uncontrolled variable). Holding it to the bar: intermittent OOM = still a shipping-blocker
+(CI EL job + bootstrap EL cell can flake). Alpha: hold publish until #586 green. Pre-release selective bootstrap
+queued (held on machine contention).
