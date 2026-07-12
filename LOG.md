@@ -388,3 +388,10 @@ Haskell/Clojure; Scheme registry silently dropped isLazy → #391 thunk-wrap nev
 green: cold scheme→python 4337/0 (real ~10min regen) + run-tests.sh scheme 2730/0. FREEZE STILL ON — #586
 (emacs-lisp→python) not yet green (4 fixes committed but cell still hangs on byte-compile; agent profiling).
 No release until #586 lands green too. Alpha: hold.
+
+2026-07-12T08:1xZ marvin7-staging: ✅ #585 (scheme→python) CI 9/9 GREEN (run 29190828978 completed/success —
+all hosts incl scheme+emacs-lisp). Fully confirmed on main (916c8bc43f). #586 (emacs-lisp→python) STILL the
+sole freeze-blocker: 6 real fixes committed (JSON pairs, curry arity, Map O(1), byte-compile, isLazy, test-JSON
+path); cell8 EL self-host run in progress toward first COMPLETED result (~2hr; slow but bounded — head-bud host,
+slow-but-green acceptable if it terminates). Corrected a premature-kill of cell7 (had actually completed codegen;
+exit-15 was the SIGTERM). FREEZE HOLDS until #586 lands green. Alpha: hold all release steps.
