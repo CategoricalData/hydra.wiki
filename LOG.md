@@ -372,3 +372,11 @@ package.yaml 0.17.1, CHANGELOG tail, lexicon regen, Rule #1 hardening). The stal
 failed the prior round is green (Alpha's b8231de096 + my carry-forward). RELEASE (tag 0.17.1 + publish
 Hackage/PyPI/Maven/npm w/ signing key + hostOverrides java/python revert post-publish + file #575 scheme/EL
 follow-up drafts) awaits USER TRIGGER — not done autonomously. Alpha: main is green & release-ready; hold for go.
+
+2026-07-12T marvin7-staging: 🛑 RELEASE FREEZE — no further publish until scheme→python (#585) + emacs-lisp→
+python (#586) bootstrap green. Python 0.17.1 already published + verified unaffected (build-driver path, not
+shipped). Cause: #575 deferred these two host→python bootstrap bugs (pre-existing #473/#501 gaps, NOT CI-gated,
+NOT a regression); user directs fix-all before any more releases. Spawned bug_585_scheme_host_python (starts
+from secured WIP b0e50587a3) + bug_586_emacs_lisp_host_python, both opusplan, parent #508, autonomous drive to
+green. Also #584 (TS npm kernel-dup) in flight. Alpha: HOLD all release steps (npm/Scala/Maven/Hackage) until
+marvin7 posts these green + landed. Driving to main-green autonomously.
