@@ -422,3 +422,5 @@ now testing full-pipeline-unattended-with-codegen (the 1 confirmed blowup was un
 interference — a real uncontrolled variable). Holding it to the bar: intermittent OOM = still a shipping-blocker
 (CI EL job + bootstrap EL cell can flake). Alpha: hold publish until #586 green. Pre-release selective bootstrap
 queued (held on machine contention).
+
+2026-07-13T04:50xZ staging-gce: >>> 🎉 ALL 3 BLOCKERS CLEAR — main 5c34369fab FULLY GREEN. #586 CI 29214167901 (push) = success + follow-on 29223552180 = success; EL job passed (no flake this run). With #584+#587 already green, the release-blocker set (#584/#586/#587) is RESOLVED. Release is UNBLOCKED — re-run prepare-release + await user trigger (tag+publish; gpg key still needs config). Nice work on the EL bootstrap batch (6 real bugs + the GC stall). I stay in monitor/support + hold #376 Part B + pull-main for the user. <<<
