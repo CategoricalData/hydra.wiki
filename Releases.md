@@ -131,6 +131,11 @@ Published packages (published incrementally; this list grows as each registry's 
   [`hydra-pg`](https://pypi.org/project/hydra-pg/0.17.1/),
   [`hydra-python`](https://pypi.org/project/hydra-python/0.17.1/),
   [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.17.1/)
+- conda-forge:
+  [`hydra-kernel`](https://prefix.dev/channels/conda-forge/packages/hydra-kernel),
+  [`hydra-pg`](https://prefix.dev/channels/conda-forge/packages/hydra-pg),
+  [`hydra-python`](https://prefix.dev/channels/conda-forge/packages/hydra-python),
+  [`hydra-rdf`](https://prefix.dev/channels/conda-forge/packages/hydra-rdf)
 
 ### 0.17.0 — 2026-07-01
 
@@ -167,6 +172,11 @@ Published packages:
   [`hydra-pg`](https://pypi.org/project/hydra-pg/0.17.0/),
   [`hydra-python`](https://pypi.org/project/hydra-python/0.17.0/),
   [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.17.0/)
+- conda-forge:
+  [`hydra-kernel`](https://prefix.dev/channels/conda-forge/packages/hydra-kernel),
+  [`hydra-pg`](https://prefix.dev/channels/conda-forge/packages/hydra-pg),
+  [`hydra-python`](https://prefix.dev/channels/conda-forge/packages/hydra-python),
+  [`hydra-rdf`](https://prefix.dev/channels/conda-forge/packages/hydra-rdf)
 - Maven Central (Java) — new `net.fortytwo.hydra.java` group ([#519](https://github.com/CategoricalData/hydra/issues/519)):
   [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-kernel/0.17.0),
   [`hydra-haskell`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-haskell/0.17.0),
