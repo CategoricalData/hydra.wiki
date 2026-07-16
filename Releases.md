@@ -125,6 +125,19 @@ published set as a first-class package.
 
 Published packages (published incrementally; this list grows as each registry's upload lands):
 
+- Hackage:
+  [`hydra`](https://hackage.haskell.org/package/hydra-0.17.1),
+  [`hydra-kernel`](https://hackage.haskell.org/package/hydra-kernel-0.17.1),
+  [`hydra-build`](https://hackage.haskell.org/package/hydra-build-0.17.1),
+  [`hydra-haskell`](https://hackage.haskell.org/package/hydra-haskell-0.17.1),
+  [`hydra-jvm`](https://hackage.haskell.org/package/hydra-jvm-0.17.1),
+  [`hydra-java`](https://hackage.haskell.org/package/hydra-java-0.17.1),
+  [`hydra-python`](https://hackage.haskell.org/package/hydra-python-0.17.1),
+  [`hydra-scala`](https://hackage.haskell.org/package/hydra-scala-0.17.1),
+  [`hydra-lisp`](https://hackage.haskell.org/package/hydra-lisp-0.17.1),
+  [`hydra-typescript`](https://hackage.haskell.org/package/hydra-typescript-0.17.1),
+  [`hydra-rdf`](https://hackage.haskell.org/package/hydra-rdf-0.17.1),
+  [`hydra-pg`](https://hackage.haskell.org/package/hydra-pg-0.17.1)
 - PyPI:
   [`hydra-kernel`](https://pypi.org/project/hydra-kernel/0.17.1/),
   [`hydra-build`](https://pypi.org/project/hydra-build/0.17.1/),
