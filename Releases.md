@@ -114,7 +114,7 @@ work.
 
 ## 0.17
 
-### 0.17.1 — 2026-07-12
+### 0.17.1 — 2026-07-16
 
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.17.1).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0171---2026-07-12).
