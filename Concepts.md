@@ -286,36 +286,15 @@ propagate.
 
 #### Type classes
 
-A *type class* in Hydra is a name attached to a type variable as a propagated
-tag. The tags carry no behavior on their own; they exist so the kernel can
-emit the marker types and interfaces that target languages like Haskell
-(`Eq`/`Ord`) and Java (`Comparable`) require for equality and comparison.
+A *type class* in Hydra is a named constraint attached to a type variable as a propagated tag.
+The tag carries no runtime evidence; the kernel ships three built-in classes — `equality`, `numeric`,
+and `ordering` — and inference discovers their constraints from usage (for example, a `Map` key
+implies `ordering`, and `add` implies `numeric`).
+The Haskell host emits the constraint in signatures (e.g. `Ord t0 =>`), while hosts without a native
+type-class mechanism recover the behavior by dispatching structurally on the runtime value.
 
-The kernel ships two built-in classes — `hydra.classes.equality` and
-`hydra.classes.ordering` — each defined as a `TypeClass`-valued binding in
-the `hydra.classes` term module. The `TypeClass` record itself (in
-`hydra.typing`) is just a wrapper around a human-readable description.
-Constraints on a type variable are stored as a set of bare local class
-names (e.g. `"ordering"`) in `TypeVariableConstraints.classes`.
-
-#### Typeclass constraint inference
-
-Hydra implements limited typeclass inference for `equality` and `ordering`
-constraints (corresponding to `Eq` and `Ord` in Haskell, `Comparable` in Java).
-Rather than requiring manual annotations,
-the inference engine automatically discovers constraints from usage:
-
-- **Map keys**: Using a type variable as a `Map` key generates an `ordering` constraint
-- **Set elements**: Using a type variable as a `Set` element generates an `ordering` constraint
-- **Constraint propagation**: When type variables are unified, constraints transfer to the resulting type
-
-For example, a function like `topologicalSort :: [Pair t t] -> TopSortResult t`
-automatically infers `ordering t` because the implementation uses `Map t` internally.
-
-Constraints are tracked in the `InferenceContext` and propagated through substitution in
-[Hydra/Sources/Kernel/Terms/Unification.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Terms/Unification.hs).
-The Haskell code generator emits these constraints in function signatures (e.g., `Ord t0 =>`),
-while other target languages handle them appropriately (Java uses `Comparable<T>` bounds).
+For the full treatment — the built-in classes, the inference interface, and how constrained
+primitives and user code map into each target language — see [[Type-classes]].
 
 ## Computation
 
