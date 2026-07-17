@@ -69,6 +69,7 @@ Current package registries used by Hydra:
   see [#491](https://github.com/CategoricalData/hydra/issues/491)
 - **npm (TypeScript)** (since 0.17):
   [`hydra-kernel`](https://www.npmjs.com/package/hydra-kernel),
+  [`hydra-build`](https://www.npmjs.com/package/hydra-build),
   [`hydra-pg`](https://www.npmjs.com/package/hydra-pg),
   [`hydra-rdf`](https://www.npmjs.com/package/hydra-rdf),
   [`hydra-typescript`](https://www.npmjs.com/package/hydra-typescript);
@@ -173,6 +174,12 @@ Published packages (published incrementally; this list grows as each registry's 
   [`hydra-pg`](https://prefix.dev/channels/conda-forge/packages/hydra-pg),
   [`hydra-python`](https://prefix.dev/channels/conda-forge/packages/hydra-python),
   [`hydra-rdf`](https://prefix.dev/channels/conda-forge/packages/hydra-rdf)
+- npm (TypeScript):
+  [`hydra-kernel`](https://www.npmjs.com/package/hydra-kernel/v/0.17.1),
+  [`hydra-build`](https://www.npmjs.com/package/hydra-build/v/0.17.1),
+  [`hydra-rdf`](https://www.npmjs.com/package/hydra-rdf/v/0.17.1),
+  [`hydra-pg`](https://www.npmjs.com/package/hydra-pg/v/0.17.1),
+  [`hydra-typescript`](https://www.npmjs.com/package/hydra-typescript/v/0.17.1)
 
 ### 0.17.0 — 2026-07-01
 
