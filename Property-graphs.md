@@ -155,6 +155,9 @@ including vertex/edge patterns, projections, and binary/unary expressions.
 
 ## Validation
 
+For the general validation framework this section relies on (the check/finding/verdict model,
+`ValidationProfile`, and the full cross-package constraint catalog), see [[Validation]].
+
 The validation module in
 [Validate/Pg.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Sources/Validate/Pg.hs)
 provides functions for validating property graphs against schemas.

@@ -69,12 +69,14 @@ Current package registries used by Hydra:
   see [#491](https://github.com/CategoricalData/hydra/issues/491)
 - **npm (TypeScript)** (since 0.17):
   [`hydra-kernel`](https://www.npmjs.com/package/hydra-kernel),
+  [`hydra-build`](https://www.npmjs.com/package/hydra-build),
   [`hydra-pg`](https://www.npmjs.com/package/hydra-pg),
   [`hydra-rdf`](https://www.npmjs.com/package/hydra-rdf),
   [`hydra-typescript`](https://www.npmjs.com/package/hydra-typescript);
   see [#492](https://github.com/CategoricalData/hydra/issues/492)
 - **PyPI (Python)**:
   [`hydra-kernel`](https://pypi.org/project/hydra-kernel/),
+  [`hydra-build`](https://pypi.org/project/hydra-build/),
   [`hydra-pg`](https://pypi.org/project/hydra-pg/),
   [`hydra-python`](https://pypi.org/project/hydra-python/),
   [`hydra-rdf`](https://pypi.org/project/hydra-rdf/)
@@ -112,6 +114,73 @@ work.
 
 ## 0.17
 
+### 0.17.1 — 2026-07-16
+
+[GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.17.1).
+[CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0171---2026-07-12).
+
+Maintenance release on top of 0.17.0: package-validation framework (undeclared-dependency and
+field/type-name checks), host→Python bootstrap fixes across Scala and the Lisp dialects, and
+packaging cleanups. `hydra-build` — the build/packaging model promoted into Hydra — joins the
+published set as a first-class package.
+
+Published packages (published incrementally; this list grows as each registry's upload lands):
+
+- Hackage:
+  [`hydra`](https://hackage.haskell.org/package/hydra-0.17.1),
+  [`hydra-kernel`](https://hackage.haskell.org/package/hydra-kernel-0.17.1),
+  [`hydra-build`](https://hackage.haskell.org/package/hydra-build-0.17.1),
+  [`hydra-haskell`](https://hackage.haskell.org/package/hydra-haskell-0.17.1),
+  [`hydra-jvm`](https://hackage.haskell.org/package/hydra-jvm-0.17.1),
+  [`hydra-java`](https://hackage.haskell.org/package/hydra-java-0.17.1),
+  [`hydra-python`](https://hackage.haskell.org/package/hydra-python-0.17.1),
+  [`hydra-scala`](https://hackage.haskell.org/package/hydra-scala-0.17.1),
+  [`hydra-lisp`](https://hackage.haskell.org/package/hydra-lisp-0.17.1),
+  [`hydra-typescript`](https://hackage.haskell.org/package/hydra-typescript-0.17.1),
+  [`hydra-rdf`](https://hackage.haskell.org/package/hydra-rdf-0.17.1),
+  [`hydra-pg`](https://hackage.haskell.org/package/hydra-pg-0.17.1)
+- Maven Central (Scala, group `net.fortytwo.hydra.scala`, Scala 3 `_3` artifacts):
+  [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-kernel_3/0.17.1),
+  [`hydra-build`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-build_3/0.17.1),
+  [`hydra-haskell`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-haskell_3/0.17.1),
+  [`hydra-jvm`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-jvm_3/0.17.1),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-java_3/0.17.1),
+  [`hydra-python`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-python_3/0.17.1),
+  [`hydra-scala`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-scala_3/0.17.1),
+  [`hydra-lisp`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-lisp_3/0.17.1),
+  [`hydra-typescript`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-typescript_3/0.17.1),
+  [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-rdf_3/0.17.1),
+  [`hydra-pg`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-pg_3/0.17.1)
+- Maven Central (Java, group `net.fortytwo.hydra.java`):
+  [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-kernel/0.17.1),
+  [`hydra-build`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-build/0.17.1),
+  [`hydra-haskell`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-haskell/0.17.1),
+  [`hydra-jvm`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-jvm/0.17.1),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-java/0.17.1),
+  [`hydra-python`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-python/0.17.1),
+  [`hydra-scala`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-scala/0.17.1),
+  [`hydra-lisp`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-lisp/0.17.1),
+  [`hydra-typescript`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-typescript/0.17.1),
+  [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-rdf/0.17.1),
+  [`hydra-pg`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-pg/0.17.1)
+- PyPI:
+  [`hydra-kernel`](https://pypi.org/project/hydra-kernel/0.17.1/),
+  [`hydra-build`](https://pypi.org/project/hydra-build/0.17.1/),
+  [`hydra-pg`](https://pypi.org/project/hydra-pg/0.17.1/),
+  [`hydra-python`](https://pypi.org/project/hydra-python/0.17.1/),
+  [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.17.1/)
+- conda-forge:
+  [`hydra-kernel`](https://prefix.dev/channels/conda-forge/packages/hydra-kernel),
+  [`hydra-pg`](https://prefix.dev/channels/conda-forge/packages/hydra-pg),
+  [`hydra-python`](https://prefix.dev/channels/conda-forge/packages/hydra-python),
+  [`hydra-rdf`](https://prefix.dev/channels/conda-forge/packages/hydra-rdf)
+- npm (TypeScript):
+  [`hydra-kernel`](https://www.npmjs.com/package/hydra-kernel/v/0.17.1),
+  [`hydra-build`](https://www.npmjs.com/package/hydra-build/v/0.17.1),
+  [`hydra-rdf`](https://www.npmjs.com/package/hydra-rdf/v/0.17.1),
+  [`hydra-pg`](https://www.npmjs.com/package/hydra-pg/v/0.17.1),
+  [`hydra-typescript`](https://www.npmjs.com/package/hydra-typescript/v/0.17.1)
+
 ### 0.17.0 — 2026-07-01
 
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.17.0).
@@ -147,6 +216,11 @@ Published packages:
   [`hydra-pg`](https://pypi.org/project/hydra-pg/0.17.0/),
   [`hydra-python`](https://pypi.org/project/hydra-python/0.17.0/),
   [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.17.0/)
+- conda-forge:
+  [`hydra-kernel`](https://prefix.dev/channels/conda-forge/packages/hydra-kernel),
+  [`hydra-pg`](https://prefix.dev/channels/conda-forge/packages/hydra-pg),
+  [`hydra-python`](https://prefix.dev/channels/conda-forge/packages/hydra-python),
+  [`hydra-rdf`](https://prefix.dev/channels/conda-forge/packages/hydra-rdf)
 - Maven Central (Java) — new `net.fortytwo.hydra.java` group ([#519](https://github.com/CategoricalData/hydra/issues/519)):
   [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-kernel/0.17.0),
   [`hydra-haskell`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-haskell/0.17.0),

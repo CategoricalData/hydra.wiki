@@ -81,18 +81,18 @@ result against any explicit type information present in the source.
 
 ## Class constraints
 
-A type class in Hydra is a constraint attached to a type variable that
-propagates through inference: most commonly `equality` (the type supports
-structural equality) or `ordering` (the type supports comparison). When
-inference encounters an operation that requires one of these, it accumulates
-the constraint on the relevant type variable in `Graph.classConstraints`.
-Constraints are resolved at use sites where the type variable is instantiated
-to a concrete type; if no satisfying instance exists, inference reports an
-error.
+A type class in Hydra is a constraint attached to a type variable that propagates through inference:
+`equality`, `numeric`, or `ordering`.
+When inference encounters an operation that requires one of these, it accumulates the constraint on
+the relevant type variable in `Graph.classConstraints`, propagates it through substitution, and
+generalizes it into the type scheme.
+Constraints are discharged at use sites where the type variable is instantiated to a concrete type.
 
-This is a lightweight implementation of the type-class machinery and not the
-full dictionary-passing translation found in Haskell — Hydra's constraints are
-informational guards rather than runtime evidence.
+This is a lightweight implementation of the type-class machinery, not the full dictionary-passing
+translation found in Haskell — the constraint carries no runtime evidence, and each host recovers the
+required behavior by dispatching structurally on the runtime value.
+For the full account, including how constrained code maps into hosts without native type classes,
+see [[Type-classes]].
 
 ## Annotated terms
 

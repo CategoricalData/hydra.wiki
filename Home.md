@@ -13,6 +13,7 @@ Welcome to the Hydra wiki!
 - **[[Design rationale|Design]]** - Why Hydra is the way it is: settled design decisions and their reasoning
 - **[[Packaging]]** - The packaging model: packages, modules, definitions, and entity metadata
 - **[[Inference]]** - Type inference and checking: HM together with elaboration to System F
+- **[[Type classes|Type-classes]]** - The built-in classes (`equality`, `numeric`, `ordering`) and how constrained code maps to hosts without native type classes
 - **[[Effects]]** - The `effect<t>` type constructor, effect libraries (`hydra.lib.files`, `hydra.lib.system`), and effectful testing
 - **[DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide.md)** -
   Comprehensive guide to Hydra's domain-specific languages
@@ -35,6 +36,8 @@ Welcome to the Hydra wiki!
 
 - [Hydra-Kernel](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-kernel) -
   Language-independent kernel types, terms, and DSL sources
+- [Hydra-Build](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-build) -
+  Hydra's build system, promoted into Hydra
 - [Hydra-Haskell](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-haskell) -
   Haskell coder (DSL sources + generated Haskell coder output)
 - [Hydra-Java](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-java) -
@@ -43,6 +46,8 @@ Welcome to the Hydra wiki!
   Python coder DSL sources (authored in Python)
 - [Hydra-Scala](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-scala) -
   Scala coder DSL sources + sbt build
+- [Hydra-JVM](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-jvm) -
+  Common JVM support shared by hydra-java, hydra-scala, and hydra-clojure
 - [Hydra-Lisp](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-lisp) -
   Lisp coder DSL sources (Clojure, Scheme, Common Lisp, Emacs Lisp)
 - [Hydra-Ext](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-ext) -

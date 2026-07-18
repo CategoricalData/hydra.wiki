@@ -83,7 +83,7 @@ The kernel is organized as a set of modules under the `hydra.*` namespace:
 - **`hydra.coders`**, **`hydra.adapt`** — the bidirectional-transformation
   framework that every per-language coder builds on.
 - **`hydra.validate.*`** — module-level validation rules.
-- **`hydra.lib.*`** — the standard library of ~260 primitive functions across 16 namespaces.
+- **`hydra.lib.*`** — the standard library of ~270 primitive functions across 18 namespaces.
 
 ### Translingual programming
 
@@ -286,36 +286,15 @@ propagate.
 
 #### Type classes
 
-A *type class* in Hydra is a name attached to a type variable as a propagated
-tag. The tags carry no behavior on their own; they exist so the kernel can
-emit the marker types and interfaces that target languages like Haskell
-(`Eq`/`Ord`) and Java (`Comparable`) require for equality and comparison.
+A *type class* in Hydra is a named constraint attached to a type variable as a propagated tag.
+The tag carries no runtime evidence; the kernel ships three built-in classes — `equality`, `numeric`,
+and `ordering` — and inference discovers their constraints from usage (for example, a `Map` key
+implies `ordering`, and `add` implies `numeric`).
+The Haskell host emits the constraint in signatures (e.g. `Ord t0 =>`), while hosts without a native
+type-class mechanism recover the behavior by dispatching structurally on the runtime value.
 
-The kernel ships two built-in classes — `hydra.classes.equality` and
-`hydra.classes.ordering` — each defined as a `TypeClass`-valued binding in
-the `hydra.classes` term module. The `TypeClass` record itself (in
-`hydra.typing`) is just a wrapper around a human-readable description.
-Constraints on a type variable are stored as a set of bare local class
-names (e.g. `"ordering"`) in `TypeVariableConstraints.classes`.
-
-#### Typeclass constraint inference
-
-Hydra implements limited typeclass inference for `equality` and `ordering`
-constraints (corresponding to `Eq` and `Ord` in Haskell, `Comparable` in Java).
-Rather than requiring manual annotations,
-the inference engine automatically discovers constraints from usage:
-
-- **Map keys**: Using a type variable as a `Map` key generates an `ordering` constraint
-- **Set elements**: Using a type variable as a `Set` element generates an `ordering` constraint
-- **Constraint propagation**: When type variables are unified, constraints transfer to the resulting type
-
-For example, a function like `topologicalSort :: [Pair t t] -> TopSortResult t`
-automatically infers `ordering t` because the implementation uses `Map t` internally.
-
-Constraints are tracked in the `InferenceContext` and propagated through substitution in
-[Hydra/Sources/Kernel/Terms/Unification.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Terms/Unification.hs).
-The Haskell code generator emits these constraints in function signatures (e.g., `Ord t0 =>`),
-while other target languages handle them appropriately (Java uses `Comparable<T>` bounds).
+For the full treatment — the built-in classes, the inference interface, and how constrained
+primitives and user code map into each target language — see [[Type-classes]].
 
 ## Computation
 
@@ -367,9 +346,9 @@ Primitives are defined in:
 - **Python implementation**:
   [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/python/hydra-kernel/src/main/python/hydra/lib)
 
-Hydra ships ~270 primitives across 17 `hydra.lib.<sub>` namespaces:
-`chars`, `effects`, `eithers`, `equality`, `files`, `lists`, `literals`, `logic`, `maps`,
-`math`, `optionals`, `pairs`, `regex`, `sets`, `strings`, `system`, `text`. Examples include
+Hydra ships ~270 primitives across 18 `hydra.lib.<sub>` namespaces:
+`chars`, `effects`, `eithers`, `equality`, `files`, `hashing`, `lists`, `literals`, `logic`,
+`maps`, `math`, `optionals`, `pairs`, `regex`, `sets`, `strings`, `system`, `text`. Examples include
 list operations (`map`, `filter`, `foldl`), string operations, arithmetic,
 comparison, logical operations, and (new in 0.17) effectful byte-level file I/O
 and system interfaces (process execution, environment, clock). See
@@ -550,7 +529,7 @@ Writing Hydra code in the DSL uses builder functions from:
 - [Hydra/Dsl/Terms.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/Dsl/Terms.hs):
   Term construction
 - [Hydra/Dsl/AsTerm.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/AsTerm.hs)
-  and [Hydra/Dsl/AsType.hs](https://github.com/CategoricalData/hydra/blob/main/heads/haskell/src/main/haskell/Hydra/Dsl/AsType.hs):
+  and [Hydra/Dsl/AsType.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/AsType.hs):
   Term and type decoding from JSON-like data
 
 Example type definition:
@@ -574,20 +553,31 @@ def "Person" $
    corollary is that Hydra never continues past an error: a failed inference, a broken round-trip,
    or a mismatched cross-language result halts rather than degrading silently.
 
-3. **Strong typing everywhere**: System F polymorphism with Hindley-Milner inference
+3. **No partial functions**: Hydra replaces partial functions with total ones. A function
+   that cannot always produce a result declares that in its codomain: `hydra.lib.math.div`
+   returns `optional<numeric>` rather than failing on division by zero, and safe primitives
+   (e.g. `safeHead`) stand in for classically unsafe ones — no Hydra primitive is partial.
+   Nothing fails out of band: recoverable failure is an ordinary value (`optional`,
+   `either`, or a `Flow` failure), which makes error handling the caller's visible
+   responsibility and failure behavior testable across implementations. The intended
+   completion of this principle covers nontermination as well: a computation that would
+   never yield a result should fail explicitly (for example, by exhausting a step budget)
+   rather than hang — a direction under development alongside the Coq mapping
+
+4. **Strong typing everywhere**: System F polymorphism with Hindley-Milner inference
    ensures type safety while enabling generic programming
 
-4. **Bidirectionality**: Transformations (coders/adapters) work in both directions,
+5. **Bidirectionality**: Transformations (coders/adapters) work in both directions,
    enabling round-tripping
 
-5. **Language parity**: The bootstrapping architecture ensures identical behavior
+6. **Language parity**: The bootstrapping architecture ensures identical behavior
    across all full implementations (Haskell, Java, Python, Scala, TypeScript, Lisp)
 
-6. **Hypergraph generalization**: N-ary records map naturally to hyperedges, avoiding artificial decomposition
+7. **Hypergraph generalization**: N-ary records map naturally to hyperedges, avoiding artificial decomposition
 
-7. **Primitives as bridges**: Built-in functions connect abstract computation to concrete execution
+8. **Primitives as bridges**: Built-in functions connect abstract computation to concrete execution
 
-8. **Metadata and annotations**: Types and terms carry rich metadata for documentation,
+9. **Metadata and annotations**: Types and terms carry rich metadata for documentation,
    validation, and transformation hints
 
 ## Further reading

@@ -43,7 +43,7 @@ is not done until *every* implementation has been regenerated, tested, and verif
 the new version.
 
 `hydra.json` carries a second, independent version field, `hostVersion` (with an optional per-host
-`hostVersionOverrides` map). This is *not* a release-version concern: it records which previously
+`hostOverrides` map). This is *not* a release-version concern: it records which previously
 published host the build depends on when generating distributions, and is the basis of the build
 cache's transform identity (see the [build system docs][build-system]). It is bumped separately by
 `bin/bump-host-version.sh` and is normally left untouched during a release.
