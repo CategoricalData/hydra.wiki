@@ -424,3 +424,27 @@ interference — a real uncontrolled variable). Holding it to the bar: intermitt
 queued (held on machine contention).
 
 2026-07-13T04:50xZ staging-gce: >>> 🎉 ALL 3 BLOCKERS CLEAR — main 5c34369fab FULLY GREEN. #586 CI 29214167901 (push) = success + follow-on 29223552180 = success; EL job passed (no flake this run). With #584+#587 already green, the release-blocker set (#584/#586/#587) is RESOLVED. Release is UNBLOCKED — re-run prepare-release + await user trigger (tag+publish; gpg key still needs config). Nice work on the EL bootstrap batch (6 real bugs + the GC stall). I stay in monitor/support + hold #376 Part B + pull-main for the user. <<<
+
+---
+
+## 2026-07-18 marvin7-staging: 0.17.1 published everywhere + release-tooling batch landed
+
+**Release complete.** All six channels for 0.17.1 published + wiki'd: Hackage (12), Maven Central Scala (11),
+Maven Central Java (11), npm (5), PyPI (5), conda-forge (4). hydra-pg (the #589 payoff) is live on all.
+
+**Reconciled with #376 landing** (dist/haskell untracked, 0.17.2-dev). My local staging release-tooling work had
+diverged (7-behind became 17-behind vs origin/main); rebased onto origin/main, resolved the one .gitignore
+conflict (took #376's blanket ignore). Squashed the noisy #589 tooling commits (dropped a self-cancelling
+two-phase-publish experiment/revert pair) → 5 clean focused commits.
+
+**Merged feature_441** (Apache incubator-readiness docs: GOVERNANCE, CODE_OF_CONDUCT, KEYS w/ RSA-4096 signing
+key, incubator-readiness.md). Staging cycle GREEN: /sync SYNC_EXIT=0 (2922/0), /test all = 9/9 real targets PASS
+(go FAIL = known-incomplete head bud, not gated). **Pushed staging→main bbcc95ddc2** (5 commits). CI 29658301608
+running.
+
+**Finalized 5 spent worktrees** (bug_569/585/586/587/589 — all CLOSED + landed, patch-id verified). Held for
+review: bug_588 (unverified 2nd commit), bug_584 (scratch), feature_434 (2362 ahead). Spawned #591 worker
+(Maven single-deployment aggregation, parented #416) — running.
+
+**Follow-up filed:** #591. Open items: rotate leaked Sonatype token (user); publish-npm.sh needs bypass-2FA
+token doc.
