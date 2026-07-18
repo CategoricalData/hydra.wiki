@@ -173,6 +173,9 @@ getEnvironment         : effect<map<EnvironmentVariable, string>>
 getEnvironmentVariable : EnvironmentVariable -> effect<optional<string>>
 getTime                : effect<Timespec>
 getWorkingDirectory    : effect<either<SystemError, FilePath>>
+readStdin              : effect<either<SystemError, binary>>
+writeStderr            : binary -> effect<either<SystemError, unit>>
+writeStdout            : binary -> effect<either<SystemError, unit>>
 ```
 
 `execute` runs a program directly (no shell), capturing stdout and stderr as `binary`
@@ -181,8 +184,15 @@ directory and replacement environment. Like `hydra.lib.files`, it uses a small
 POSIX-based vocabulary (`hydra.system`, `hydra.error.system`) so signatures stay
 self-describing.
 
-Other effectful libraries may cover console I/O, streams, randomness,
-networking, databases, or application-specific host capabilities.
+`readStdin`, `writeStdout`, and `writeStderr` give a Hydra program its own standard
+streams — distinct from `execute`, which captures a *child* process's streams. They
+work in raw `binary` (POSIX file descriptors 0/1/2), so a program that produces or
+consumes text decodes/encodes explicitly with `hydra.lib.text`. This closes the gap
+that otherwise left a Hydra program mute: any orchestrator, CLI tool, or progress
+reporter needs to read stdin and write stdout/stderr directly.
+
+Other effectful libraries may cover randomness, networking, databases, or
+application-specific host capabilities.
 
 ### Supporting types: `hydra.file`, `hydra.system`, and `hydra.time`
 
