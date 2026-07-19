@@ -458,3 +458,7 @@ fully landed + green on main. FF'd staging past #376 follow-up 70ff693de8.
 Fleet hygiene: killed 4 orphaned tmux sessions; finalized 8 spent worktrees total (bug_569/585/586/587/589
 + bug_scala_host_registry_redirect/bug_scala_host_lisp_ts/bug_java_host_lisp_ts — all CLOSED+landed).
 Did NOT mass-rebase parked/live-session worktrees (owners' call).
+
+## 2026-07-19 marvin7-staging: #599 landed (scheme self-host def-module fix)
+
+Worker committed fix (retry-tolerant eval, mirrors native-lib precedent) but stalled parked; coordinator reviewed+merged+validated (scheme 2730/0)+pushed staging->main 98cc4eef8f, finalized worktree. CI 29689746697 running. Still shepherding #600 (parked) + #591 (parked).
