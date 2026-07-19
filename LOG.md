@@ -466,3 +466,9 @@ Worker committed fix (retry-tolerant eval, mirrors native-lib precedent) but sta
 ## 2026-07-19 marvin7-staging: #591 LANDED (Maven single-deployment aggregation)
 
 Shepherded #591 to completion: worker built Java nmcp-aggregation (root settings/build.gradle, publishingType=AUTOMATIC) + Scala shared sonatypeBundleDirectory — all packages publish as ONE Central Portal deployment (no per-package delay/manual clicks). Verified empirically via real safely-scoped test uploads; caught+fixed 2 real bugs (nmcp root repos, bundle-dir project-scope). Worker squashed+rebased clean, resolved a publish-sbt.sh conflict vs the #589 Upload-404 warning by merging both. Coordinator reviewed (5 files: 2 generators + 2 publish scripts + doc; no tracked-output change), gates green, pushed staging->main 1b34cfed5f. Resolves #591, worktree finalized. Fleet now 1 worker (task_580).
+
+## 2026-07-19 marvin7-staging: #289 Go recovery CLOSED + FLEET HAZARD (no Go builds on marvin7)
+
+During worktree cleanup, staging deleted old feature_289_go worktree+branch (branch was reset to a common base, masking the Go work — should have checked origin/+reflog first). NO WORK LOST: full Go coder on origin/feature_289_go @ 9264b0d827 (pinned local tag recover-289-go-work) + absorbed into main packages/hydra-go (maintained descendant); old worktree dirty=0. Fresh Fable agent (feature_289_go) verified via old-agent persistent memory: April tip is final coder state (149/151 pkgs compiling), no post-push work, stand down on recovery.
+
+**FLEET RULE: NO Go compilation on marvin7** — x86_64 go (/usr/local/bin/go, Rosetta) caused 3 hardware watchdog resets (wdog,reset_in1) on 2026-03-20. Still x86_64 today. Fable agent installing arm64 toolchain (Josh approved) + arch-assert guardrails + memory watchdog. Block any go build / sync-go.sh until fixed.
