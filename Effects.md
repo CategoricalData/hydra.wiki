@@ -320,10 +320,24 @@ uniformly. See the contributor-facing
 [test suite architecture](https://github.com/CategoricalData/hydra/blob/main/docs/test-suite-architecture.md)
 for how these cases are authored and mapped into each target.
 
+Some effectful primitives cannot be tested this way, because the common runner
+*is* the process whose environment they would manipulate. `exit` would terminate
+the test runner itself; `readStdin` has no deterministic content to assert against,
+since the runner does not control what is attached to its own standard input across
+hosts. These primitives ship with native overlays on every host but carry no
+common-suite test case — a deliberate, documented omission rather than an oversight.
+By contrast, `writeStdout`/`writeStderr` *are* testable (a child harness can capture
+what the primitive writes); their two test cases are only temporarily deferred while
+the published-host cold-clone build catches up to the new primitives (tracked in
+[#602](https://github.com/CategoricalData/hydra/issues/602); the structural fix so
+this deferral is never needed again is
+[#601](https://github.com/CategoricalData/hydra/issues/601)).
+
 ## Open questions
 
-- Which additional effect libraries (console I/O, randomness, networking)
-  should the standard library grow next?
+- Which additional effect libraries (randomness, networking, databases)
+  should the standard library grow next? (Console I/O now exists via the
+  `hydra.lib.system` standard-stream primitives above.)
 - What conventions should hosts use for discovering and running `effect<unit>`
   entry points?
 - Should the effectful-test temporary directory become configurable (it is the
