@@ -567,14 +567,16 @@ def "Person" $
 4. **Strong typing everywhere**: System F polymorphism with Hindley-Milner inference
    ensures type safety while enabling generic programming
 
-5. **All types are inferrable**: Hydra admits no type that could not, in principle, be
-   reconstructed from an untyped term. Polymorphism is therefore prenex only: universal
-   quantifiers live at the level of type schemes (let-bound definitions and schema types),
-   never nested under type constructors or inside record and union field types. This is
-   what keeps Hindley-Milner inference complete and principal; rank-2 types such as
-   forall-typed record fields are rejected by inference, and polymorphic behavior is
-   expressed through top-level polymorphic definitions instead (background on
-   [issue #87](https://github.com/CategoricalData/hydra/issues/87))
+5. **All types are inferrable**: a type annotation is valid exactly when the annotated type
+   could, in principle, have been inferred from an untyped term — annotations may make
+   explicit what inference could discover, never assert what it could not. Polymorphism is
+   therefore prenex only: universal quantifiers live at the level of type schemes (let-bound
+   definitions and schema types), never nested under type constructors or inside field
+   types. A `∀` inside a record field, a `list<∀a.a>`, and every similar configuration lie
+   outside the inferrable fragment alike, and all fail the same way — unification rejects
+   them at first use. This is what keeps Hindley-Milner inference complete and principal;
+   polymorphic behavior is expressed through top-level polymorphic definitions instead
+   (background on [issue #87](https://github.com/CategoricalData/hydra/issues/87))
 
 6. **Bidirectionality**: Transformations (coders/adapters) work in both directions,
    enabling round-tripping
