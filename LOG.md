@@ -448,3 +448,13 @@ review: bug_588 (unverified 2nd commit), bug_584 (scratch), feature_434 (2362 ah
 
 **Follow-up filed:** #591. Open items: rotate leaked Sonatype token (user); publish-npm.sh needs bypass-2FA
 token doc.
+
+## 2026-07-18 marvin7-staging: CI 29658301608 GREEN (10/10) on bbcc95ddc2
+
+Staging cycle complete + validated. CI 10/10 success incl the new #376 Cold-clone Haskell sync job
+(untracked dist/haskell cold-seed proven in CI). Release-tooling (#589) + #441 incubator-readiness docs
+fully landed + green on main. FF'd staging past #376 follow-up 70ff693de8.
+
+Fleet hygiene: killed 4 orphaned tmux sessions; finalized 8 spent worktrees total (bug_569/585/586/587/589
++ bug_scala_host_registry_redirect/bug_scala_host_lisp_ts/bug_java_host_lisp_ts — all CLOSED+landed).
+Did NOT mass-rebase parked/live-session worktrees (owners' call).
