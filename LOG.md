@@ -462,3 +462,7 @@ Did NOT mass-rebase parked/live-session worktrees (owners' call).
 ## 2026-07-19 marvin7-staging: #599 landed (scheme self-host def-module fix)
 
 Worker committed fix (retry-tolerant eval, mirrors native-lib precedent) but stalled parked; coordinator reviewed+merged+validated (scheme 2730/0)+pushed staging->main 98cc4eef8f, finalized worktree. CI 29689746697 running. Still shepherding #600 (parked) + #591 (parked).
+
+## 2026-07-19 marvin7-staging: #591 LANDED (Maven single-deployment aggregation)
+
+Shepherded #591 to completion: worker built Java nmcp-aggregation (root settings/build.gradle, publishingType=AUTOMATIC) + Scala shared sonatypeBundleDirectory — all packages publish as ONE Central Portal deployment (no per-package delay/manual clicks). Verified empirically via real safely-scoped test uploads; caught+fixed 2 real bugs (nmcp root repos, bundle-dir project-scope). Worker squashed+rebased clean, resolved a publish-sbt.sh conflict vs the #589 Upload-404 warning by merging both. Coordinator reviewed (5 files: 2 generators + 2 publish scripts + doc; no tracked-output change), gates green, pushed staging->main 1b34cfed5f. Resolves #591, worktree finalized. Fleet now 1 worker (task_580).
