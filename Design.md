@@ -12,6 +12,35 @@ justification inline.
 
 ---
 
+## Inheriting JSON syntax for printing and parsing conventions
+
+Where a Hydra surface form has a JSON counterpart, Hydra **inherits the JSON syntax** rather than
+defining its own variant, and the corresponding kernel primitives *are* the JSON serializers.
+
+Instances:
+
+- **Strings**: `parseString`/`printString` implement RFC 8259 string syntax exactly — one escape
+  production shared by the JSON wire format, the textual syntax's string literals, and its
+  backtick-quoted names.
+- **Decimal numbers**: `parseDecimal` accepts RFC 8259's `number` grammar; `printDecimal` emits
+  the value-canonical form with ECMAScript `Number::toString` (§6.1.6.1.20) / RFC 8785 (JCS)
+  thresholds and spellings. The JSON coder calls these primitives directly for number
+  input/output.
+- **Floats**: the shortest-round-trip digit rule and the non-finite sentinel spellings
+  (`NaN`, `Infinity`, `-Infinity`, `-0.0`) are shared between the JSON wire format and the
+  textual syntax.
+- **Binary**: base64 (standard alphabet, padded) in both the wire format and textual literals.
+
+Why: JSON is the only other language with built-in hydra-kernel support, so deferring to it means
+one specification and one implementation per convention, with byte-level agreement between the
+wire format and the textual syntax by construction — there is no second normalization layer that
+could drift. Where JSON's grammar is poorer than Hydra's (non-finite floats, distinguishing
+literal precision), Hydra adds the minimum on top (sentinel tokens, `:width` suffixes) without
+altering the inherited part.
+
+Decision ratified 2026-07-19 (#579 textual-syntax finalization and the #417 S5 primitive pins);
+stated normatively in `docs/specification/` (index conventions; instances in `syntax.md` §2).
+
 ## Ordered map keys
 
 Hydra requires the key type of a `map` to be orderable. This is a deliberate design choice, not an
