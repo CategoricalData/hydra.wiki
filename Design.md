@@ -129,6 +129,65 @@ expressivity has not been worth the cost.
 
 ---
 
+## Why Hydra does not support row polymorphism
+
+Hydra deliberately omits row polymorphism —
+row variables, structural record/union types, record extension and restriction,
+and open (polymorphic) variants.
+The decision was made against the implementation as it exists,
+and the full analysis is recorded on
+[issue #328](https://github.com/CategoricalData/hydra/issues/328)
+(decision and analysis in one comment, a deferred escape-hatch specification in the next).
+
+Three grounds, in brief:
+
+1. **Demand.** Every motivating use case —
+   schema migration ([#327](https://github.com/CategoricalData/hydra/issues/327)),
+   property-graph and algebraic-graph mappings, open metadata, partial updates,
+   generic record programming —
+   is served by a mechanism Hydra already has, usually more generally.
+   Chief among them: Hydra's types are first-class data,
+   so row *operations* (extend, restrict, rename, diff, merge)
+   are ordinary total functions over `list<FieldType>`,
+   and generated coercion terms are re-checked by the kernel's own inference.
+   The row variable's job — "copy the rest, whatever it is" —
+   is done by the metaprogram, which always holds the closed field list.
+
+2. **Cost.** Hydra's labeled types are nominal by construction:
+   every record and union term carries a schema name,
+   and structural forms exist only where all nine targets share a universal representation
+   (pairs, eithers, lists).
+   Rows would add new term syntax, rewrite unification (today pure textbook Robinson),
+   extend the elaboration contract past System F,
+   and have no single representable form on nominal targets such as Java, Scala, and Python.
+
+3. **Precedent.** Every language in Hydra's class —
+   nominal, multi-target, inference-centric —
+   declined rows (GHC, ending at the `HasField` constraint after twenty years),
+   retreated (Elm removed field extension/deletion in 0.16, citing zero observed usage),
+   or marginalized them (OCaml).
+   Rows thrive only where the language is structural-first
+   and every target represents records freely (PureScript),
+   or in restricted, evidence-erased form (SML#).
+
+**Sanctioned substitutes:** meta-level row operations over `list<FieldType>`
+with per-instance re-checking
+(the stated foundation for [#327](https://github.com/CategoricalData/hydra/issues/327)'s TypeDiff),
+and — if generic field access ever earns its keep —
+a deferred, fully speced `hasField` constraint
+riding the existing `TypeScheme.constraints` vehicle:
+no row variables, no unification changes, no kind system.
+See the [#328 hatch specification](https://github.com/CategoricalData/hydra/issues/328).
+
+**Scope note:** the decision covers rows over data records and variants.
+Effect typing is a separate question:
+Hydra's `effect` type is currently a single blanket constructor,
+and any future proposal for labeled effect sets
+(where rows are the standard technology, cf. Koka)
+must be evaluated on its own merits.
+
+---
+
 ## Coders bundle encode and decode
 
 A `Coder` in Hydra pairs an encoder (`source → target`) with a decoder
