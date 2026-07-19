@@ -111,21 +111,60 @@ and is mechanical.
 
 ### Granularity: whole terms and types only
 
-Annotations attach only to whole `Term` and `Type` nodes, never to finer-grained
-constructs such as record fields, individual function parameters, or lambda binders.
+Annotations attach only to whole `Term` and `Type` nodes —
+the `annotated` constructors are the *only* place annotations occur in the grammar.
+No other construct (record fields, union variants, lambda binders, let bindings,
+type parameters) carries an annotation slot.
 To annotate one of those, wrap the enclosing term or type in an `annotated` node.
 
-This is a deliberate trade of expressivity for simplicity.
-Per-field or per-binder annotations would mean either adding an annotation slot to
-many sub-constructs (enlarging the grammar and forcing every traversal and every host
-to thread metadata through them) or introducing additional `annotated`-style variants
-at each level — both of which undercut the "small grammar / easy traversal of the
-unannotated core" benefits above.
-The single whole-node annotation point keeps the model uniform and the kernel small,
-at the cost of not being able to attach metadata *directly* to a field or binder.
-In practice the enclosing-node granularity has been sufficient, so the extra
-expressivity has not been worth the cost.
-(See [#215](https://github.com/CategoricalData/hydra/issues/215), closed as wontfix.)
+The question of whether to relax this — adding optional annotation fields to
+`Lambda`, `Field`, `Binding`, and friends — was examined in depth on
+[issue #215](https://github.com/CategoricalData/hydra/issues/215)
+and decided against, on three grounds:
+
+1. **Demand.** A census of every annotation actually written across all Hydra
+   packages found that finer-grained annotation is used for exactly one thing:
+   documentation — field descriptions (by convention, wrapping the field's *type*)
+   and definition descriptions (wrapping the definition's term).
+   The use cases that per-construct slots would uniquely enable —
+   metadata on a specific lambda binder or inner let binding that survives
+   into generated code — had zero consumers.
+
+2. **Cost.** Because the affected constructs are records, adding even optional
+   slots is a breaking change at every positional construction site
+   (on the order of 140 sites across the kernel, before counting generated hosts),
+   touches each of the kernel's structural-recursion spines,
+   and adds dead weight to every future induction over `Term`/`Type`
+   in proof assistants ([#326](https://github.com/CategoricalData/hydra/issues/326)).
+
+3. **The second channel.** The deepest objection:
+   Hydra's whole annotation discipline — inference transparency
+   (infer the body, re-attach the annotation), the `deannotate` /
+   strip helpers, and every traversal that "peels through" metadata —
+   is built around the single `annotated` constructor.
+   Annotation slots on other constructs would constitute a second metadata channel
+   invisible to all of that machinery: strip functions would not strip it,
+   transparency rules would not cover it,
+   and every consumer would have to know about both channels.
+
+The positive half of the decision is a relocation:
+*documentation* metadata belongs at the **definition layer**, not on type and term
+expressions at all.
+The packaging model's `EntityMetadata` (descriptions, comments, cross-references,
+lifecycle) attaches to packages, modules, and definitions,
+keyed by exactly the names that authors write and code generators emit —
+the same resolution Javadoc reaches with `@param` living in the method's
+doc block rather than on an AST parameter node.
+Annotations remain the vehicle for what they are good at:
+domain-specific, application-defined metadata riding a type or term expression
+(field-name preservation hints, wire-format keys, type hints).
+
+For the historical arc, see the original
+[decision against core annotation slots](https://github.com/CategoricalData/hydra/issues/215#issuecomment-4795447907)
+("a significant complexity add and a further departure from System F")
+and the [reframing comment](https://github.com/CategoricalData/hydra/issues/215#issuecomment-4804499849)
+that redirected the underlying need toward definition-layer metadata,
+which the issue continues to track.
 
 ---
 
