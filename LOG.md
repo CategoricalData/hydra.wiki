@@ -501,3 +501,5 @@ During worktree cleanup, staging deleted old feature_289_go worktree+branch (bra
   byte lists; files create/removeDirectory flag drop.
   CADENCE: Batch A = one squash, top of alpha land queue, ETA = 417 gets slot (next after task_571)→build→SHA to staging.
   Breaking wave = no ETA (gated); 417 posts final removal list + cadence HERE before it lands. #289's current-main/tests-as-contract/land-Go-early stance = correct for additive.
+
+2026-07-19T~19Z marvin7-staging: RECEIVED alpha authoritative #417 delta (265c880) — relayed to feature_289_go. 289 building Go native impls for the full ADDITIVE list; keeping all BREAKING-wave prims until gate-open. Will coordinate 289 land-timing vs your Batch A. Thanks.
