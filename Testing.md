@@ -3,10 +3,10 @@
 Hydra maintains a comprehensive test suite to ensure correctness and parity
 across all language implementations.
 Testing is organized into two categories:
-the **common test suite** (shared across all implementations) and **language-specific tests**.
+the **hydra-kernel test suite** (shared across all implementations) and **language-specific tests**.
 
-The common test suite (`hydra.test.testSuite`) is designed to run identically in each Hydra implementation.
-**Passing all test cases in the common test suite is the criterion for a true Hydra implementation**,
+The hydra-kernel test suite (`hydra.test.testSuite`) is designed to run identically in each Hydra implementation.
+**Passing all test cases in the hydra-kernel test suite is the criterion for a true Hydra implementation**,
 ensuring that all implementations behave identically
 and can interoperate in heterogeneous environments.
 
@@ -30,9 +30,9 @@ and can interoperate in heterogeneous environments.
   How tests are code-generated
 - [Concepts](Concepts#computation) - Error handling, primitives, and evaluation
 
-## Common test suite
+## Hydra-kernel test suite
 
-The common test suite is part of Hydra's "test kernel" and is written in the Hydra DSL at
+The hydra-kernel test suite is part of Hydra's "test kernel" and is written in the Hydra DSL at
 [Hydra/Sources/Test](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test).
 Like the rest of Hydra's kernel,
 these test definitions are code-generated into Haskell, Java, Python, Scala, TypeScript, and the Lisp dialects
@@ -40,7 +40,7 @@ using Hydra's own coders.
 
 ### Kernel tests vs generation tests
 
-Hydra's Common Test Suite gives rise to two kinds of tests: **kernel tests** and **generation tests**.
+Hydra's hydra-kernel test suite gives rise to two kinds of tests: **kernel tests** and **generation tests**.
 Both are derived from the same suite of test cases (defined in `Hydra/Sources/Test/`),
 but they are instantiated differently to test different modes of operation:
 
@@ -60,7 +60,7 @@ In other words, kernel tests exercise Hydra-as-interpreter, while generation tes
 | Aspect | Kernel Tests | Generation Tests |
 |--------|--------------|------------------|
 | Purpose | Test the Hydra runtime | Test code generation |
-| Source | Common test suite DSL | Common test suite DSL |
+| Source | Hydra-kernel test suite DSL | Hydra-kernel test suite DSL |
 | Instantiation | Generated test harness runs against kernel | Generated target-language code is compiled and executed |
 | Regeneration | `bin/sync.sh` (or per-language `bin/sync-<lang>.sh`) emits both kernel-test and generation-test artifacts to `dist/<lang>/hydra-kernel/src/test/` |
 
@@ -69,7 +69,7 @@ but serve complementary purposes in ensuring Hydra's correctness across both mod
 
 ### Test categories
 
-The common test suite currently includes:
+The hydra-kernel test suite currently includes:
 
 #### 1. **Primitive function tests**
 
@@ -130,7 +130,7 @@ Tests for Hydra's type inference system
 
 ### Test case types
 
-The common test suite supports multiple test case types:
+The hydra-kernel test suite supports multiple test case types:
 
 1. **Evaluation tests**: Verify that a term reduces to an expected result
 2. **Case conversion tests**: Verify string case convention transformations
@@ -205,7 +205,7 @@ Each language has a test runner that executes the generated test suite:
 
 ### Guaranteeing parity
 
-The common test suite ensures that all Hydra implementations behave identically:
+The hydra-kernel test suite ensures that all Hydra implementations behave identically:
 
 1. **Same test definitions**: All implementations run exactly the same tests (generated from one source)
 2. **Same primitive functions**: Each language implements the same set of primitives with identical behavior
@@ -351,7 +351,7 @@ cd heads/python
 pytest
 ```
 
-**Run only the common test suite** (kernel tests):
+**Run only the hydra-kernel test suite** (kernel tests):
 ```bash
 pytest src/test/python/test_suite_runner.py
 ```
@@ -407,7 +407,7 @@ dist/python/hydra-kernel/
 
 ## Language-specific tests
 
-In addition to the common test suite, each implementation has language-specific tests:
+In addition to the hydra-kernel test suite, each implementation has language-specific tests:
 
 ### Haskell-specific tests
 
@@ -444,7 +444,7 @@ Run with: `pytest` in the `packages/hydra-python/` directory
 
 ## Adding new tests
 
-### To the common test suite
+### To the hydra-kernel test suite
 
 1. **Create test definitions** in `packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/`
    - Add to existing test groups or create new ones
@@ -488,7 +488,7 @@ Add tests directly to the language-specific test directory using that language's
 
 ## Current coverage
 
-The common test suite currently provides:
+The hydra-kernel test suite currently provides:
 - ✅ **List primitives**: ~30 functions with multiple test cases each
 - ✅ **String primitives**: ~13 functions including Unicode handling
 - ✅ **Case conversion**: All major case conventions

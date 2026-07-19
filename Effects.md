@@ -26,7 +26,7 @@ That duplicates effort and forces us to trust, without a guarantee, that each ho
 identically — antithetical to Hydra's core objective of writing logic once and propagating it to every
 target with equivalent semantics.
 Effects extend that guarantee to I/O: the logic is written once in Hydra, each host supplies native
-implementations of the effectful primitives, and the common test suite validates that they agree.
+implementations of the effectful primitives, and the hydra-kernel test suite validates that they agree.
 
 ### Why effects must be explicit
 
@@ -304,7 +304,7 @@ effect-level failure channel.
 
 ## Testing effectful operations
 
-Hydra's common test suite can exercise effectful operations, not just pure ones.
+Hydra's hydra-kernel test suite can exercise effectful operations, not just pure ones.
 Alongside the usual string-comparison test case, there is an *effectful* test case
 whose `actual` is an `effect<string>` term: the test runner in each host executes
 the effect (performing real host interactions such as file I/O) and compares the

@@ -13,7 +13,7 @@ so that compatibility of different Hydra artifacts can be understood
 on the basis of their version numbers alone, regardless of the implementation language.
 However, this makes it very important to maintain a unified and consistent release process.
 
-As of mid-2026, eight complete Hydra hosts pass the common test suite: Hydra-Haskell, Hydra-Java,
+As of mid-2026, eight complete Hydra hosts pass the hydra-kernel test suite: Hydra-Haskell, Hydra-Java,
 Hydra-Python, Hydra-Scala, Hydra-Clojure, Hydra-Common Lisp, Hydra-Scheme, and Hydra-Emacs Lisp.
 The four Lisp dialects share a single coder and serializer. Hydra-TypeScript graduated to a full
 head under [#126](https://github.com/CategoricalData/hydra/issues/126); Hydra-Go remains a head bud

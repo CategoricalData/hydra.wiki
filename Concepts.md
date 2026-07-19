@@ -469,7 +469,7 @@ Hydra uses a **self-hosting** or **bootstrapping** architecture:
 This ensures:
 - **Parity**: All implementations share the same core logic
 - **Maintainability**: Update one source, regenerate all implementations
-- **Consistency**: The common test suite (also code-generated) verifies identical behavior
+- **Consistency**: The hydra-kernel test suite (also code-generated) verifies identical behavior
 
 ### Directory organization
 
@@ -481,7 +481,7 @@ The codebase follows a clear separation:
 - [Hydra/Sources/Kernel/Terms](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Terms):
   Term operations (inference, reduction, rewriting)
 - [Hydra/Sources/Test](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test):
-  Common test suite
+  Hydra-kernel test suite
 
 **Extended sources** (DSL-based, code-generated):
 - [Hydra/Sources (hydra-pg)](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-pg/src/main/haskell/Hydra/Sources):
@@ -548,7 +548,7 @@ def "Person" $
 
 2. **Formal rigor as a north star**: Hydra aims at correctness that is *demonstrable*, not merely
    assumed — behavior that can be reasoned about and, ultimately, mechanically proven. The strongly
-   typed System F core and the common test suite are steps toward that aim, and a mapping into Coq
+   typed System F core and the hydra-kernel test suite are steps toward that aim, and a mapping into Coq
    is under active development as the intended foundation for actual correctness proofs. A direct
    corollary is that Hydra never continues past an error: a failed inference, a broken round-trip,
    or a mismatched cross-language result halts rather than degrading silently.
@@ -594,7 +594,7 @@ def "Person" $
 ## Further reading
 
 - [Graphs, logic, and lambda calculus](https://bit.ly/lg-kgc2024): KGC 2024 presentation on the LambdaGraph data model
-- [[Testing]]: Common test suite architecture
+- [[Testing]]: Hydra-kernel test suite architecture
 - [[Property graphs]]: Property graph mappings and annotations
 - [[Developers]]: Source code organization and development guide
 - [Main README](https://github.com/CategoricalData/hydra): Project overview and use cases

@@ -30,7 +30,7 @@ Welcome to the Hydra wiki!
 - **[[Release-policy]]** - Release meaning, versioning scheme, and where Hydra is published
 - **[[Releases]]** - Published package registries and historical release index
 - **[[Security]]** - Security posture, dependency surface, vulnerability reporting, and provenance
-- **[[Testing]]** - Common test suite and language-specific testing
+- **[[Testing]]** - Hydra-kernel test suite and language-specific testing
 
 ## Package documentation
 

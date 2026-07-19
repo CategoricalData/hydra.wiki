@@ -158,7 +158,7 @@ Generated code should be regenerated whenever DSL sources change. See the specif
 Generated tests follow the same pattern as generated main code:
 
 - **`dist/<lang>/hydra-kernel/src/test/`** - Generated test code
-  - Common test suite ensuring parity across implementations
+  - Hydra-kernel test suite ensuring parity across implementations
   - Generated from the same test specifications
   - Validates that all language implementations behave identically
 
@@ -307,5 +307,5 @@ See [Hydra-Python README](https://github.com/CategoricalData/hydra/blob/main/pac
 
 - [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md) -
   Detailed implementation guide including the bootstrap process
-- [Testing](Testing) - Common test suite and language-specific testing
+- [Testing](Testing) - Hydra-kernel test suite and language-specific testing
 - [Concepts](Concepts) - Core concepts and design principles

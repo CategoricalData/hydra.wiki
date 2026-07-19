@@ -26,7 +26,7 @@ See [Contributors](https://github.com/CategoricalData/hydra/graphs/contributors)
 
 ## Testing and benchmarking
 
-- **[[Testing]]** -- common test suite, test runners, test categories
+- **[[Testing]]** -- hydra-kernel test suite, test runners, test categories
 - **[[Benchmarking]]** -- cross-implementation performance measurement
 
 ## Releases

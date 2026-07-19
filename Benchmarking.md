@@ -1,7 +1,7 @@
 # Benchmarking in Hydra
 
 Hydra's benchmarking infrastructure measures and compares performance across language implementations
-by running identical [kernel tests](Testing#common-test-suite) in each.
+by running identical [kernel tests](Testing#hydra-kernel-test-suite) in each.
 Currently benchmarking supports Haskell, Java, Python, and all four Lisp dialects (Clojure, Common Lisp, Emacs Lisp, Scheme), with Scala support planned. It can:
 
 - **Track performance over time**: Detect regressions and measure improvements across commits
@@ -70,7 +70,7 @@ python3 bin/benchmark-dashboard.py --dir benchmark/runs
 **Kernel tests** are the benchmark target.
 They form a tree of `TestGroup`/`TestCase` values exercising type inference,
 type checking, term reduction, and other Hydra runtime logic.
-These are defined in the [common test suite](Testing#common-test-suite)
+These are defined in the [hydra-kernel test suite](Testing#hydra-kernel-test-suite)
 and code-generated into all three languages.
 Haskell is the source of truth; its test groups define the rows in the dashboard.
 
@@ -344,7 +344,7 @@ Each benchmark file follows this schema:
 ```
 
 The `path` field is the cross-language join key,
-derived from the `TestGroup.name` values in the [common test suite](Testing#common-test-suite).
+derived from the `TestGroup.name` values in the [hydra-kernel test suite](Testing#hydra-kernel-test-suite).
 
 ## The benchmark script
 
