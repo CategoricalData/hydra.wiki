@@ -22,9 +22,10 @@ Instances:
 - **Strings**: `parseString`/`printString` implement RFC 8259 string syntax exactly — one escape
   production shared by the JSON wire format, the textual syntax's string literals, and its
   backtick-quoted names.
-- **Decimal numbers**: `parseDecimal` accepts RFC 8259's `number` grammar; `printDecimal` emits
-  the value-canonical form with ECMAScript `Number::toString` (§6.1.6.1.20) / RFC 8785 (JCS)
-  thresholds and spellings. The JSON coder calls these primitives directly for number
+- **Decimal numbers**: `parseDecimal` accepts RFC 8259's `number` grammar (scale-preserving:
+  `1.10` and `1.1` are distinct values); `printDecimal` is representation-faithful, laying out
+  the preserved coefficient digits with ECMAScript `Number::toString` (§6.1.6.1.20) / RFC 8785
+  (JCS) thresholds and spellings. The JSON coder calls these primitives directly for number
   input/output.
 - **Floats**: the shortest-round-trip digit rule and the non-finite sentinel spellings
   (`NaN`, `Infinity`, `-Infinity`, `-0.0`) are shared between the JSON wire format and the
