@@ -557,8 +557,8 @@ def "Person" $
    that cannot always produce a result declares that in its codomain: `hydra.lib.math.div`
    returns `optional<numeric>` rather than failing on division by zero, and safe primitives
    (e.g. `safeHead`) stand in for classically unsafe ones — no Hydra primitive is partial.
-   Nothing fails out of band: recoverable failure is an ordinary value (`optional`,
-   `either`, or a `Flow` failure), which makes error handling the caller's visible
+   Nothing fails out of band: recoverable failure is an ordinary value (`optional` or
+   `either`), which makes error handling the caller's visible
    responsibility and failure behavior testable across implementations. The intended
    completion of this principle covers nontermination as well: a computation that would
    never yield a result should fail explicitly (for example, by exhausting a step budget)

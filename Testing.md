@@ -28,7 +28,7 @@ and can interoperate in heterogeneous environments.
   Detailed architecture of the test kernel and module structure
 - [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md#the-bootstrap-process) -
   How tests are code-generated
-- [Concepts](Concepts#computation) - Understanding Flow and primitives
+- [Concepts](Concepts#computation) - Error handling, primitives, and evaluation
 
 ## Common test suite
 
