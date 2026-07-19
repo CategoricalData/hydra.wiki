@@ -567,18 +567,27 @@ def "Person" $
 4. **Strong typing everywhere**: System F polymorphism with Hindley-Milner inference
    ensures type safety while enabling generic programming
 
-5. **Bidirectionality**: Transformations (coders/adapters) work in both directions,
+5. **All types are inferrable**: Hydra admits no type that could not, in principle, be
+   reconstructed from an untyped term. Polymorphism is therefore prenex only: universal
+   quantifiers live at the level of type schemes (let-bound definitions and schema types),
+   never nested under type constructors or inside record and union field types. This is
+   what keeps Hindley-Milner inference complete and principal; rank-2 types such as
+   forall-typed record fields are rejected by inference, and polymorphic behavior is
+   expressed through top-level polymorphic definitions instead (background on
+   [issue #87](https://github.com/CategoricalData/hydra/issues/87))
+
+6. **Bidirectionality**: Transformations (coders/adapters) work in both directions,
    enabling round-tripping
 
-6. **Language parity**: The bootstrapping architecture ensures identical behavior
+7. **Language parity**: The bootstrapping architecture ensures identical behavior
    across all full implementations (Haskell, Java, Python, Scala, TypeScript, Lisp)
 
-7. **Hypergraph generalization**: N-ary records map naturally to hyperedges, avoiding artificial decomposition
+8. **Hypergraph generalization**: N-ary records map naturally to hyperedges, avoiding artificial decomposition
 
-8. **Primitives as bridges**: Built-in functions connect abstract computation to concrete execution
+9. **Primitives as bridges**: Built-in functions connect abstract computation to concrete execution
 
-9. **Metadata and annotations**: Types and terms carry rich metadata for documentation,
-   validation, and transformation hints
+10. **Metadata and annotations**: Types and terms carry rich metadata for documentation,
+    validation, and transformation hints
 
 ## Further reading
 

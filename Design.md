@@ -188,6 +188,64 @@ must be evaluated on its own merits.
 
 ---
 
+## Why collection types are built in
+
+Hydra's collection types —
+lists, maps, sets, optionals, pairs, eithers, and unit —
+are dedicated structural variants of `Type` and `Term`,
+not applications of type constructors:
+`list<string>` is a `TypeList` node, not an application node `List @ string`.
+This design was reaffirmed in 2026 against the mature implementation,
+and the full investigation —
+a census of every special-casing site, the alternatives considered,
+and the staged path forward —
+is recorded on
+[issue #87](https://github.com/CategoricalData/hydra/issues/87)
+(see the closing comments).
+
+Three grounds, in brief:
+
+1. **The structural form pays its way.**
+   That "being a list type" is a syntactic fact is exactly what lets
+   adapters classify and rewrite unsupported collections per target language
+   (e.g. lowering `optional` values to 0-or-1-element lists),
+   coders map each collection to a native container,
+   and the JSON wire format stay compact.
+   The census found the duplication cost of the special casing modest and concentrated
+   (on the order of 400 lines in inference plus checking, small per-coder encode arms),
+   while the machinery that depends on cheap syntactic classification is a feature,
+   not an accident.
+
+2. **Generalize capability, not representation.**
+   What the structural form cannot express —
+   abstracting over the container itself, as in unifying `m a` with `list<int32>` —
+   is planned to come from a solver-internal spine normal form
+   ([#226](https://github.com/CategoricalData/hydra/issues/226)),
+   in which the built-in constructors behave as nominal constants during unification
+   while the structural variants remain the canonical at-rest representation.
+   This changes no wire format and no generated code;
+   it adds capability inside the type solver only.
+
+3. **Classes as data, not new kernel forms.**
+   Functor/monad-style generality is delivered through instance records
+   ([#581](https://github.com/CategoricalData/hydra/issues/581))
+   whose members are ordinary top-level polymorphic definitions,
+   rather than through new term forms;
+   do-notation was considered and rejected
+   (analysis on [issue #87](https://github.com/CategoricalData/hydra/issues/87)).
+   Relatedly, universally quantified record fields are rejected by design —
+   see the "all types are inferrable" principle on [[Concepts]] —
+   so an "instance" is a bundle of named polymorphic definitions,
+   not a record carrying rank-2 fields.
+
+**Scope note:** monadic *effects* are a separate question from monadic *structure*:
+Hydra's kernel has no effect monad
+(the former `Flow` type was removed in favor of the abstract `effect<>` type constructor
+and the `hydra.lib.effects` primitives — see [[Effects]]),
+and nothing in the collection-type decision constrains future effect typing.
+
+---
+
 ## Coders bundle encode and decode
 
 A `Coder` in Hydra pairs an encoder (`source → target`) with a decoder
