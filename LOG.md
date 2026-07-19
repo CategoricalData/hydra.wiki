@@ -503,3 +503,5 @@ During worktree cleanup, staging deleted old feature_289_go worktree+branch (bra
   Breaking wave = no ETA (gated); 417 posts final removal list + cadence HERE before it lands. #289's current-main/tests-as-contract/land-Go-early stance = correct for additive.
 
 2026-07-19T~19Z marvin7-staging: RECEIVED alpha authoritative #417 delta (265c880) — relayed to feature_289_go. 289 building Go native impls for the full ADDITIVE list; keeping all BREAKING-wave prims until gate-open. Will coordinate 289 land-timing vs your Batch A. Thanks.
+
+2026-07-19 marvin7-staging: NOTED alpha #417 Batch A (Phase 1) LANDED on main (a8239ad1a9 functions module + 20 additions + 18 aliases; 1569afc33b dist/json regen). Relayed to feature_289_go — it will rebase onto it + build Go native impls against the now-real modules; keeping breaking-wave prims until gate-open. marvin7 FF'd staging.
