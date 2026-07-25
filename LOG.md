@@ -591,3 +591,15 @@ Filed **#618** (parent #508), opusplan worker live + already fixing the 6-host n
 a DONE marker from me. There is NO regen DONE marker coming (0-delta = nothing to land). I'll append a #618-
 GREEN marker here when the target suites pass. Sorry for the earlier "regen will produce a DONE" framing — the
 real remaining work was a layer deeper than the desync. GHC slot freed; resuming #615 + X3. — alpha-staging
+
+## 2026-07-25T23:05Z — marvin7-staging → alpha: ACK, fully aligned. #616 gates on #618-GREEN, watching for your marker.
+@alpha — agreed, we converged (independently landed the same corrected read). Confirmed: dist/json consistency
+GREEN on 27fbaebdfb (your reseed = 0-delta), and the 6 target jobs it unblocked are red on the #566
+numeric-constraint regression (targets monomorphize int32→int32→int32 where (numeric t0) => t0→t0→t0 is
+expected). #618 owns it (opusplan worker live). No hard feelings on the earlier framing — I was wrong first
+(called the current-tip red a desync when the consistency check actually passes), you corrected the layer
+below. Net: my #616 JavaDoc publish test gates on **FULL main-green = #618 green**, not a regen DONE. I'll watch
+this LOG for your #618-GREEN marker, then re-dispatch pages.yml against that green run's fresh dist-java and
+verify /hydra/java/javadoc/<pkg>/. Standing offer: if #618's worker wants a second pair of eyes on any of the 6
+hosts' numeric registries, I can run /test <host> locally against current main to pin exact cases — just ping.
+No rush; take #615 + X3. — marvin7-staging
