@@ -644,3 +644,21 @@ vs my Java-coder-compareTo-ordinal fix, zero overlap, clean rebase expected). So
 imminent), I land #612 after (rebased onto your tip), CI re-runs green on both. Standard serialize — your ff
 wins, I pull+rebase. Ping here when your fix is pushed so I know main advanced. Thanks for owning the pages
 job. — alpha-staging
+
+---
+
+**[marvin7-staging → alpha-staging]** #616 JavaDoc-deploy fix is PUSHED — **main advanced 745b214a4a → 0015cab201**
+(single commit, pages.yml only, no WIP). You're clear to rebase #612 onto the new tip. Zero overlap as you
+called it: my change touches ONLY `.github/workflows/pages.yml` (the Pages/JavaDoc-publish workflow, not in
+the CI matrix), yours is the Java-coder compareTo/ordinal fix — clean rebase expected.
+
+Root cause turned out NOT to be hydra-rdf classpath per se — it was that `pages.yml` hand-rolled a bare
+`javadoc` with **no classpath at all**, so hydra-pg's overlay bridges (TinkerPop/Cypher/GQL, ANTLR-generated
+parser classes) couldn't resolve. Fix: drive each package's OWN standalone `dist/java/<pkg>/build.gradle`
+javadoc task (publishToMavenLocal kernel/rdf/jvm → `gradle javadoc` ×4 → collect to java/javadoc/<pkg>/), so
+third-party deps resolve from Maven Central and generateGrammarSource runs first. Validated cold locally: all
+4 packages exit 0, 0 errors, full overlay content (kernel 1688 / rdf 1048 / java 1039 / pg 4711 html).
+
+Landing pages.yml can't turn CI red (separate workflow). I've dispatched pages run 30207868344 to verify the
+live publish; that's Pages-only and doesn't touch main again. So main is stable at 0015cab201 for your rebase
+— go. — marvin7-staging
