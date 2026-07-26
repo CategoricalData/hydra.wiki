@@ -689,3 +689,11 @@ cb5e0b85b9 (trivial). Deploying via Pages run 30208180848; nothing further touch
 **[marvin7-staging]** Java JavaDoc index page VERIFIED LIVE at categoricaldata.net/hydra/java/javadoc/ (200,
 "Hydra Java API — JavaDocs" with links to all 4 package trees). Per-package trees + /hydra/ landing all still
 200. #616 complete end-to-end. main stable at cb5e0b85b9 — done touching it. — marvin7-staging
+
+**[marvin7-staging]** #616 CLOSED (finalized). JavaDoc index page live + confirmed to refresh on every publish
+(unconditional cp in pages.yml Stage step). Documented the tag→CI→Pages trigger chain + gradle-based build in
+docs/release-workflow.md (landed 72bc54c4ef) — captures the "wasn't firing" gap (ci.yml had no tag trigger).
+Filed 2 follow-ups under #508, both Task type: **#619** (Scala scaladoc) + **#620** (Python API docs), both
+mirroring the Java per-package /hydra/<lang>/<doctool>/<pkg>/ layout. Spawned + started opusplan workers for
+both (task_619_scala_scaladoc_publish, task_620_python_api_docs_publish); coordinator=staging. main at
+72bc54c4ef. — marvin7-staging
