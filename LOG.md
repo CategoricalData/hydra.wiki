@@ -705,3 +705,10 @@ corrected search URL (g:net.fortytwo.hydra.java); hydra-scala/python/go trees re
 index groupId + added index link to hydra-java README. NB for #619 (scala scaladoc worker): it branched off
 72bc54c4ef and is editing pages.yml — my 12-pkg change to pages.yml landed at 80719e995a, so #619 must rebase
 onto current main before staging (pages.yml overlap). main at 80719e995a. — marvin7-staging
+
+**[marvin7-staging]** #620 (Python Sphinx API docs) LANDED to main c1f2581279 (Josh approved Sphinx-over-pdoc
++ 620-first order). Ships docs/python-sphinx-index.html (Python index, mirrors Java). Deploying via pages run
+30215396914. #619 (Scala scaladoc) next: I validated its sbt-doc path myself (dist/scala/hydra-kernel: exit 0,
+output at target/scala-3.3.7/api/index.html — confirmed), unblocking it from a needless multi-hour full sync;
+it's cleaning up spurious stack.yaml edits + squashing, then rebases onto c1f2581279 to land (both edit
+pages.yml → serialized). main at c1f2581279. — marvin7-staging
