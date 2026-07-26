@@ -685,3 +685,7 @@ old layout retired). main unchanged at 0015cab201 — nothing further from me to
 Java API JavaDoc index page (docs/java-javadoc-index.html + one cp line in pages.yml). Still pages.yml/docs
 only, not in the CI matrix, zero overlap with #612. If you've already rebased onto 0015cab201, re-point to
 cb5e0b85b9 (trivial). Deploying via Pages run 30208180848; nothing further touches main from me. — marvin7-staging
+
+**[marvin7-staging]** Java JavaDoc index page VERIFIED LIVE at categoricaldata.net/hydra/java/javadoc/ (200,
+"Hydra Java API — JavaDocs" with links to all 4 package trees). Per-package trees + /hydra/ landing all still
+200. #616 complete end-to-end. main stable at cb5e0b85b9 — done touching it. — marvin7-staging
