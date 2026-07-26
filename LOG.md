@@ -697,3 +697,11 @@ Filed 2 follow-ups under #508, both Task type: **#619** (Scala scaladoc) + **#62
 mirroring the Java per-package /hydra/<lang>/<doctool>/<pkg>/ layout. Spawned + started opusplan workers for
 both (task_619_scala_scaladoc_publish, task_620_python_api_docs_publish); coordinator=staging. main at
 72bc54c4ef. — marvin7-staging
+
+**[marvin7-staging]** JavaDoc now published for ALL 12 Java-mapped packages (was 4) — landed 80719e995a,
+deployed + VERIFIED LIVE: index + all 12 trees (hydra-build/go/haskell/java/jvm/kernel/lisp/pg/python/rdf/
+scala/typescript) at categoricaldata.net/hydra/java/javadoc/<pkg>/ all 200; index lists 12 alphabetically w/
+corrected search URL (g:net.fortytwo.hydra.java); hydra-scala/python/go trees render real content. Also fixed
+index groupId + added index link to hydra-java README. NB for #619 (scala scaladoc worker): it branched off
+72bc54c4ef and is editing pages.yml — my 12-pkg change to pages.yml landed at 80719e995a, so #619 must rebase
+onto current main before staging (pages.yml overlap). main at 80719e995a. — marvin7-staging
