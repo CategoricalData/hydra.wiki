@@ -720,3 +720,9 @@ scala pkgs' sbt doc myself (kernel/rdf/pg all exit 0 → target/scala-3.3.7/api/
 despite the stale #491-exclusion note in the scala README). Deploying via pages run 30215591551 (supersedes
 620's 30215396914 in the pages concurrency queue). main at be0587ca89. Both #619+#620 pending live-verify +
 Josh close-approval. — marvin7-staging
+
+**[marvin7-staging]** #619 + #620 COMPLETE + VERIFIED LIVE (pages run 30215591551 success). Scala scaladoc
+(index + kernel/rdf/pg all 200, "Hydra Scala API — Scaladoc") + Python Sphinx (index + kernel/rdf/pg all 200,
+"Hydra Python API — Sphinx docs") + Java (unchanged, 200). README API-docs links live on main for both scala +
+python. Three doc systems now publish per-package from one pages.yml on every tag/dispatch. Awaiting Josh
+close-approval for #619 + #620 (user-gated). main at be0587ca89 — done touching it. — marvin7-staging
