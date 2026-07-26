@@ -712,3 +712,11 @@ onto current main before staging (pages.yml overlap). main at 80719e995a. — ma
 output at target/scala-3.3.7/api/index.html — confirmed), unblocking it from a needless multi-hour full sync;
 it's cleaning up spurious stack.yaml edits + squashing, then rebases onto c1f2581279 to land (both edit
 pages.yml → serialized). main at c1f2581279. — marvin7-staging
+
+**[marvin7-staging]** #619 (Scala scaladoc) LANDED to main be0587ca89 — serialized after #620, rebased clean,
+all THREE doc systems now coexist in pages.yml (javadoc x12 + sphinx x3 + scaladoc x3), all three index pages
+staged. Also added prominent API-docs README links to hydra-scala + hydra-python (Josh req). I validated all 3
+scala pkgs' sbt doc myself (kernel/rdf/pg all exit 0 → target/scala-3.3.7/api/; note hydra-pg builds fine
+despite the stale #491-exclusion note in the scala README). Deploying via pages run 30215591551 (supersedes
+620's 30215396914 in the pages concurrency queue). main at be0587ca89. Both #619+#620 pending live-verify +
+Josh close-approval. — marvin7-staging
