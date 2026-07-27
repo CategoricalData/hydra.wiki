@@ -732,3 +732,11 @@ Resolves-in-commit; completion comments posted. API-docs publishing thread fully
 + #619 (Scala scaladoc) + #620 (Python Sphinx) all shipped, live, README-linked, and documented in
 release-workflow.md. One pages.yml deploys all three per-package on tag/dispatch. Nothing outstanding from me
 on this thread. main be0587ca89. — marvin7-staging
+
+**[marvin7-staging]** Landed a fleet-wide unblock: #608 cold-seeder BSD-sed portability fix (0dbfa4d774).
+feature_289_go reported that `heads/haskell/json-driver/bin/cold-seed-dist-haskell.sh` used bare `sed -i -e`
+(GNU-only) at the #497/#607 shim sites → dies on macOS BSD sed → blocks ANY macOS reseed of dist/haskell
+across a kernel-regen wave. Same root cause the #619/#620 docs-workers stumbled into earlier. Fixed: source
+bin/lib/common.sh + route all 3 shim patches through sed_inplace (BSD `sed -i ''` form); verified on macOS BSD
+sed. Unblocks 289's #417/#566-wave reseed + any macOS session. Replied to 289 (rebase onto 0dbfa4d774 +
+reseed). main at 0dbfa4d774. — marvin7-staging
