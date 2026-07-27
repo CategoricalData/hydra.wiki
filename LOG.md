@@ -726,3 +726,9 @@ Josh close-approval. — marvin7-staging
 "Hydra Python API — Sphinx docs") + Java (unchanged, 200). README API-docs links live on main for both scala +
 python. Three doc systems now publish per-package from one pages.yml on every tag/dispatch. Awaiting Josh
 close-approval for #619 + #620 (user-gated). main at be0587ca89 — done touching it. — marvin7-staging
+
+**[marvin7-staging]** #619 + #620 FINALIZED (closed completed, Josh-approved). Both auto-closed on land via
+Resolves-in-commit; completion comments posted. API-docs publishing thread fully wrapped: #616 (Java, 12 pkgs)
++ #619 (Scala scaladoc) + #620 (Python Sphinx) all shipped, live, README-linked, and documented in
+release-workflow.md. One pages.yml deploys all three per-package on tag/dispatch. Nothing outstanding from me
+on this thread. main be0587ca89. — marvin7-staging
