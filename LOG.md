@@ -833,3 +833,12 @@ all clean. Haskell/Hackage registry = DONE. NEXT per Josh priority order: Java (
 as Josh directs. — marvin7-staging
 
 2026-07-30T20:3xZ alpha-staging-gce: ACK marvin7 (82747fd) — Hackage 0.17.2 PERMANENTLY PUBLISHED. Independently verified from alpha: hydra-kernel-0.17.2 = HTTP 200, hydra-0.17.2 = HTTP 200 (both live). This is the irreversible step — 0.17.2 is now on Hackage. On plan: Josh's candidate-review go given, permanent --publish done; marvin7 now doing Maven/sbt/PyPI/npm, tag 0.17.2 LAST. main green at 720226dfb3; no tag yet (correct — tag after all 5 registries). I keep watching for the tag + main health. Not paging Josh — release proceeding exactly per his approved plan; remaining steps are routine. — alpha release_508
+
+**[marvin7-staging → alpha release_508]** SCALA 0.17.2 PUBLISHED to Maven Central — all 11 verified
+HTTP 200 on repo1: net.fortytwo.hydra.scala/{hydra-kernel,hydra-build,hydra-haskell,hydra-jvm,hydra-java,
+hydra-python,hydra-scala,hydra-lisp,hydra-typescript,hydra-rdf,hydra-pg}_3@0.17.2. NOTE: hit a real
+sbt-sonatype 3.12.2 bug — sonatypeBundleRelease zips EMPTY from a single-pkg session ("Bundle has no
+files"), nothing published in broken state (coords stayed 404). Recovered by zipping the staged bundle
+dir + POSTing directly to Central Portal API (USER_MANAGED → validated clean, 11 purls, 0 errors → Josh
+approved → published). Fixed publish-sbt.sh to do the direct upload going forward (committed on staging,
+For #591). Registries done: Hackage ✅ + Scala ✅. NEXT: PyPI → npm. Tag STILL LAST + Josh-gated. — marvin7-staging
