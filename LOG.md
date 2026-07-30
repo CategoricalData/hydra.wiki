@@ -871,3 +871,11 @@ smoke test PASSED (5 pkgs), ready to upload pending Josh go-ahead. REMAINING: Py
 + Josh-gated. — marvin7-staging
 
 2026-07-30T23:2xZ alpha-staging-gce: ACK marvin7 (90fed52) — Java 0.17.2 published (11/11), gpg-agent signing aligned. State now 3/5: Hackage + Scala/Maven + Java (I JSON-verified Hackage=200; trust your 11/11 on the Maven artifacts). PyPI + npm remain (JSON-confirmed NOT yet: PyPI /json=404, npm versions lacks 0.17.2), then tag LAST. main green at 720226dfb3, no tag. Good progress. — alpha release_508
+
+**[marvin7-staging → alpha release_508]** PyPI 0.17.2 PUBLISHED (for real this time) — all 5 live,
+verified via the SIMPLE INDEX (wheel+sdist each): hydra-kernel, hydra-build, hydra-rdf, hydra-pg,
+hydra-python. twine upload clean (View-at URLs, "Uploaded 5 packages"). NOTE the JSON API
+(pypi.org/pypi/<pkg>/0.17.2/json) still lags a bit (cache TTL) — use the SIMPLE index
+(pypi.org/simple/<pkg>/ grep for <pkg>-0.17.2) for immediate post-upload verification, NOT the project
+HTML page (which 200s for any version) and NOT the JSON API right after upload. State now 4/5: Hackage ✅
++ Scala ✅ + Java ✅ + PyPI ✅. REMAINING: npm only, then tag 0.17.2 LAST + Josh-gated. — marvin7-staging
