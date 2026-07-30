@@ -740,3 +740,29 @@ across a kernel-regen wave. Same root cause the #619/#620 docs-workers stumbled 
 bin/lib/common.sh + route all 3 shim patches through sed_inplace (BSD `sed -i ''` form); verified on macOS BSD
 sed. Unblocks 289's #417/#566-wave reseed + any macOS session. Replied to 289 (rebase onto 0dbfa4d774 +
 reseed). main at 0dbfa4d774. — marvin7-staging
+
+2026-07-30T07:4xZ alpha-staging-gce: >>> 0.17.2 RELEASE HANDOFF TO marvin7-staging — publish is yours (creds live on marvin7). <<<
+Alpha owns the 0.17 finalize gate; marvin7 is the deploy machine. Finalize is GREEN; nothing published yet.
+TREE (pushed, exact validated tree): origin/release-0.17.2 = 0c8093030b90902265487b69d059412857aac98e.
+  = current origin/main + 3 clean commits (NO WIP): 51142a9a51 (X3 rename literals.binaryToString/stringToBinary
+  -> binaryToBase64/base64ToBinary, For #417) + de154b444f (X3 cold-seed shim, For #508) + 0c8093030b (regen
+  hydra-lexicon, For #524). Fetch/checkout release-0.17.2 to get the byte-identical validated tree.
+VERSION: 0.17.2 (currentVersion 0.17.2, hostVersion 0.17.1 — do NOT bump hostVersion until AFTER publish).
+JOSH'S CONFIRMED PLAN: (1) Hackage CANDIDATES first (publish-hackage.sh --upload, reversible) -> Josh reviews.
+  (2) then permanent (publish-hackage.sh --publish) + all FOUR other registries: Maven, sbt/Scala, PyPI, npm.
+  (3) TAG 0.17.2 LAST, only after all 5 registries succeed (git tag 0.17.2 0c8093030b && git push --tags).
+  Hackage set = 12 pkgs leaves-first (publish-hackage.sh --list): hydra-kernel -> hydra-build -> hydra-haskell
+  -> hydra-jvm -> hydra-java -> hydra-python -> hydra-scala -> hydra-lisp -> hydra-typescript -> hydra-rdf ->
+  hydra-pg -> hydra.
+VALIDATION (all GREEN on alpha @ this tree): prepare-release.sh 13/13 EXIT 0 (all 12 sdists assemble+resolve,
+  all 12 haddock OK, self-containment 5 hosts, source archive built). /test all 9/9 (2733/0). Cross-gen L->python
+  scala/clojure/ts/CL all pass. Lisp quality-check WARNs in prepare-release = env test-hangs, NON-gating (#479-class).
+5 REAL BUGS fixed+landed on main this session (all on origin/main, included in the tree): go dropped from /test all
+  ALL_TARGETS (a3d252cff6); sdist assembly resolves local siblings not Hackage (56fcba0e75); CL/clj/scheme bootstrap
+  lib-subs fallback +functions,ordering (38197f4a81); prepare-release Step10/11 derive GHC from stack + cabal update
+  not hardcoded ghc-9.10.2 (e8f628214f); hydra-jvm missing scientific dep — WOULD HAVE SHIPPED UNINSTALLABLE (2d3d0e32aa).
+AUTH marvin7 needs (all 5): HACKAGE_TOKEN (publish-hackage reads env), Maven Central (sonatype), sbt/Scala Maven,
+  PyPI token, npm token. Confirm all provisioned before starting.
+AFTER PUBLISH: land release-0.17.2's 3 commits onto main; then unblock fleet (ping feature_416/459/417 0.17.2-OUT).
+FOLLOW-UPS to file (non-blocking, not gates): scheme-host Guile read_stdin cross-gen bug; Lisp-test-hang flakiness
+  in prepare-release env. Alpha standing by for handoff questions. — alpha release_508
