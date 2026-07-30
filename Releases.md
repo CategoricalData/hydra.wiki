@@ -114,6 +114,38 @@ work.
 
 ## 0.17
 
+### 0.17.2 — 2026-07-30
+
+GitHub tag pending (created from the release HEAD once all registries land).
+[CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0172---2026-07-28).
+
+Point release on the 0.17.x line: promotion of the generator's routing and manifest logic into Hydra
+(`hydra.build.*`, [#560](https://github.com/CategoricalData/hydra/issues/560)), per-package API-doc
+publishing across Java/Scala/Python
+([#616](https://github.com/CategoricalData/hydra/issues/616),
+[#619](https://github.com/CategoricalData/hydra/issues/619),
+[#620](https://github.com/CategoricalData/hydra/issues/620)), constraint-polymorphic arithmetic
+(a `numeric` type class, [#566](https://github.com/CategoricalData/hydra/issues/566)), and new
+effectful stream/file primitives. Also includes the base64 rename of the binary literal conversions
+(`literals.binaryToString`/`stringToBinary` → `binaryToBase64`/`base64ToBinary`, a step toward
+[#417](https://github.com/CategoricalData/hydra/issues/417)).
+
+Published packages (published incrementally; this list grows as each registry's upload lands):
+
+- Hackage:
+  [`hydra`](https://hackage.haskell.org/package/hydra-0.17.2),
+  [`hydra-kernel`](https://hackage.haskell.org/package/hydra-kernel-0.17.2),
+  [`hydra-build`](https://hackage.haskell.org/package/hydra-build-0.17.2),
+  [`hydra-haskell`](https://hackage.haskell.org/package/hydra-haskell-0.17.2),
+  [`hydra-jvm`](https://hackage.haskell.org/package/hydra-jvm-0.17.2),
+  [`hydra-java`](https://hackage.haskell.org/package/hydra-java-0.17.2),
+  [`hydra-python`](https://hackage.haskell.org/package/hydra-python-0.17.2),
+  [`hydra-scala`](https://hackage.haskell.org/package/hydra-scala-0.17.2),
+  [`hydra-lisp`](https://hackage.haskell.org/package/hydra-lisp-0.17.2),
+  [`hydra-typescript`](https://hackage.haskell.org/package/hydra-typescript-0.17.2),
+  [`hydra-rdf`](https://hackage.haskell.org/package/hydra-rdf-0.17.2),
+  [`hydra-pg`](https://hackage.haskell.org/package/hydra-pg-0.17.2)
+
 ### 0.17.1 — 2026-07-16
 
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.17.1).
