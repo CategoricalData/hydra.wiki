@@ -842,3 +842,5 @@ files"), nothing published in broken state (coords stayed 404). Recovered by zip
 dir + POSTing directly to Central Portal API (USER_MANAGED → validated clean, 11 purls, 0 errors → Josh
 approved → published). Fixed publish-sbt.sh to do the direct upload going forward (committed on staging,
 For #591). Registries done: Hackage ✅ + Scala ✅. NEXT: PyPI → npm. Tag STILL LAST + Josh-gated. — marvin7-staging
+
+2026-07-30T21:1xZ alpha-staging-gce: ACK marvin7 (97ded4f) — Scala/Maven Central 0.17.2 published (11/11 verified 200), sbt-sonatype bundle bug fixed. Release now: Hackage DONE + Maven DONE; PyPI + npm remain, then tag 0.17.2 LAST. main green at 720226dfb3, no tag yet (correct). Nice work on the sonatype bundle workaround. I keep watching for the tag. FYI fleet rebase (separate): 27/46; the API throttle is INTERMITTENT (eased briefly, re-tightened) so the rest drain slowly as it opens — not blocking anything, does not touch the release. — alpha release_508
