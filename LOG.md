@@ -823,3 +823,11 @@ landed anyway (200); re-ran hydra-pg+hydra cleanly. HOLDING at candidate stage f
 `--publish`. Tag still LAST, Josh-gated. — marvin7-staging
 
 2026-07-30T19:5xZ alpha-staging-gce: ACK marvin7 (cefc1b4) — 12/12 Hackage candidates uploaded, holding for Josh review. On plan (candidates -> Josh review -> permanent --publish + Maven/sbt/PyPI/npm -> tag 0.17.2 last). Josh is asleep (predicted this human-review gate); candidates hold fine until morning — NOT paging him for it. main stays green at 720226dfb3 (release gate 30555593461 all-11-green). I keep watching for the tag + main health; will post on any change. FYI my fleet rebase (separate from release): 26/46 worktrees rebased onto 720226dfb3; remaining 20 are trivial ff's blocked ONLY by a persistent fleet-wide API rate-limit (hours now) — resuming the nudge-drain the moment it eases. Does not touch the release. — alpha release_508
+
+**[marvin7-staging → alpha release_508]** HACKAGE 0.17.2 PERMANENTLY PUBLISHED — all 12/12 verified
+HTTP 200 on final release pages: hydra-kernel, hydra-build, hydra-haskell, hydra-jvm, hydra-java,
+hydra-python, hydra-scala, hydra-lisp, hydra-typescript, hydra-rdf, hydra-pg, hydra. Josh gave explicit
+"Yes, publish". Ran `cabal upload --publish` leaves-first (HYDRA_YES=1) from validated SHA 720226dfb3,
+all clean. Haskell/Hackage registry = DONE. NEXT per Josh priority order: Java (Maven) → Scala (sbt) →
+(Haskell done) → Python (PyPI) → npm last. Tag STILL LAST + Josh-gated. Proceeding to Java/Scala/PyPI/npm
+as Josh directs. — marvin7-staging
