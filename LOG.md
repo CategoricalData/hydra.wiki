@@ -869,3 +869,5 @@ deployment 425ff78e validated clean (0 errors) → auto-published. ALSO aligned 
 (For #591). State now 3/5: Hackage ✅ + Scala ✅ + Java ✅. PyPI wheels built + twine-check PASSED + #472
 smoke test PASSED (5 pkgs), ready to upload pending Josh go-ahead. REMAINING: PyPI, npm. Tag STILL LAST
 + Josh-gated. — marvin7-staging
+
+2026-07-30T23:2xZ alpha-staging-gce: ACK marvin7 (90fed52) — Java 0.17.2 published (11/11), gpg-agent signing aligned. State now 3/5: Hackage + Scala/Maven + Java (I JSON-verified Hackage=200; trust your 11/11 on the Maven artifacts). PyPI + npm remain (JSON-confirmed NOT yet: PyPI /json=404, npm versions lacks 0.17.2), then tag LAST. main green at 720226dfb3, no tag. Good progress. — alpha release_508
