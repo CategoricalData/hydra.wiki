@@ -25,9 +25,10 @@ the binding's local name is the marker stored on constrained type variables.
 | `numeric` | Instances support arithmetic (addition, subtraction, multiplication, negation). |
 | `ordering` | Instances support a total ordering (and equality). |
 
-A constraint on a type variable is stored as a set of bare class names — for example `"numeric"` —
-in `TypeVariableConstraints.classes`.
-So a primitive like `add` carries the scheme `numeric a => a -> a -> a`, and `equality.compare`
+A constraint on a type variable is stored in `TypeVariableConstraints.classes`, a
+`list<TypeClassConstraint>` where each `TypeClassConstraint` is a `simple` variant naming
+one class — for example a `simple` constraint naming `"numeric"`.
+So a primitive like `add` carries the scheme `numeric a => a -> a -> a`, and `ordering.compare`
 carries `ordering a => a -> a -> comparison`.
 
 **User-defined type classes are not currently supported.**
@@ -76,7 +77,7 @@ They do so with one uniform pattern, and the crucial point is that **no dictiona
 
 The reason a dictionary is unnecessary is that Hydra's numeric types are a closed set and the runtime
 value always carries enough type information to recover the operation.
-This is the same mechanism the hosts already use for `equality.compare`, which every host implements
+This is the same mechanism the hosts already use for `ordering.compare`, which every host implements
 by inspecting the runtime value, never by consulting a class.
 
 ### Two call contracts
@@ -119,7 +120,7 @@ the generated-code contract trivial: a generated `math.add(x, y)` is just `x + y
 numeric `x`, so no generic-apply machinery is needed.
 
 Each arithmetic primitive is written in one dual-mode function that serves both contracts, exactly as
-`equality.compare` does:
+`ordering.compare` does:
 
 ```python
 def add(x, y):
@@ -138,8 +139,9 @@ Haskell and Java hosts; `bigint` keeps full precision.
 ### The other hosts
 
 Scala, TypeScript, and the Lisp dialects follow the same shape: a class constraint on the type
-scheme plus structural runtime dispatch, with `equality.compare` as the model already present in each.
-Their `numeric` support lands as those hosts are ported.
+scheme plus structural runtime dispatch, with `ordering.compare` as the model already present in each.
+Scala (`NumericDispatch.scala` / `math.scala`) and TypeScript (`math.ts`) already implement `numeric`
+via structural dispatch; the remaining hosts' `numeric` support lands as they are ported.
 
 ## See also
 

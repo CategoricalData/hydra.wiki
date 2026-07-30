@@ -103,16 +103,16 @@ others before any change lands.
 
 ### Tier 2 — Complete heads, not yet production-grade
 
-Complete, self-hosting heads (all non-ignored hydra-kernel tests pass), but **far less
-production-tested than the big three** and not yet shipped as published releases. Dependable for
-development and self-hosting; not yet at the Tier-1 "everything green" bar. **Scala** is expected to
-reach Tier 1 in the 0.17 cycle (its publishing machinery is ready); **TypeScript** is in much the same
+Complete, self-hosting heads (all non-ignored hydra-kernel tests pass), but **less
+production-tested than the big three**. Dependable for development and self-hosting.
+**Scala** is now **published to Maven Central** (Scala 3) and is on track to reach the
+Tier-1 "everything green" bar in the 0.17 cycle; **TypeScript** is in much the same
 position, only slightly behind Scala (publish-ready, with a host-side stack-limit caveat — it can host
 every language except Java).
 
 | Language | Head | Bootstrapping | Authoring | Published |
 |----------|------|---------------|-----------|-----------|
-| Scala | Complete | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | ✅ (`hydra-scala`) | Ready, not yet (Maven Central, Scala 3) |
+| Scala | Complete | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | ✅ (`hydra-scala`) | ✅ Maven Central (Scala 3) |
 | TypeScript | Complete (hosts all but Java — [stack-limit caveat](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-typescript/README.md)) | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | Planned | Ready, not yet (npm — [#492](https://github.com/CategoricalData/hydra/issues/492)) |
 | Clojure | Complete (shared Lisp runtime) | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | Planned | Not yet |
 | Scheme | Complete (shared Lisp runtime) | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | Planned | Not yet |

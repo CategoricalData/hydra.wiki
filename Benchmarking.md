@@ -120,7 +120,7 @@ Inserts sentinel `DynamicTest` nodes (`000_TIMER_START`/`999_TIMER_END`)
 at group boundaries using `System.nanoTime()`.
 Results are written via a JVM shutdown hook.
 
-**Python** (`heads/python/src/test/python/hydra/test_suite_runner.py`):
+**Python** (`heads/python/src/test/python/test_suite_runner.py`):
 Inserts sentinel test functions (`000_TIMER_START`/`999_TIMER_END`)
 at group boundaries using `time.perf_counter_ns()`.
 Results are written via `atexit`.

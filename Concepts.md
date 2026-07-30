@@ -83,7 +83,7 @@ The kernel is organized as a set of modules under the `hydra.*` namespace:
 - **`hydra.coders`**, **`hydra.adapt`** — the bidirectional-transformation
   framework that every per-language coder builds on.
 - **`hydra.validate.*`** — module-level validation rules.
-- **`hydra.lib.*`** — the standard library of ~270 primitive functions across 18 namespaces.
+- **`hydra.lib.*`** — the standard library of ~290 primitive functions across 21 namespaces.
 
 ### Translingual programming
 
@@ -342,11 +342,11 @@ Primitives are defined in:
 - **Haskell implementation**:
   [Hydra/Haskell/Lib](https://github.com/CategoricalData/hydra/tree/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/Lib)
 - **Java implementation**:
-  [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/java/hydra-kernel/src/main/java/hydra/lib)
+  [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/java/hydra-kernel/src/main/java/hydra/overlay/java/lib)
 - **Python implementation**:
-  [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/python/hydra-kernel/src/main/python/hydra/lib)
+  [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/python/hydra-kernel/src/main/python/hydra/overlay/python/lib)
 
-Hydra ships ~270 primitives across 18 `hydra.lib.<sub>` namespaces:
+Hydra ships ~290 primitives across 21 `hydra.lib.<sub>` namespaces:
 `chars`, `effects`, `eithers`, `equality`, `files`, `hashing`, `lists`, `literals`, `logic`,
 `maps`, `math`, `optionals`, `pairs`, `regex`, `sets`, `strings`, `system`, `text`. Examples include
 list operations (`map`, `filter`, `foldl`), string operations, arithmetic,
@@ -502,9 +502,9 @@ The codebase follows a clear separation:
 **Native implementations**:
 - [Hydra/Haskell/Lib](https://github.com/CategoricalData/hydra/tree/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/Lib)
   (Haskell primitives)
-- [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/java/hydra-kernel/src/main/java/hydra/lib)
+- [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/java/hydra-kernel/src/main/java/hydra/overlay/java/lib)
   (Java primitives)
-- [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/python/hydra-kernel/src/main/python/hydra/lib)
+- [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/python/hydra-kernel/src/main/python/hydra/overlay/python/lib)
   (Python primitives)
 
 **Generated code**:

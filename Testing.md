@@ -363,7 +363,7 @@ pytest ../../dist/python/hydra-kernel/src/test/python/generation/
 
 **Run a specific test file:**
 ```bash
-pytest src/test/python/test_grammar.py
+pytest src/test/python/test_python.py
 ```
 
 **Generate a categorized summary report:**
@@ -387,16 +387,14 @@ stack build hydra:exe:bootstrap-from-json
 stack exec bootstrap-from-json -- --target python --include-coders --include-tests --include-gentests +RTS -K256M -A32M -RTS
 ```
 
-**Known limitations**: The Python coder does not yet support all literal types (e.g., `float32`),
-so some generation tests may fail to generate.
-Run the generation script to see the current status.
+If a generation test fails to generate, run the generation script to see the current status.
 
 **Test directory structure:**
 ```
 heads/python/
 ├── src/test/python/              # Hand-written tests
 │   ├── test_suite_runner.py      # Kernel test runner
-│   ├── test_grammar.py           # Python-specific tests
+│   ├── test_python.py            # Python-specific tests
 │   └── ...
 dist/python/hydra-kernel/
 ├── src/test/python/              # Generated tests
@@ -437,7 +435,7 @@ Located in
 
 - `test_python.py` - Python-specific functionality
 - `test_json.py` - JSON encoding/decoding
-- `test_grammar.py` - Grammar parsing
+- `test_generation_routing.py` - Generation routing
 - `test_generated_code.py` - Generated code validation
 
 Run with: `pytest` in the `packages/hydra-python/` directory
