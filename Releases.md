@@ -169,6 +169,12 @@ Published packages (published incrementally; this list grows as each registry's 
   [`hydra-typescript`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-typescript/0.17.2),
   [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-rdf/0.17.2),
   [`hydra-pg`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-pg/0.17.2)
+- PyPI:
+  [`hydra-kernel`](https://pypi.org/project/hydra-kernel/0.17.2/),
+  [`hydra-build`](https://pypi.org/project/hydra-build/0.17.2/),
+  [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.17.2/),
+  [`hydra-pg`](https://pypi.org/project/hydra-pg/0.17.2/),
+  [`hydra-python`](https://pypi.org/project/hydra-python/0.17.2/)
 
 ### 0.17.1 — 2026-07-16
 
