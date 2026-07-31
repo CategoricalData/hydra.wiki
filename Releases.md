@@ -94,12 +94,15 @@ On Maven Central, `hydra-java` is available back to 0.2.0 and `hydra-ext` back t
 ## Release verification
 
 The canonical source release is a single source archive (`hydra-<version>-src.tar.gz`), accompanied by
-a SHA-512 checksum (`.sha512`) and a detached GPG signature (`.asc`). The public signing keys live in
-the repo-root [KEYS](https://github.com/CategoricalData/hydra/blob/main/KEYS) file. To verify a download:
+a SHA-512 checksum (`.sha512`) and a detached GPG signature (`.asc`). The signature covers the
+**uncompressed** `hydra-<version>-src.tar` (gzip is not byte-reproducible across git/gzip versions), so
+verifying it means decompressing first. The public signing keys live in the repo-root
+[KEYS](https://github.com/CategoricalData/hydra/blob/main/KEYS) file. To verify a download:
 
 ```bash
 gpg --import KEYS
-gpg --verify hydra-<version>-src.tar.gz.asc hydra-<version>-src.tar.gz
+gunzip -k hydra-<version>-src.tar.gz                  # produces the uncompressed .tar
+gpg --verify hydra-<version>-src.tar.asc hydra-<version>-src.tar
 shasum -a 512 -c hydra-<version>-src.tar.gz.sha512   # or sha512sum -c on Linux
 ```
 
