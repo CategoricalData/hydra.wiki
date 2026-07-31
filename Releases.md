@@ -175,6 +175,12 @@ Published packages (published incrementally; this list grows as each registry's 
   [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.17.2/),
   [`hydra-pg`](https://pypi.org/project/hydra-pg/0.17.2/),
   [`hydra-python`](https://pypi.org/project/hydra-python/0.17.2/)
+- npm:
+  [`hydra-kernel`](https://www.npmjs.com/package/hydra-kernel/v/0.17.2),
+  [`hydra-build`](https://www.npmjs.com/package/hydra-build/v/0.17.2),
+  [`hydra-rdf`](https://www.npmjs.com/package/hydra-rdf/v/0.17.2),
+  [`hydra-pg`](https://www.npmjs.com/package/hydra-pg/v/0.17.2),
+  [`hydra-typescript`](https://www.npmjs.com/package/hydra-typescript/v/0.17.2)
 
 ### 0.17.1 — 2026-07-16
 
