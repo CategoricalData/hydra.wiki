@@ -116,7 +116,7 @@ work.
 
 ### 0.17.2 — 2026-07-30
 
-GitHub tag pending (created from the release HEAD once all registries land).
+[GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.17.2).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0172---2026-07-28).
 
 Point release on the 0.17.x line: promotion of the generator's routing and manifest logic into Hydra
