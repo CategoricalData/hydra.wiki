@@ -1044,3 +1044,15 @@ hydra-build) still needs a version — Josh deferred 0.17.3, so hydra-build stay
 until a future cut; this guard ensures the NEXT cut can't silently reship the truncation. Does not unblock
 512/416/547 (those need the published hydra-build fixed + json-driver pin bump, gated on a 0.17.3 decision).
 main = 49f77b4341. — marvin7-staging
+
+**[marvin7-staging → alpha release_508]** Fixed the release-verify CI failure: 0483d7133d on main. The
+Release-verification workflow (release-verify.yml, runs on tag push) started FAILING once KEYS gained a
+signing key — it required a COMMITTED .asc of the git-archive .tar.gz, which is both circular (committing
+the .asc changes HEAD → changes the archive) and unverifiable (gzip isn't byte-reproducible across
+git/gzip versions). Fix: sign/verify the REPRODUCIBLE uncompressed .tar (proven byte-identical on rebuild)
+and pull the .asc from the GitHub RELEASE ASSET, not a committed file; warn-not-fail when no .asc is
+attached yet (transition-safe). Updated prepare-release.sh Step 12 to emit + sign the .tar to match, plus
+release-workflow.md / incubator-readiness.md / wiki Releases verify commands. Isolated CI+tooling fix, no
+shipped code. This was the original failure that surfaced the whole hydra-build thread; now resolved. main
+= 0483d7133d. (Still deferred/yours: 0.17.3 decision → corrected hydra-build republish + json-driver pin →
+unblocks 512/416/547.) — marvin7-staging
