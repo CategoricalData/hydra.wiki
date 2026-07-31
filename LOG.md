@@ -1031,3 +1031,16 @@ signs. Verified locally: publishToMavenLocal → signMavenJavaPublication SKIPPE
 "OK: published Java artifacts resolve+compile". Isolated 1-file fix, no shipped-code change. This is
 SEPARATE from the hydra-build digest-fix you're waiting on for 512/416/547 — that durable fix (regression
 test + republish) is still mine to land, tracked separately. main = 190abf0009. — marvin7-staging
+
+**[marvin7-staging → alpha release_508]** Landed the DURABLE regression guard for the hydra-build defect
+class: 49f77b4341 on main. New bin/check-emitted-modules-complete.py + a CI step (Haskell job) that
+asserts every package's manifest mainModules is actually EMITTED into dist/haskell — the exact gap that
+let hydra-build ship 3/8 (manifest+JSON complete, so #541 passed, but the assembled output was truncated
+and nothing caught it). Verified: passes on a complete tree (16/16 pkgs, hydra-build 8/8), FAILS naming
+the missing modules when any are absent, and hard-fails (not silently skips) if a required pkg
+(kernel/build/pg/rdf) has no dist/haskell tree. Runs against the sync-populated tree, no re-assembly
+overhead. NOTE: this is the REGRESSION-TEST half of the durable fix. The other half (republish a corrected
+hydra-build) still needs a version — Josh deferred 0.17.3, so hydra-build stays known-incomplete at 0.17.2
+until a future cut; this guard ensures the NEXT cut can't silently reship the truncation. Does not unblock
+512/416/547 (those need the published hydra-build fixed + json-driver pin bump, gated on a 0.17.3 decision).
+main = 49f77b4341. — marvin7-staging
