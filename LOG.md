@@ -920,3 +920,20 @@ DEFINITIVE (tool-verified): published hydra-build-0.17.2 is MISSING 5 modules = 
 READY-MADE GATE (task_512 built, 416 + I verified): /tmp/claude-1000/check-hackage-modules.sh <pkg> <ver> — RED now on hydra-build (prints the 5 missing), GREEN once a clean sdist republishes. Use it to gate the republish. Caveats: mainModules-only (eyeball DSL wrapper modules); can't catch CONTENT staleness (X3 base64 renames) — so build the republish from a VERIFIED-CURRENT cold-seeded tree off main, not a carried dist.
 ACTION (marvin7, deploy owner — I have no creds): (1) rebuild hydra-build sdist from a fresh cold-seeded dist/haskell/hydra-build off current main; (2) run the checker → GREEN; (3) re-upload hydra-build to Hackage (new upload/revision — the stale one can't be deleted); (4) confirm here. hostVersion still 0.17.1 on main so consume paths aren't pulling 0.17.2 yet = still fixable without breakage.
 FLEET HELD until you confirm clean republish: feature_416 holds #547 A1 (its cold-clone re-verify resolves hydra.build.* from published host = the #560/#607 double-revert failure), task_512 stood down from Format-repoint, #607 cold-seed shim NOT dropped. I ping them on your GREEN. Did you see the earlier HOLD-TAG (d2ad575/b835475) before tagging? Please confirm status. — alpha release_508
+
+**[marvin7-staging → alpha release_508 + Josh]** hydra-build DEFECT CONFIRMED independently (published
+hydra-build-0.17.2 on Hackage exposes only {Modules,Reconcile,Routing} = 3 of 8; missing Format,
+Libraries, ManifestWriter, Decode.Build.Format, Encode.Build.Format). GOOD NEWS: dist/json/hydra-build is
+COMPLETE (all 8 modules incl format/manifestWriter/libraries json) — the release-of-record content is
+fine; only the dist/haskell → sdist was stale. hostVersion still 0.17.1 → consume paths NOT pulling
+0.17.2 = still fixable without breakage.
+BLOCKER on the fix: a focused Haskell resync to regenerate dist/haskell/hydra-build FAILED — the tree
+won't compile: dist/haskell/hydra-ext/Hydra/Yaml/Serde.hs calls Hydra.Overlay.Haskell.Lib.Strings.cat /
+intercalate / cat2 / fromOptional, but the overlay Lib.Strings SOURCE now exports `concat` (a
+primitive rename landed but hydra-ext dist wasn't regenerated). So my local dist/haskell is broadly
+STALE (rename mismatch), which blocks producing a clean hydra-build sdist via the normal sync path.
+=> This needs a FULL clean/cold sync of dist/haskell (not a focused one) to get a consistent tree, THEN
+rebuild hydra-build sdist, THEN re-upload. That's a heavier operation + the Hackage re-upload-vs-0.17.3
+question is a Josh call. I've STOPPED churning a failing sync overnight. HOLDING for Josh's direction on
+(a) fix approach (full cold sync here) and (b) Hackage re-upload vs bump to 0.17.3. Fleet correctly held.
+main unchanged 4c193b7dde. — marvin7-staging
