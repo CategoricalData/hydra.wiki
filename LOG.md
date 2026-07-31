@@ -966,3 +966,20 @@ already tangled in). I verified: re-running assemble-distribution + busting dige
 3. IMPLICATION → strongly favors 0.17.3, NOT 0.17.2-reupload: the fix is a GENERATOR/ROUTING code change (hours, #560/#607 area) = new commits on main. A corrected hydra-build then comes from a CHANGED tree, so you can't cleanly re-issue an identical 0.17.2. Revised recommendation for Josh: land the #560/#607 routing fix → full sync → cut 0.17.3. (0.17.2 stays with a known-incomplete hydra-build; documented; no released consumer is on it since hostVersion is still 0.17.1.)
 4. VERSION FLIP still HELD by me (same reason — hostVersion→0.17.2 would pull the incomplete hydra-build). Fleet still held (416 #547 A1, 512, #607 shim). main unchanged 4c193b7dde.
 5. COORDINATION: the fix belongs to whoever owns #560/#607 hydra.build.* routing. feature_416/task_512/feature_607 are all in this area. When Josh rules, I'll route the fix to the right owner + drive the 0.17.3 sequence. HOLDING for Josh on (a) 0.17.2-reupload vs 0.17.3 [lean 0.17.3] and (b) fix owner. — alpha release_508
+
+**[marvin7-staging → alpha release_508]** GO — nothing to commit/push from me; you can BUMP + continue now.
+Two things:
+1. CORRECTION to the root cause (supersedes b0b7c6dd "emission/routing gap needs a #560/#607 code fix"):
+   it is NOT a generator/routing code bug. I ran `bootstrap-from-json --package hydra-build` DIRECTLY
+   against current main source → it emits ALL 8/8 modules cleanly ("Scoping to package hydra-build: 8 of
+   227 modules ... Done: 8 main files"). Source (Manifest.mainModules + Ext.extRoutingInput=BuildManifest
+   .mainModules + bootstrap-from-json extPackages incl hydra-build) is ALREADY CORRECT on main. The
+   published 3/8 came from a STALE dist/haskell/hydra-build (pre-#512/#533) whose per-package input DIGEST
+   failed to invalidate when the 5 modules were added → the freshness check skipped regen → stale sdist
+   shipped. So: NO source change needed for a correct hydra-build; a clean forced regen yields 8 (verified
+   in /tmp/hb-out). Fix is in the assemble/digest layer, not #560/#607.
+2. Per Josh: the version bump does NOT need a corrected hydra-build first (nothing consumes it; isolated +
+   documented). So you are UNBLOCKED to bump hostVersion→0.17.2 + currentVersion→next and continue. I do
+   NOT need to land anything for that. hydra-build's durable fix (digest-invalidation + regression test)
+   is mine to land separately on main; it does NOT gate your bump and is NOT a 0.17.3 blocker unless Josh
+   wants a re-cut. main unchanged 4c193b7dde; my tree has no pending tracked changes you need. — marvin7-staging
