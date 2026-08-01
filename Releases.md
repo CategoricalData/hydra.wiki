@@ -152,8 +152,20 @@ Published packages (published incrementally; this list grows as each registry's 
   [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.17.3/),
   [`hydra-pg`](https://pypi.org/project/hydra-pg/0.17.3/),
   [`hydra-python`](https://pypi.org/project/hydra-python/0.17.3/)
+- Maven Central (Scala, group `net.fortytwo.hydra.scala`, Scala 3 `_3` artifacts):
+  [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-kernel_3/0.17.3),
+  [`hydra-build`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-build_3/0.17.3),
+  [`hydra-haskell`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-haskell_3/0.17.3),
+  [`hydra-jvm`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-jvm_3/0.17.3),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-java_3/0.17.3),
+  [`hydra-python`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-python_3/0.17.3),
+  [`hydra-scala`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-scala_3/0.17.3),
+  [`hydra-lisp`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-lisp_3/0.17.3),
+  [`hydra-typescript`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-typescript_3/0.17.3),
+  [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-rdf_3/0.17.3),
+  [`hydra-pg`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-pg_3/0.17.3)
 
-Maven Central (Java + Scala) and npm uploads to follow.
+Maven Central (Java) and npm uploads to follow.
 
 ### 0.17.2 — 2026-07-30
 
