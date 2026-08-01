@@ -176,8 +176,14 @@ Published packages (published incrementally; this list grows as each registry's 
   [`hydra-typescript`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-typescript/0.17.3),
   [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-rdf/0.17.3),
   [`hydra-pg`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-pg/0.17.3)
+- npm:
+  [`hydra-kernel`](https://www.npmjs.com/package/hydra-kernel/v/0.17.3),
+  [`hydra-build`](https://www.npmjs.com/package/hydra-build/v/0.17.3),
+  [`hydra-rdf`](https://www.npmjs.com/package/hydra-rdf/v/0.17.3),
+  [`hydra-pg`](https://www.npmjs.com/package/hydra-pg/v/0.17.3),
+  [`hydra-typescript`](https://www.npmjs.com/package/hydra-typescript/v/0.17.3)
 
-npm uploads to follow.
+All five registries published.
 
 ### 0.17.2 — 2026-07-30
 
