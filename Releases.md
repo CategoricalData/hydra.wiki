@@ -119,7 +119,8 @@ work.
 
 ### 0.17.3 — 2026-08-01
 
-[CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md).
+[GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.17.3).
+[CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0173---2026-08-01).
 
 Point release on the 0.17.x line, focused on release-artifact integrity. Adds an artifact-level
 publish-completeness gate ([#621](https://github.com/CategoricalData/hydra/issues/621)): every publish
