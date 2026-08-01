@@ -146,8 +146,14 @@ Published packages (published incrementally; this list grows as each registry's 
   [`hydra-typescript`](https://hackage.haskell.org/package/hydra-typescript-0.17.3),
   [`hydra-rdf`](https://hackage.haskell.org/package/hydra-rdf-0.17.3),
   [`hydra-pg`](https://hackage.haskell.org/package/hydra-pg-0.17.3)
+- PyPI:
+  [`hydra-kernel`](https://pypi.org/project/hydra-kernel/0.17.3/),
+  [`hydra-build`](https://pypi.org/project/hydra-build/0.17.3/),
+  [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.17.3/),
+  [`hydra-pg`](https://pypi.org/project/hydra-pg/0.17.3/),
+  [`hydra-python`](https://pypi.org/project/hydra-python/0.17.3/)
 
-Maven Central (Java + Scala), PyPI, and npm uploads to follow.
+Maven Central (Java + Scala) and npm uploads to follow.
 
 ### 0.17.2 — 2026-07-30
 
