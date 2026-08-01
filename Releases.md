@@ -117,6 +117,38 @@ work.
 
 ## 0.17
 
+### 0.17.3 — 2026-08-01
+
+[CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md).
+
+Point release on the 0.17.x line, focused on release-artifact integrity. Adds an artifact-level
+publish-completeness gate ([#621](https://github.com/CategoricalData/hydra/issues/621)): every publish
+path now inspects the *packaged* artifact (the `.tar.gz` / `.jar` / `.whl` / `.tgz` that would be
+uploaded) and hard-fails if any module a package's manifest declares is missing — across all five
+registries (Hackage sdists, Maven-Java jars, Maven-Scala jars, PyPI wheels, npm tarballs). This closes
+the class of defect behind the 0.17.2 hydra-build truncation, where a stale local `dist/` shipped an
+incomplete artifact that every prior check (which validated only the generated tree, never the packaged
+archive) let through. The gate also caught and fixed a pre-existing PyPI packaging bug where `hydra-pg`
+wheels dropped their non-`hydra.*` roots (`com.gdblab.*`, `openGql.*`).
+
+Published packages (published incrementally; this list grows as each registry's upload lands):
+
+- Hackage:
+  [`hydra`](https://hackage.haskell.org/package/hydra-0.17.3),
+  [`hydra-kernel`](https://hackage.haskell.org/package/hydra-kernel-0.17.3),
+  [`hydra-build`](https://hackage.haskell.org/package/hydra-build-0.17.3),
+  [`hydra-haskell`](https://hackage.haskell.org/package/hydra-haskell-0.17.3),
+  [`hydra-jvm`](https://hackage.haskell.org/package/hydra-jvm-0.17.3),
+  [`hydra-java`](https://hackage.haskell.org/package/hydra-java-0.17.3),
+  [`hydra-python`](https://hackage.haskell.org/package/hydra-python-0.17.3),
+  [`hydra-scala`](https://hackage.haskell.org/package/hydra-scala-0.17.3),
+  [`hydra-lisp`](https://hackage.haskell.org/package/hydra-lisp-0.17.3),
+  [`hydra-typescript`](https://hackage.haskell.org/package/hydra-typescript-0.17.3),
+  [`hydra-rdf`](https://hackage.haskell.org/package/hydra-rdf-0.17.3),
+  [`hydra-pg`](https://hackage.haskell.org/package/hydra-pg-0.17.3)
+
+Maven Central (Java + Scala), PyPI, and npm uploads to follow.
+
 ### 0.17.2 — 2026-07-30
 
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.17.2).
