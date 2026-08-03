@@ -183,8 +183,13 @@ Published packages (published incrementally; this list grows as each registry's 
   [`hydra-rdf`](https://www.npmjs.com/package/hydra-rdf/v/0.17.3),
   [`hydra-pg`](https://www.npmjs.com/package/hydra-pg/v/0.17.3),
   [`hydra-typescript`](https://www.npmjs.com/package/hydra-typescript/v/0.17.3)
+- conda-forge (downstream of PyPI, via the hydra-python-feedstock):
+  [`hydra-kernel`](https://anaconda.org/conda-forge/hydra-kernel/files?version=0.17.3),
+  [`hydra-pg`](https://anaconda.org/conda-forge/hydra-pg/files?version=0.17.3),
+  [`hydra-python`](https://anaconda.org/conda-forge/hydra-python/files?version=0.17.3),
+  [`hydra-rdf`](https://anaconda.org/conda-forge/hydra-rdf/files?version=0.17.3)
 
-All five registries published.
+All five registries published, plus the downstream conda-forge packages.
 
 ### 0.17.2 — 2026-07-30
 
@@ -253,6 +258,11 @@ Published packages (published incrementally; this list grows as each registry's 
   [`hydra-rdf`](https://www.npmjs.com/package/hydra-rdf/v/0.17.2),
   [`hydra-pg`](https://www.npmjs.com/package/hydra-pg/v/0.17.2),
   [`hydra-typescript`](https://www.npmjs.com/package/hydra-typescript/v/0.17.2)
+- conda-forge (downstream of PyPI, via the hydra-python-feedstock):
+  [`hydra-kernel`](https://anaconda.org/conda-forge/hydra-kernel/files?version=0.17.2),
+  [`hydra-pg`](https://anaconda.org/conda-forge/hydra-pg/files?version=0.17.2),
+  [`hydra-python`](https://anaconda.org/conda-forge/hydra-python/files?version=0.17.2),
+  [`hydra-rdf`](https://anaconda.org/conda-forge/hydra-rdf/files?version=0.17.2)
 
 ### 0.17.1 — 2026-07-16
 
@@ -310,10 +320,10 @@ Published packages (published incrementally; this list grows as each registry's 
   [`hydra-python`](https://pypi.org/project/hydra-python/0.17.1/),
   [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.17.1/)
 - conda-forge:
-  [`hydra-kernel`](https://prefix.dev/channels/conda-forge/packages/hydra-kernel),
-  [`hydra-pg`](https://prefix.dev/channels/conda-forge/packages/hydra-pg),
-  [`hydra-python`](https://prefix.dev/channels/conda-forge/packages/hydra-python),
-  [`hydra-rdf`](https://prefix.dev/channels/conda-forge/packages/hydra-rdf)
+  [`hydra-kernel`](https://anaconda.org/conda-forge/hydra-kernel/files?version=0.17.1),
+  [`hydra-pg`](https://anaconda.org/conda-forge/hydra-pg/files?version=0.17.1),
+  [`hydra-python`](https://anaconda.org/conda-forge/hydra-python/files?version=0.17.1),
+  [`hydra-rdf`](https://anaconda.org/conda-forge/hydra-rdf/files?version=0.17.1)
 - npm (TypeScript):
   [`hydra-kernel`](https://www.npmjs.com/package/hydra-kernel/v/0.17.1),
   [`hydra-build`](https://www.npmjs.com/package/hydra-build/v/0.17.1),
@@ -357,10 +367,10 @@ Published packages:
   [`hydra-python`](https://pypi.org/project/hydra-python/0.17.0/),
   [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.17.0/)
 - conda-forge:
-  [`hydra-kernel`](https://prefix.dev/channels/conda-forge/packages/hydra-kernel),
-  [`hydra-pg`](https://prefix.dev/channels/conda-forge/packages/hydra-pg),
-  [`hydra-python`](https://prefix.dev/channels/conda-forge/packages/hydra-python),
-  [`hydra-rdf`](https://prefix.dev/channels/conda-forge/packages/hydra-rdf)
+  [`hydra-kernel`](https://anaconda.org/conda-forge/hydra-kernel/files?version=0.17.0),
+  [`hydra-pg`](https://anaconda.org/conda-forge/hydra-pg/files?version=0.17.0),
+  [`hydra-python`](https://anaconda.org/conda-forge/hydra-python/files?version=0.17.0),
+  [`hydra-rdf`](https://anaconda.org/conda-forge/hydra-rdf/files?version=0.17.0)
 - Maven Central (Java) — new `net.fortytwo.hydra.java` group ([#519](https://github.com/CategoricalData/hydra/issues/519)):
   [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-kernel/0.17.0),
   [`hydra-haskell`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-haskell/0.17.0),
@@ -421,11 +431,11 @@ Published packages:
   [`hydra-pg`](https://pypi.org/project/hydra-pg/0.16.1/),
   [`hydra-python`](https://pypi.org/project/hydra-python/0.16.1/),
   [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.16.1/)
-- conda-forge:
-  [`hydra-kernel`](https://prefix.dev/channels/conda-forge/packages/hydra-kernel),
-  [`hydra-pg`](https://prefix.dev/channels/conda-forge/packages/hydra-pg),
-  [`hydra-python`](https://prefix.dev/channels/conda-forge/packages/hydra-python),
-  [`hydra-rdf`](https://prefix.dev/channels/conda-forge/packages/hydra-rdf)
+- conda-forge (first conda-forge release):
+  [`hydra-kernel`](https://anaconda.org/conda-forge/hydra-kernel/files?version=0.16.1),
+  [`hydra-pg`](https://anaconda.org/conda-forge/hydra-pg/files?version=0.16.1),
+  [`hydra-python`](https://anaconda.org/conda-forge/hydra-python/files?version=0.16.1),
+  [`hydra-rdf`](https://anaconda.org/conda-forge/hydra-rdf/files?version=0.16.1)
 
 ### 0.16.0 — 2026-06-09
 
@@ -453,11 +463,8 @@ Published packages:
   [`hydra-pg`](https://pypi.org/project/hydra-pg/0.16.0/),
   [`hydra-python`](https://pypi.org/project/hydra-python/0.16.0/),
   [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.16.0/)
-- conda-forge:
-  [`hydra-kernel`](https://prefix.dev/channels/conda-forge/packages/hydra-kernel),
-  [`hydra-pg`](https://prefix.dev/channels/conda-forge/packages/hydra-pg),
-  [`hydra-python`](https://prefix.dev/channels/conda-forge/packages/hydra-python),
-  [`hydra-rdf`](https://prefix.dev/channels/conda-forge/packages/hydra-rdf)
+
+conda-forge packaging began with 0.16.1; there are no conda-forge packages for 0.16.0.
 
 ## 0.15
 
@@ -483,10 +490,10 @@ Published packages:
   [`hydra-python`](https://pypi.org/project/hydra-python/0.15.0/),
   [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.15.0/)
 - conda-forge:
-  [`hydra-kernel`](https://prefix.dev/channels/conda-forge/packages/hydra-kernel),
-  [`hydra-pg`](https://prefix.dev/channels/conda-forge/packages/hydra-pg),
-  [`hydra-python`](https://prefix.dev/channels/conda-forge/packages/hydra-python),
-  [`hydra-rdf`](https://prefix.dev/channels/conda-forge/packages/hydra-rdf)
+  [`hydra-kernel`](https://anaconda.org/conda-forge/hydra-kernel/files?version=0.15.0),
+  [`hydra-pg`](https://anaconda.org/conda-forge/hydra-pg/files?version=0.15.0),
+  [`hydra-python`](https://anaconda.org/conda-forge/hydra-python/files?version=0.15.0),
+  [`hydra-rdf`](https://anaconda.org/conda-forge/hydra-rdf/files?version=0.15.0)
 
 ## 0.14
 
