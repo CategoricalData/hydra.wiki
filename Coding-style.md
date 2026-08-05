@@ -88,10 +88,20 @@ Writing code in a standardized way improves maintainability and extensibility.
 - **Import conventions are consistent** across files. The same modules are qualified the same way
   everywhere (e.g., `Lists`, `Strings`, `Core`, `Graph`). See [import conventions](#import-conventions) below.
 
-Additionally, in the Hydra kernel:
-- **Simple names only**: kernel modules have names like `hydra.core` or `hydra.show.packaging`, never
-  capitalized or camel-cased names like `hydra.someModule`. Test modules are not part of the kernel, and are
-  not subject this rule; e.g. `hydra.test.checking.algebraicTypes`.
+Additionally, in the Hydra kernel and in `hydra-build`:
+- **Simple names only**: modules have names like `hydra.core` or `hydra.show.packaging`, never
+  capitalized or camel-cased names like `hydra.someModule`. Prefer a single, natural lowercase word for the
+  final segment (`hydra.generation`, `hydra.reconcile`) over either a camel-cased name (`hydra.codeGen`) or an
+  awkward run-together compression (`hydra.codegen`). A dotted segment (`hydra.build.overlay.redirect`) is
+  only appropriate when the prefix genuinely names a module *group* with sibling modules — not as a mechanical
+  way to un-camel-case a single module name. This rule covers the kernel
+  (`hydra-kernel`) and the foundational build package (`hydra-build`), which is co-authored with the kernel and
+  generated the same way. The rule applies to the kernel *main* modules; test modules — still part of the
+  kernel, but not the kernel runtime — are exempt; e.g. `hydra.test.checking.algebraicTypes`. Peripheral
+  packages (coders such as `hydra-avro`, `hydra-cypher`,
+  `hydra-pg`, `hydra-protobuf`, and benchmarks) currently tolerate camel-cased module names
+  (e.g. `hydra.cypher.openCypher`), but the kernel/`hydra-build` standard is preferred and may be extended
+  to them over time.
 
 ## Coding conventions
 
@@ -198,7 +208,7 @@ the same category.
 | Functions | camelCase | `normalizeComment`, `gatherApplications` |
 | Predicates | `is` prefix | `isSimpleAssignment`, `isComplexTerm`, `isTrivialTerm` |
 | Types | PascalCase | `Term`, `Type`, `Binding`, `Module` |
-| Module names | dotted lowercase | `hydra.coderUtils`, `hydra.json.decode` |
+| Module names | dotted lowercase (see below) | `hydra.coders`, `hydra.json.decode` |
 | Module aliases | short, consistent | `Lists`, `Maps`, `Core`, `Graph` (not `L`, `M`, `C`, `G`) |
 | Standard lib aliases | single letter | `Data.Map` as `M`, `Data.List` as `L`, `Data.Maybe` as `Y` |
 | Name constants | underscore prefix | `_Term`, `_Type_record`, `_Person_name` |
