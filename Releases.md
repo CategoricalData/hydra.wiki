@@ -117,9 +117,9 @@ work.
 
 ## 0.17
 
-### 0.17.4 — 2026-08-10
+### 0.17.4 — 2026-08-09
 
-[CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0174---2026-08-10).
+[CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0174---2026-08-09).
 
 Point release on the 0.17.x line. Fixes an inference bug where a nominal type in the output-only
 position of a primitive's signature was generalized to a free type variable instead of resolving as
