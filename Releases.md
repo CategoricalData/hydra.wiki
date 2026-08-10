@@ -153,6 +153,22 @@ Published packages (published incrementally; this list grows as each registry's 
   [`hydra-typescript`](https://hackage.haskell.org/package/hydra-typescript-0.17.4),
   [`hydra-rdf`](https://hackage.haskell.org/package/hydra-rdf-0.17.4),
   [`hydra-pg`](https://hackage.haskell.org/package/hydra-pg-0.17.4)
+- Maven Central (Scala, group `net.fortytwo.hydra.scala`, Scala 3 `_3` artifacts):
+  [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-kernel_3/0.17.4),
+  [`hydra-build`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-build_3/0.17.4),
+  [`hydra-haskell`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-haskell_3/0.17.4),
+  [`hydra-jvm`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-jvm_3/0.17.4),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-java_3/0.17.4),
+  [`hydra-python`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-python_3/0.17.4),
+  [`hydra-scala`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-scala_3/0.17.4),
+  [`hydra-lisp`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-lisp_3/0.17.4),
+  [`hydra-typescript`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-typescript_3/0.17.4),
+  [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-rdf_3/0.17.4),
+  [`hydra-pg`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-pg_3/0.17.4)
+
+`hydra-ext` is published to Hackage at 0.17.4 but not to Maven Central: it does not compile for the
+Java target ([#643](https://github.com/CategoricalData/hydra/issues/643)), and the Scala publish set
+has never included it. It is expected to rejoin the Java set once that is fixed.
 
 ### 0.17.3 — 2026-08-01
 
