@@ -165,10 +165,29 @@ Published packages (published incrementally; this list grows as each registry's 
   [`hydra-typescript`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-typescript_3/0.17.4),
   [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-rdf_3/0.17.4),
   [`hydra-pg`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-pg_3/0.17.4)
+- Maven Central (Java, group `net.fortytwo.hydra.java`):
+  [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-kernel/0.17.4),
+  [`hydra-build`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-build/0.17.4),
+  [`hydra-haskell`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-haskell/0.17.4),
+  [`hydra-jvm`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-jvm/0.17.4),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-java/0.17.4),
+  [`hydra-python`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-python/0.17.4),
+  [`hydra-scala`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-scala/0.17.4),
+  [`hydra-lisp`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-lisp/0.17.4),
+  [`hydra-typescript`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-typescript/0.17.4),
+  [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-rdf/0.17.4),
+  [`hydra-pg`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-pg/0.17.4)
+- PyPI:
+  [`hydra-kernel`](https://pypi.org/project/hydra-kernel/0.17.4/),
+  [`hydra-build`](https://pypi.org/project/hydra-build/0.17.4/),
+  [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.17.4/),
+  [`hydra-pg`](https://pypi.org/project/hydra-pg/0.17.4/),
+  [`hydra-ext`](https://pypi.org/project/hydra-ext/0.17.4/),
+  [`hydra-python`](https://pypi.org/project/hydra-python/0.17.4/)
 
-`hydra-ext` is published to Hackage at 0.17.4 but not to Maven Central: it does not compile for the
-Java target ([#643](https://github.com/CategoricalData/hydra/issues/643)), and the Scala publish set
-has never included it. It is expected to rejoin the Java set once that is fixed.
+`hydra-ext` is published to Hackage and PyPI at 0.17.4 but not to Maven Central: it does not compile
+for the Java target ([#643](https://github.com/CategoricalData/hydra/issues/643)), and the Scala
+publish set has never included it. It is expected to rejoin the Java set once that is fixed.
 
 ### 0.17.3 — 2026-08-01
 
