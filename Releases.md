@@ -18,16 +18,15 @@ work under [#441](https://github.com/CategoricalData/hydra/issues/441), as Hydra
 
 Current package registries used by Hydra:
 
-- **Hackage (Haskell)**: since 0.17 every Hydra Haskell package publishes per-package (the coder
+- **Hackage (Haskell)**: since 0.17 the Hydra Haskell packages publish per-package (the coder
   packages joined `hydra` / `hydra-haskell` / `hydra-kernel`,
-  [#376](https://github.com/CategoricalData/hydra/issues/376)):
+  [#376](https://github.com/CategoricalData/hydra/issues/376)).
+  The current publish set (all at the latest release) is:
   [`hydra`](https://hackage.haskell.org/package/hydra),
+  [`hydra-build`](https://hackage.haskell.org/package/hydra-build),
   [`hydra-haskell`](https://hackage.haskell.org/package/hydra-haskell),
   [`hydra-kernel`](https://hackage.haskell.org/package/hydra-kernel),
-  [`hydra-bench`](https://hackage.haskell.org/package/hydra-bench),
-  [`hydra-coq`](https://hackage.haskell.org/package/hydra-coq),
   [`hydra-ext`](https://hackage.haskell.org/package/hydra-ext),
-  [`hydra-go`](https://hackage.haskell.org/package/hydra-go),
   [`hydra-java`](https://hackage.haskell.org/package/hydra-java),
   [`hydra-jvm`](https://hackage.haskell.org/package/hydra-jvm),
   [`hydra-lisp`](https://hackage.haskell.org/package/hydra-lisp),
@@ -35,8 +34,9 @@ Current package registries used by Hydra:
   [`hydra-python`](https://hackage.haskell.org/package/hydra-python),
   [`hydra-rdf`](https://hackage.haskell.org/package/hydra-rdf),
   [`hydra-scala`](https://hackage.haskell.org/package/hydra-scala),
-  [`hydra-typescript`](https://hackage.haskell.org/package/hydra-typescript),
-  [`hydra-wasm`](https://hackage.haskell.org/package/hydra-wasm)
+  [`hydra-typescript`](https://hackage.haskell.org/package/hydra-typescript).
+  `hydra-ext` was published through 0.17.0, omitted from 0.17.1–0.17.3, and rejoined the publish set
+  at 0.17.4.
 - **Maven Central (Java)**:
   since 0.17 the Java artifacts publish under the `net.fortytwo.hydra.java` group, kept distinct from
   the Scala set's `net.fortytwo.hydra.scala` group so the two never collide on coordinates
@@ -116,6 +116,43 @@ next release can ship a signed source archive. Apache mirror/archive distributio
 work.
 
 ## 0.17
+
+### 0.17.4 — 2026-08-10
+
+[CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0174---2026-08-10).
+
+Point release on the 0.17.x line. Fixes an inference bug where a nominal type in the output-only
+position of a primitive's signature was generalized to a free type variable instead of resolving as
+nominal, which mis-typed generated Java and Python for `readFile`
+([#637](https://github.com/CategoricalData/hydra/issues/637) and the associated
+[#638](https://github.com/CategoricalData/hydra/issues/638) /
+[#639](https://github.com/CategoricalData/hydra/issues/639) /
+[#640](https://github.com/CategoricalData/hydra/issues/640) cluster). Also adds the `divide`
+primitive ([#317](https://github.com/CategoricalData/hydra/issues/317)) and restores `hydra-ext` to
+the publish set after its absence from 0.17.1–0.17.3.
+
+Release validation surfaced several pre-existing cross-host generation defects that the per-host CI
+jobs cannot catch, because only the bootstrap exercises one host generating another: overlay-lib
+redirection was skipped for the Haskell target by the Java, Python and Lisp heads, so generated
+Haskell imported `Hydra.Lib.*` instead of `Hydra.Overlay.Haskell.Lib.*`
+([#630](https://github.com/CategoricalData/hydra/issues/630)).
+
+Published packages (published incrementally; this list grows as each registry's upload lands):
+
+- Hackage:
+  [`hydra`](https://hackage.haskell.org/package/hydra-0.17.4),
+  [`hydra-kernel`](https://hackage.haskell.org/package/hydra-kernel-0.17.4),
+  [`hydra-build`](https://hackage.haskell.org/package/hydra-build-0.17.4),
+  [`hydra-haskell`](https://hackage.haskell.org/package/hydra-haskell-0.17.4),
+  [`hydra-ext`](https://hackage.haskell.org/package/hydra-ext-0.17.4),
+  [`hydra-jvm`](https://hackage.haskell.org/package/hydra-jvm-0.17.4),
+  [`hydra-java`](https://hackage.haskell.org/package/hydra-java-0.17.4),
+  [`hydra-python`](https://hackage.haskell.org/package/hydra-python-0.17.4),
+  [`hydra-scala`](https://hackage.haskell.org/package/hydra-scala-0.17.4),
+  [`hydra-lisp`](https://hackage.haskell.org/package/hydra-lisp-0.17.4),
+  [`hydra-typescript`](https://hackage.haskell.org/package/hydra-typescript-0.17.4),
+  [`hydra-rdf`](https://hackage.haskell.org/package/hydra-rdf-0.17.4),
+  [`hydra-pg`](https://hackage.haskell.org/package/hydra-pg-0.17.4)
 
 ### 0.17.3 — 2026-08-01
 
