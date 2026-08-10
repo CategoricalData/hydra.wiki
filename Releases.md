@@ -184,6 +184,12 @@ Published packages (published incrementally; this list grows as each registry's 
   [`hydra-pg`](https://pypi.org/project/hydra-pg/0.17.4/),
   [`hydra-ext`](https://pypi.org/project/hydra-ext/0.17.4/),
   [`hydra-python`](https://pypi.org/project/hydra-python/0.17.4/)
+- npm:
+  [`hydra-kernel`](https://www.npmjs.com/package/hydra-kernel/v/0.17.4),
+  [`hydra-build`](https://www.npmjs.com/package/hydra-build/v/0.17.4),
+  [`hydra-rdf`](https://www.npmjs.com/package/hydra-rdf/v/0.17.4),
+  [`hydra-pg`](https://www.npmjs.com/package/hydra-pg/v/0.17.4),
+  [`hydra-typescript`](https://www.npmjs.com/package/hydra-typescript/v/0.17.4)
 
 `hydra-ext` is published to Hackage and PyPI at 0.17.4 but not to Maven Central: it does not compile
 for the Java target ([#643](https://github.com/CategoricalData/hydra/issues/643)), and the Scala
