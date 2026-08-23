@@ -1,156 +1,131 @@
 # Language support
 
 Hydra targets many programming languages, supported to varying degrees. "Hydra can generate code in
-language X" is a much weaker statement than "language X is a production-supported Hydra host," and the
-gap between them has several distinct stages. This page describes the stages and places each language,
-so a user can tell how much weight a language can bear.
+language X" is a much weaker statement than "language X is a complete, self-hosting Hydra
+implementation," and the gap between them has several distinct dimensions. This page describes those
+dimensions and classifies each language, so a reader can tell how much weight a language can bear.
 
-This is a **current-status page**: support levels evolve release to release, and the in-progress items
-below link to the issues tracking them. It is a production-readiness lens over the factual per-head
-status in the
+This is a **current-status page** — it records what each language *is today*; support evolves release to
+release. It is a lens over the factual per-implementation status in the
 [README Implementations table](https://github.com/CategoricalData/hydra/blob/main/README.md#implementations);
-where the two differ in detail, the README's status column is authoritative and this page should be
-updated to match. For what is *published* where, see [[Releases]]; for release *policy*, see
-[[Release-policy]].
+where they differ, the README is authoritative and this page should be updated to match. For what is
+*published* where, see [[Releases]]; for release *policy*, [[Release-policy]].
 
-## The progression
+## Two capabilities, one provenance
 
-Support advances along a few related-but-distinct axes. A language is more supported the further it
-gets along each.
+A Hydra implementation is described by **what it can do** (its capabilities) and **how it relates to
+Hydra's own generation** (its provenance). These are independent — a linear "tier" would misrepresent
+them — so this page classifies along both.
 
-### 1. Coder maturity — what can be generated
+### The two capabilities
 
-- **Type-level coder.** Translates Hydra *types* into the target language. This is where a new
-  language starts: you can express Hydra's schemas, but not yet its programs.
-- **Two-level coder.** Translates both *types and terms*, conformance-preserving — the generated
-  terms behave identically to the source. This is the jump from "express the schema" to "express and
-  run the programs," and it is what the hydra-kernel test suite verifies.
+Hydra's pipeline has two halves that meet at typed terms (usually serialized as JSON — the interchange
+form):
 
-### 2. Head capability — can the language run Hydra
+- **Generation** — *typed terms → target-language code.* Emitting native source from already-typed
+  terms. This half runs no inference. It is what the two-level coder plus a host runtime provide, and
+  what the hydra-kernel test suite verifies.
+- **Authoring** — *source → typed terms.* Writing Hydra programs in a host-native DSL and running
+  **inference** to produce fully-typed terms. This is the harder half: it requires an inference
+  implementation efficient enough to type real programs at scale, which is gated by both the coder's
+  sophistication and the host language's own power (and may be impractical for some languages). Note the
+  *DSL surface itself is trivial to add*; the capability that matters is the inference behind it.
 
-A **head** is the realization of the Hydra kernel in a host language: generated code plus the
-hand-written runtime, primitives, and bootstrapping infrastructure that make Hydra usable *on* that
-host. Heads are graded by how far they take the hydra-kernel test suite (the [common test
-suite](Testing) that ensures every program behaves identically across languages):
+A language may have **generation only**, **authoring only** (rare), or **both** — in which case it is
+**end-to-end**: a program can travel the whole pipeline within it.
 
-- **No test runner** — the coder emits code, but the head cannot yet run the kernel test suite.
-- **Test runner, partial pass** — the head runs the suite, but not all tests pass.
-- **Complete** — all hydra-kernel tests pass. (A small set of cases is currently *ignored* pending
-  [#513](https://github.com/CategoricalData/hydra/issues/513); "complete" means all non-ignored tests
-  pass.)
+### Provenance: target vs. self-hosting
 
-### 3. Bootstrapping reach — which other languages it can host
+Independently of capability, an implementation is characterized by *how it came to be*:
 
-Complete heads are expected to **bootstrap each other**: starting from the JSON kernel, generate the
-hydra-kernel *main and test* sources into another language and call that language's test runner to
-demonstrate the tests pass there too. This is pairwise — a head may bootstrap some languages and not
-others.
+- **Target** — Hydra emits code *into* the language. Target-ness is about Hydra's coder, not about the
+  language hosting anything; a target need not run Hydra at all.
+- **Self-hosting** — the implementation is *generated from Hydra source* (the kernel written in Hydra)
+  and can regenerate itself. This is a closure property, not a capability: a hand-written-from-the-spec
+  implementation could be fully conformant yet not self-hosting. Per the
+  [specification](https://github.com/CategoricalData/hydra/blob/main/docs/specification/index.md#3-conformance),
+  self-hosting is *not* a conformance requirement.
+- **Mutually self-hosting** — participates in the cross-implementation bootstrap: generated from Hydra
+  via another host, and able to host the generation of others. Full bootstrap-matrix membership.
 
-- The **default bootstrapping run gates `main`**: Haskell, Java, and Python must all mutually
-  bootstrap (each generating and test-running the others) before any change lands on `main`.
-- Not all heads meet this bar for all other heads yet.
-  [#409](https://github.com/CategoricalData/hydra/issues/409) (everything-to-everything bootstrapping)
-  is closing the remaining gaps.
+**Conformance** (below) and **publication** (shipping versioned release artifacts) are two further,
+orthogonal flags noted per language.
 
-### 4. Effects — effectful vs. effect-less hosts
+## Classification of the current languages
 
-Now that Hydra supports effects, heads divide into **effectful** (the host can perform I/O and other
-effects, so the full kernel — including effectful tests — runs) and **effect-less** (the host cannot,
-so the head is complete only for the pure subset). An effect-less head is **complete for what it can
-express**; it is not an unfinished effectful head. A host without I/O (e.g. Coq, were it pursued) would
-be the first effect-less case — complete for the pure subset by design, not by immaturity. No
-effect-less head is in use today.
+Written as *[provenance] [capability] Hydra implementation*, e.g. "Java is a mutually-self-hosting,
+end-to-end Hydra implementation."
 
-### 5. Authoring — can sources be written in the language
+### End-to-end, mutually self-hosting
 
-The fullest expression of "translingual": can Hydra source modules be *authored* in the language
-(using a host-native DSL), not merely generated *into* it? An authoring language is both a place you
-write Hydra and a target everything else can be generated from.
+Both capabilities, in the bootstrap matrix, fully conformant, published. The implementations to build on.
 
-This is the frontier, and it is **orthogonal to the head tier** — a language can have a complete,
-production-supported head yet not (yet) support authoring. Demonstrated today in four languages:
+| Language | Capability | Self-hosting | Conformance | Published |
+|----------|-----------|--------------|-------------|-----------|
+| Haskell | end-to-end (reference authoring host; drives the build) | mutual | full | Hackage |
+| Java | end-to-end (build host) | mutual | full | Maven Central |
+| Python | end-to-end | mutual | full | PyPI + conda-forge |
+| Scala | end-to-end (build host) | mutual | full | Maven Central (Scala 3) |
 
-- **Haskell** — the original authoring language; most kernel and package modules have Haskell-based
-  sources.
-- **Java** (`hydra-java`), **Python** (`hydra-python`), and **Scala** (`hydra-scala`) — their coder
-  DSL sources are authored host-natively (in Java, Python, and Scala), and are the sole source of
-  truth for the generated output — demonstrating native authoring beyond Haskell.
+*Authoring for these four is verified — their coder DSLs are authored host-natively and are the source
+of truth for generated output.*
 
-No other language supports authoring translingual sources yet, though that is the plan for all of
-them.
+### Self-hosting, generation-only
 
-## Support tiers
+Generation-capable, self-hosting, fully conformant — but **authoring at scale is not yet established**
+(whether their inference can type real untyped programs into JSON at acceptable cost is unverified). They
+self-host as generation targets/hosts; adding an authoring DSL is trivial, but confirming
+authoring-at-scale is the open question that would make them end-to-end.
 
-The two extra columns capture distinctions worth stating plainly: **"Authoring"** is host-native DSL
-support for *writing* Hydra sources (the frontier — planned everywhere, demonstrated in H/J/P/S only);
-**"Published"** is whether versioned release artifacts actually ship for that language today
-(*published* / *ready, not yet* / *not yet*).
+| Language | Self-hosting | Conformance | Published | Notes |
+|----------|--------------|-------------|-----------|-------|
+| TypeScript | mutual (hosts all but Java — [stack-limit caveat](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-typescript/README.md)) | full | npm | all-pairs in progress (#409) |
+| Clojure | mutual | full | not yet | shares the Lisp coder/runtime |
+| Common Lisp | mutual | full | not yet | shares the Lisp coder/runtime |
+| Scheme | mutual | full | not yet | shares the Lisp coder/runtime |
+| Emacs Lisp | self-hosting (maturing) | full (as target) | not yet | shares the Lisp coder/runtime |
 
-### Tier 1 — Production-supported ("everything green")
+Full all-pairs bootstrapping across this set is tracked by
+[#409](https://github.com/CategoricalData/hydra/issues/409).
 
-Every axis is satisfied: a complete head, all non-ignored hydra-kernel tests pass, the language is in
-the `main` bootstrapping gate, published, and production-tested. These are the languages to build on
-in production.
+### Targets (not yet hosts)
 
-| Language | Head | Bootstrapping | Authoring | Published |
-|----------|------|---------------|-----------|-----------|
-| Haskell | Complete (reference / original bootstrap) | In the `main` gate (H⇄J⇄P) | ✅ (most modules) | ✅ Hackage |
-| Java | Complete | In the `main` gate (H⇄J⇄P) | ✅ (`hydra-java`) | ✅ Maven Central |
-| Python | Complete | In the `main` gate (H⇄J⇄P) | ✅ (`hydra-python`) | ✅ PyPI + conda-forge |
+Hydra emits into these; they do not (yet) host either capability.
 
-The Haskell/Java/Python triad is exactly the set that gates `main`: each must generate and test-run the
-others before any change lands.
+| Language | State |
+|----------|-------|
+| Go | Generation in progress — runtime scaffolding exists (`heads/go/`), coder works, not yet suite-green; on its way to a self-hosting generation implementation ([#289](https://github.com/CategoricalData/hydra/issues/289)). |
+| Rust | Two-level coder in `hydra-ext`; no runtime. A target. |
+| C++ | Two-level coder in `hydra-ext`; no runtime. A target. |
+| Coq | Generation-only target; no runtime. Were it given a runtime it would be a partial implementation, lacking `hydra.lib.effects` (the language has no I/O). |
+| WebAssembly | Generation-only target; runtime in progress. |
 
-### Tier 2 — Complete heads, not yet production-grade
+## Conformance completeness: full vs. partial
 
-Complete, self-hosting heads (all non-ignored hydra-kernel tests pass), but **less
-production-tested than the big three**. Dependable for development and self-hosting.
-**Scala** is now **published to Maven Central** (Scala 3) and is on track to reach the
-Tier-1 "everything green" bar in the 0.17 cycle; **TypeScript** is in much the same
-position, only slightly behind Scala (publish-ready, with a host-side stack-limit caveat — it can host
-every language except Java).
+Conformance means passing the **whole** hydra-kernel test suite — which **includes the effectful cases**
+(`hydra.lib.effects`, `hydra.lib.files`, and other effect-dependent libraries).
 
-| Language | Head | Bootstrapping | Authoring | Published |
-|----------|------|---------------|-----------|-----------|
-| Scala | Complete | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | ✅ (`hydra-scala`) | ✅ Maven Central (Scala 3) |
-| TypeScript | Complete (hosts all but Java — [stack-limit caveat](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-typescript/README.md)) | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | Planned | Ready, not yet (npm — [#492](https://github.com/CategoricalData/hydra/issues/492)) |
-| Clojure | Complete (shared Lisp runtime) | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | Planned | Not yet |
-| Scheme | Complete (shared Lisp runtime) | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | Planned | Not yet |
-| Common Lisp | Complete (shared Lisp runtime) | Not yet all-pairs ([#409](https://github.com/CategoricalData/hydra/issues/409)) | Planned | Not yet |
+- **Fully conformant** — passes the entire suite. Requires effect support (the host can perform I/O and
+  other effects).
+- **Partial** — passes only a subset, because it *lacks one or more libraries*. The canonical case is an
+  **effect-less** host, which cannot perform effects and so is missing `hydra.lib.effects` (and any
+  library that depends on it). A partial implementation is characterized by *what it lacks*, not
+  described as "complete for a subset."
 
-Full all-pairs bootstrapping for this tier is tracked by
-[#409](https://github.com/CategoricalData/hydra/issues/409) (the 8 × 8 everything-to-everything run).
-The four Lisp dialects share a single coder and runtime.
-
-### Tier 3 — Experimental
-
-Earlier-stage work. **Emacs Lisp** passes the test suite as a target but is still maturing as a host.
-A **head bud** has `heads/` runtime scaffolding but the head is still partial (no test runner /
-incomplete runtime / not yet test-suite-green); a **two-level coder** generates types and terms but
-has no `heads/` machinery, so it is a generation target, not a host. Useful for exploration and
-contribution, not for reliance.
-
-| Language | Kind | State |
-|----------|------|-------|
-| Emacs Lisp | Conformance target | Passes as target; maturing as a host; shares the Lisp runtime. |
-| Go | Head bud | `heads/go/` exists; coder works, runtime partial, not yet test-suite-green. |
-| WebAssembly | Head bud | `heads/wasm/` exists; in progress. |
-| Rust | Coder (no head yet) | Two-level coder in `hydra-ext`; no `heads/` machinery yet. |
-| C++ | Coder (no head yet) | Two-level coder in `hydra-ext`; no `heads/` machinery yet. |
-| Coq | In progress | Not yet used. A pure target (see the effects note above), so were it pursued it would be an effect-less head, complete only for the pure subset. |
+A host without I/O (e.g. Coq, were it given a runtime) would be a **partial implementation lacking
+`hydra.lib.effects`** — partial by the language's nature, not by immaturity. **No current host is
+partial:** every implementation that hosts the suite today is effectful, so this status is defined for
+completeness but has no present occupant (as with the "hand-written" provenance category).
 
 ## How a language advances
 
-Typical path: type-level coder → two-level coder → add `heads/` machinery (head bud) → passes the
-hydra-kernel suite as a target (conformance) → complete head with a test runner and full pass → mutual
-bootstrapping with other heads → published artifacts (production) → host-native authoring DSL (the
-frontier). The authoring step is orthogonal — a production-supported language need not have it yet —
-and is the plan for every language though demonstrated only in Haskell, Java, Python, and Scala today. An
-effect-less host (one without I/O) can reach "complete for the pure subset" but, by design, not full
-effectful completeness; none is in use today.
+Typical path: two-level coder (a *target*) → add runtime + test runner → **fully conformant** (passes
+the whole suite, effectful cases included; a host that cannot perform effects reaches only *partial*
+conformance) → **self-hosting** (regenerates from Hydra source) → **mutually self-hosting** (all-pairs
+bootstrap) → **published** artifacts → **authoring** (host-native DSL + inference at scale →
+end-to-end). The authoring step is the frontier and is *orthogonal* — a self-hosting, published
+implementation need not have it — and its hard part is inference at scale, not the DSL surface.
 
-The [README Implementations
-table](https://github.com/CategoricalData/hydra/blob/main/README.md#implementations) tracks the
-underlying Complete / In-progress head status that this page interprets. This tier model is descriptive
-of engineering maturity only; it is independent of the project's branding and 1.0 positioning, which
-are tracked separately ([#495](https://github.com/CategoricalData/hydra/issues/495)).
+This page is descriptive of what each implementation *is*. Branding and 1.0 positioning are tracked
+separately ([#495](https://github.com/CategoricalData/hydra/issues/495)); the technical requirements for
+language support at 1.0 are tracked in their own issue.

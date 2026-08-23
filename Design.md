@@ -420,6 +420,29 @@ libraries.
 
 ---
 
+## Laziness and evaluation order
+
+Hydra records **per-parameter strictness** as metadata: every value parameter of a primitive's
+`TermSignature` carries an `isLazy` flag (set via `lazySig`), telling coders which arguments a host must
+thunk. The mechanism, and how each host honors it, is documented under
+[Lazy evaluation and thunking](../docs/recipes/new-implementation.md#lazy-evaluation-and-thunking).
+
+Hydra deliberately does **not** carry a general *evaluation-order* construct — an explicit ordering of the
+parameters from which strictness would be derived. It was considered and rejected, because `isLazy` plus the
+parameters' declaration order already captures every case: strict, lazy, and conditionally lazy
+(`logic.ifElse`, whose branches are both lazy because exactly one is forced at runtime — a data-dependent
+choice a linear order could not express anyway). Evaluation order is unobservable for pure arguments, so it
+need not be specified; it becomes observable, and normative, only when a primitive sequences multiple
+*effectful* computations — the `hydra.lib.effects` combinators — whose ordering is fixed by the
+effect-sequencing contract ([#675](https://github.com/CategoricalData/hydra/issues/675)), not by general
+metadata.
+
+The reason, as elsewhere, is translingual economy: `isLazy` is a minimal, coder-consumable flag every host
+already honors, and a general order construct would be a redundant second mechanism — one that could
+contradict the flags while still deferring the only observable case to the effect contract.
+
+---
+
 ## Module-level dependencies
 
 Each Hydra module carries a `dependencies` field — the set of other modules
