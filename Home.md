@@ -11,6 +11,7 @@ Welcome to the Hydra wiki!
 - **[Main README](https://github.com/CategoricalData/hydra)** - Project overview and getting started
 - **[[Concepts]]** - Core concepts, type system, and design principles
 - **[[Design rationale|Design]]** - Why Hydra is the way it is: settled design decisions and their reasoning
+- **[[Design lineage|Design-lineage]]** - How the implementation relates to Hydra's original 2021 design document: what changed, and what did not
 - **[[Packaging]]** - The packaging model: packages, modules, definitions, and entity metadata
 - **[[Inference]]** - Type inference and checking: HM together with elaboration to System F
 - **[[Type classes|Type-classes]]** - The built-in classes (`equality`, `numeric`, `ordering`) and how constrained code maps to hosts without native type classes

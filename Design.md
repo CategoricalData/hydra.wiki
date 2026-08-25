@@ -10,6 +10,9 @@ justification inline.
 > Entries are settled decisions, not open questions. In-flight design exploration belongs in GitHub
 > issues; once a decision is made and stable, summarize the rationale here and link the issue.
 
+For how the implementation relates to Hydra's original 2021 design document — what changed over five
+years, and what did not — see [[Design lineage|Design-lineage]].
+
 ---
 
 ## Inheriting JSON syntax for printing and parsing conventions
