@@ -217,8 +217,14 @@ Published packages:
   [`hydra-rdf`](https://www.npmjs.com/package/hydra-rdf/v/0.17.6),
   [`hydra-pg`](https://www.npmjs.com/package/hydra-pg/v/0.17.6),
   [`hydra-typescript`](https://www.npmjs.com/package/hydra-typescript/v/0.17.6)
+- conda-forge (downstream of PyPI, via the hydra-python-feedstock):
+  [`hydra-kernel`](https://anaconda.org/conda-forge/hydra-kernel/files?version=0.17.6),
+  [`hydra-pg`](https://anaconda.org/conda-forge/hydra-pg/files?version=0.17.6),
+  [`hydra-python`](https://anaconda.org/conda-forge/hydra-python/files?version=0.17.6),
+  [`hydra-rdf`](https://anaconda.org/conda-forge/hydra-rdf/files?version=0.17.6)
 
-46 packages across five registries. As at 0.17.4 and 0.17.5, `hydra-ext` is published to Hackage and
+46 packages across five registries, plus the downstream conda-forge packages. As at 0.17.4 and 0.17.5,
+`hydra-ext` is published to Hackage and
 PyPI but not to Maven Central: it does not compile for the Java target
 ([#643](https://github.com/CategoricalData/hydra/issues/643)), and the Scala publish set has never
 included it.
@@ -309,8 +315,14 @@ Published packages:
   [`hydra-rdf`](https://www.npmjs.com/package/hydra-rdf/v/0.17.5),
   [`hydra-pg`](https://www.npmjs.com/package/hydra-pg/v/0.17.5),
   [`hydra-typescript`](https://www.npmjs.com/package/hydra-typescript/v/0.17.5)
+- conda-forge (downstream of PyPI, via the hydra-python-feedstock):
+  [`hydra-kernel`](https://anaconda.org/conda-forge/hydra-kernel/files?version=0.17.5),
+  [`hydra-pg`](https://anaconda.org/conda-forge/hydra-pg/files?version=0.17.5),
+  [`hydra-python`](https://anaconda.org/conda-forge/hydra-python/files?version=0.17.5),
+  [`hydra-rdf`](https://anaconda.org/conda-forge/hydra-rdf/files?version=0.17.5)
 
-46 packages across five registries. As at 0.17.4, `hydra-ext` is published to Hackage and PyPI but not
+46 packages across five registries, plus the downstream conda-forge packages. As at 0.17.4, `hydra-ext`
+is published to Hackage and PyPI but not
 to Maven Central: it does not compile for the Java target
 ([#643](https://github.com/CategoricalData/hydra/issues/643)), and the Scala publish set has never
 included it. It is expected to rejoin the Java set once that is fixed.
@@ -388,6 +400,11 @@ Published packages (published incrementally; this list grows as each registry's 
   [`hydra-rdf`](https://www.npmjs.com/package/hydra-rdf/v/0.17.4),
   [`hydra-pg`](https://www.npmjs.com/package/hydra-pg/v/0.17.4),
   [`hydra-typescript`](https://www.npmjs.com/package/hydra-typescript/v/0.17.4)
+- conda-forge (downstream of PyPI, via the hydra-python-feedstock):
+  [`hydra-kernel`](https://anaconda.org/conda-forge/hydra-kernel/files?version=0.17.4),
+  [`hydra-pg`](https://anaconda.org/conda-forge/hydra-pg/files?version=0.17.4),
+  [`hydra-python`](https://anaconda.org/conda-forge/hydra-python/files?version=0.17.4),
+  [`hydra-rdf`](https://anaconda.org/conda-forge/hydra-rdf/files?version=0.17.4)
 
 `hydra-ext` is published to Hackage and PyPI at 0.17.4 but not to Maven Central: it does not compile
 for the Java target ([#643](https://github.com/CategoricalData/hydra/issues/643)), and the Scala
