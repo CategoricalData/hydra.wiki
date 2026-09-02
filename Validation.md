@@ -142,6 +142,7 @@ Package-level checks:
 | `conflictingModuleName` | No two module namespaces may be identical when lowercased (a case-insensitive filesystem collision). |
 | `duplicateModuleName` | Module namespaces must be unique within a package. |
 | `invalidPackageName` | The package name matches the hyphen-lowercase regex. |
+| `nestedModuleName` | No module namespace may be a strict dotted-prefix of another module namespace in the same package (`hydra.codegen` and `hydra.codegen.docs` must not coexist). A mere string prefix that is not dot-delimited does not count — `hydra.foo` is not a prefix of `hydra.foobar`. Without this check, a definition like `hydra.codegen.docs.foo` is prefix-valid for both modules and `definitionNotInModuleName` cannot unambiguously assign ownership. See [#721](https://github.com/CategoricalData/hydra/issues/721). |
 
 Cross-universe check — the fatal gate introduced by
 [#574](https://github.com/CategoricalData/hydra/issues/574):
@@ -151,7 +152,7 @@ Cross-universe check — the fatal gate introduced by
 | `undeclaredDependency` | Every free name a module references (term free variables plus nominal type references; type-definition structural references) whose owner is known must be either the module itself or one of its directly declared `moduleDependencies`. This is **one-hop**, stricter than transitive resolution: a module must directly declare the dependency that owns any name it references, even if that name is also transitively reachable through some other declared dependency. Primitives are excluded. Every violation in a module is accumulated, not just the first. |
 
 The default profile, `kernelDefaultPackagingProfile`, classifies all seven module rules and all
-three package rules as errors, with no warnings; `maxErrors = 1`, `maxWarnings = 20`. It deliberately
+four package rules as errors, with no warnings; `maxErrors = 1`, `maxWarnings = 20`. It deliberately
 excludes `undeclaredDependency`, which is universe-scoped (a referenced name's owner can live in a
 different package than the referencing module) and is run separately from the per-package profile
 machinery.
@@ -232,7 +233,7 @@ every host, so a Cypher-derived graph produces identical verdicts everywhere.
 | Profile | Domain | Errors | Warnings | Excluded | maxErrors | maxWarnings |
 |---------|--------|--------|----------|----------|-----------|--------------|
 | `kernelDefaultCoreProfile` | Term/type validation | All core rules except `singleVariantUnion` | `singleVariantUnion` | — | 1 | 20 |
-| `kernelDefaultPackagingProfile` | Module/package validation (hydra-kernel) | All 7 module rules + 3 package rules | — | `undeclaredDependency` (run separately) | 1 | 20 |
+| `kernelDefaultPackagingProfile` | Module/package validation (hydra-kernel) | All 7 module rules + 4 package rules | — | `undeclaredDependency` (run separately) | 1 | 20 |
 | `kernelPackagingProfileWithDocWarnings` | Module/package validation (non-kernel packages) | Same rules minus the 3 below | `missingDocumentation`, `definitionsOutOfOrder`, `invalidDefinitionName` | `undeclaredDependency` | 1 | 10000 |
 | `defaultPgProfile` | Property-graph validation | All PG rules | — | — | 1 | 20 |
 | `defaultNeo4jProfile` | Neo4j validation (open-world) | All rules except closed-world | — | `noSuchLabel`, `noSuchType` | 1 | 20 |
