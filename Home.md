@@ -10,6 +10,7 @@ Welcome to the Hydra wiki!
 
 - **[Main README](https://github.com/CategoricalData/hydra)** - Project overview and getting started
 - **[[Concepts]]** - Core concepts, type system, and design principles
+- **[[Textual syntax by example|Textual-syntax-by-example]]** - Learn to read and write Hydra types and terms in the native syntax, by example
 - **[[Design rationale|Design]]** - Why Hydra is the way it is: settled design decisions and their reasoning
 - **[[Design lineage|Design-lineage]]** - How the implementation relates to Hydra's original 2021 design document: what changed, and what did not
 - **[[Packaging]]** - The packaging model: packages, modules, definitions, and entity metadata
