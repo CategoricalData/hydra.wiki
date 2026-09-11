@@ -17,6 +17,7 @@ Welcome to the Hydra wiki!
 - **[[Inference]]** - Type inference and checking: HM together with elaboration to System F
 - **[[Type classes|Type-classes]]** - The built-in classes (`equality`, `numeric`, `ordering`) and how constrained code maps to hosts without native type classes
 - **[[Effects]]** - The `effect<t>` type constructor, effect libraries (`hydra.lib.files`, `hydra.lib.system`), and effectful testing
+- **[[Regular expressions|Regular-expressions]]** - The `hydra.lib.regex` primitives and their translingual pattern syntax
 - **[DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide.md)** -
   Comprehensive guide to Hydra's domain-specific languages
 - **[Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md)** -
@@ -33,6 +34,7 @@ Welcome to the Hydra wiki!
 - **[[Releases]]** - Published package registries and historical release index
 - **[[Security]]** - Security posture, dependency surface, vulnerability reporting, and provenance
 - **[[Testing]]** - Hydra-kernel test suite and language-specific testing
+- **[[Benchmarking]]** - Cross-host performance benchmarking infrastructure and how to run it
 
 ## Package documentation
 
