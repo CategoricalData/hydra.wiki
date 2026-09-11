@@ -19,7 +19,7 @@ Welcome to the Hydra wiki!
 - **[[Effects]]** - The `effect<t>` type constructor, effect libraries (`hydra.lib.files`, `hydra.lib.system`), and effectful testing
 - **[[Regular expressions|Regular-expressions]]** - The `hydra.lib.regex` primitives and their translingual pattern syntax
 - **[DSL guide](https://github.com/CategoricalData/hydra/blob/main/docs/dsl-guide.md)** -
-  Comprehensive guide to Hydra's domain-specific languages
+  Full guide to Hydra's domain-specific languages
 - **[Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md)** -
   Detailed implementation guide covering type modules, DSLs, primitives, and coders
 - **[[Coding style]]** - Guiding principles and coding conventions
