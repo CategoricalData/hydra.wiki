@@ -30,6 +30,15 @@ Releases follow [semantic versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`)
 pre-1.0, minor versions may carry breaking changes; patch releases are reserved for fixes that do
 not change the kernel surface.
 
+From 1.0 onward, the consumed surfaces are frozen and the compatibility rules are normative: what
+a 1.x release may change (the additivity calculus), how deprecations and renames are expressed
+(`LifecycleInfo` plus forwarding-term aliases), and how the rules are enforced (a release-gating
+schema-diff that refuses any incompatible change in a 1.x line) are specified in
+[Backward compatibility and deprecation](https://github.com/CategoricalData/hydra/blob/main/docs/specification/compatibility.md)
+in the specification. In short: within 1.x, additive changes and deprecations are allowed, removals
+and other breaking changes are 2.0 events, and a deprecated surface is never removed before the
+next major release.
+
 ## Version synchronization
 
 All implementations share a **single version number**. There is no per-language versioning: a
