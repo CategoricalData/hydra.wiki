@@ -8,9 +8,17 @@ Do not append here; LOG.md is the event stream. This file holds current truth on
 
 ## Release cycle
 - 0.17.6 released 2026-08-31 (46 packages, five registries). 0.17.7 not yet begun.
-- OPEN PRE-RELEASE ITEM: hydra.json still has hostOverrides {"java": "local",
-  "python": "local"} — 0.17.6 migration shims, should drop now that hostVersion is
-  0.17.6. Alpha's to retire.
+- POST-PUBLISH ITEM (NOT a pre-release blocker): hydra.json hostOverrides {"java":
+  "local", "python": "local"} are the standard breaking-batch shims — they exist
+  because the published 0.17.6 hosts CANNOT build 0.17.7 (#719 added
+  decimal_variant_methods to the Python DSL wrapper that 0.17.6 lacks →
+  published-host regen AttributeErrors; Java side per #508 breaking batch). Per the
+  normal shim lifecycle (cf. 0.17.5 commit 0a7f22cfd7) they retire AFTER 0.17.7's
+  packages are published: bump hostVersion 0.17.6→0.17.7 + drop the override together,
+  riding the post-publish cycle-open bump. Dropping them BEFORE publish would break the
+  release build — that's the shim doing its job. "hostVersion=0.17.6 so they can drop"
+  was wrong (0.17.6 existing ≠ 0.17.6 sufficient-to-build-0.17.7). Alpha owns the
+  post-publish retirement.
 - Maven publishers ignore key selection: verify the KEYS fingerprint
   (AAB83F3B1F4E67754A50D506FC93F19114D72013) on the uploaded artifacts.
 
