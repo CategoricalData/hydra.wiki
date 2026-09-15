@@ -120,6 +120,112 @@ work.
 
 ## 0.17
 
+### 0.17.7 — 2026-09-15
+
+[CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0177---2026-09-14).
+
+Correctness-hardening point release, and the **final release on the 0.17.x line**. It closes a family
+of silent cross-host correctness bugs in the equality, ordering, integer-narrowing, decimal and string
+primitives, and adds the systematic test coverage that exposed them. No kernel-surface breaking
+changes.
+
+The theme is hosts silently disagreeing with one another while every test passed. New shared
+cross-host fixtures uncovered roughly a dozen primitives that returned wrong results on one or more
+non-Haskell hosts — `equal`/`compare` on collections, float equality, `bigintToIntN` narrowing,
+`parseUint*` bounds, and astral-plane string operations
+([#745](https://github.com/CategoricalData/hydra/issues/745),
+[#742](https://github.com/CategoricalData/hydra/issues/742)). Alongside them, `Literal.decimal` gains
+a real scale-preserving representation on every lossy-double host, and the generated
+`Literal.Decimal` `equals`/`compareTo` on Java, Python and Scala stop ignoring scale
+([#727](https://github.com/CategoricalData/hydra/issues/727),
+[#719](https://github.com/CategoricalData/hydra/issues/719)); the `scaleDistinctTestNames` skip list
+that had been masking the gap on five hosts is deleted.
+
+Also fixed: the Java coder's recursive parametric union decoder now emits an explicit type
+application instead of an untyped lambda
+([#740](https://github.com/CategoricalData/hydra/issues/740)); Python's `hydra.lib.equality`/`ordering`
+now satisfy IEEE `totalOrder` for `NaN` and signed zero
+([#720](https://github.com/CategoricalData/hydra/issues/720)); the kernel JSON decoder rejects an
+`Either` object carrying both `left` and `right` keys
+([#743](https://github.com/CategoricalData/hydra/issues/743)); and two `kernelDefaultCoreProfile`
+correctness defects are repaired ([#722](https://github.com/CategoricalData/hydra/issues/722)).
+
+On the infrastructure side, module cache freshness becomes a Merkle hash over each module's dependency
+closure ([#701](https://github.com/CategoricalData/hydra/issues/701)), `hydra.paths` is reshaped onto
+the term-graph model ([#716](https://github.com/CategoricalData/hydra/issues/716)), the remaining
+hand-coded host build logic is promoted into `hydra.build.*` with Java as the definitive second host
+([#559](https://github.com/CategoricalData/hydra/issues/559)), and the shared `~/.stack` build slot
+([#730](https://github.com/CategoricalData/hydra/issues/730)) was made portable to macOS — `flock(1)`
+is util-linux and absent there, which had left `sync`, `test`, `bootstrap` and `prepare-release`
+unrunnable on every Mac in the fleet.
+
+Published packages:
+
+- Hackage:
+  [`hydra`](https://hackage.haskell.org/package/hydra-0.17.7),
+  [`hydra-kernel`](https://hackage.haskell.org/package/hydra-kernel-0.17.7),
+  [`hydra-build`](https://hackage.haskell.org/package/hydra-build-0.17.7),
+  [`hydra-haskell`](https://hackage.haskell.org/package/hydra-haskell-0.17.7),
+  [`hydra-ext`](https://hackage.haskell.org/package/hydra-ext-0.17.7),
+  [`hydra-jvm`](https://hackage.haskell.org/package/hydra-jvm-0.17.7),
+  [`hydra-java`](https://hackage.haskell.org/package/hydra-java-0.17.7),
+  [`hydra-python`](https://hackage.haskell.org/package/hydra-python-0.17.7),
+  [`hydra-scala`](https://hackage.haskell.org/package/hydra-scala-0.17.7),
+  [`hydra-lisp`](https://hackage.haskell.org/package/hydra-lisp-0.17.7),
+  [`hydra-typescript`](https://hackage.haskell.org/package/hydra-typescript-0.17.7),
+  [`hydra-rdf`](https://hackage.haskell.org/package/hydra-rdf-0.17.7),
+  [`hydra-pg`](https://hackage.haskell.org/package/hydra-pg-0.17.7)
+- Maven Central (Scala, group `net.fortytwo.hydra.scala`, Scala 3 `_3` artifacts):
+  [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-kernel_3/0.17.7),
+  [`hydra-build`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-build_3/0.17.7),
+  [`hydra-haskell`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-haskell_3/0.17.7),
+  [`hydra-jvm`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-jvm_3/0.17.7),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-java_3/0.17.7),
+  [`hydra-python`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-python_3/0.17.7),
+  [`hydra-scala`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-scala_3/0.17.7),
+  [`hydra-lisp`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-lisp_3/0.17.7),
+  [`hydra-typescript`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-typescript_3/0.17.7),
+  [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-rdf_3/0.17.7),
+  [`hydra-pg`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-pg_3/0.17.7)
+- Maven Central (Java, group `net.fortytwo.hydra.java`):
+  [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-kernel/0.17.7),
+  [`hydra-build`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-build/0.17.7),
+  [`hydra-haskell`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-haskell/0.17.7),
+  [`hydra-jvm`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-jvm/0.17.7),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-java/0.17.7),
+  [`hydra-python`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-python/0.17.7),
+  [`hydra-scala`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-scala/0.17.7),
+  [`hydra-lisp`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-lisp/0.17.7),
+  [`hydra-typescript`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-typescript/0.17.7),
+  [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-rdf/0.17.7),
+  [`hydra-pg`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-pg/0.17.7)
+- PyPI:
+  [`hydra-kernel`](https://pypi.org/project/hydra-kernel/0.17.7/),
+  [`hydra-build`](https://pypi.org/project/hydra-build/0.17.7/),
+  [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.17.7/),
+  [`hydra-pg`](https://pypi.org/project/hydra-pg/0.17.7/),
+  [`hydra-ext`](https://pypi.org/project/hydra-ext/0.17.7/),
+  [`hydra-python`](https://pypi.org/project/hydra-python/0.17.7/)
+- npm:
+  [`hydra-kernel`](https://www.npmjs.com/package/hydra-kernel/v/0.17.7),
+  [`hydra-build`](https://www.npmjs.com/package/hydra-build/v/0.17.7),
+  [`hydra-rdf`](https://www.npmjs.com/package/hydra-rdf/v/0.17.7),
+  [`hydra-pg`](https://www.npmjs.com/package/hydra-pg/v/0.17.7),
+  [`hydra-typescript`](https://www.npmjs.com/package/hydra-typescript/v/0.17.7)
+
+46 packages across five registries. As at 0.17.4 through 0.17.6, `hydra-ext` is published to Hackage
+and PyPI but excluded from the Maven Central channels, where it does not yet compile for Java
+([#643](https://github.com/CategoricalData/hydra/issues/643)).
+
+The canonical signed source archive carries the release key declared in the repository's `KEYS` file
+(`AAB83F3B1F4E67754A50D506FC93F19114D72013`). The Maven Central artifacts, however, carry the
+maintainer's older default key (`CB1A1E881899A1C4376E3A0397EB6C4FDF117D8A`) — the same key 0.17.5 and
+earlier shipped, and a regression from 0.17.6. Both Maven publishers ignore the key selection they
+document and fall back to gpg's default unless a key is pinned explicitly, and the pin was not set for
+this run. The signatures are valid and the key is a published key of the maintainer; only the identity
+differs from the one `KEYS` declares. Maven Central is immutable, so this cannot be corrected in place.
+Both publish scripts now refuse to upload without an explicitly pinned signing key.
+
 ### 0.17.6 — 2026-08-31
 
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0176---2026-08-30).
