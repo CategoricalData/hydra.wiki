@@ -6,7 +6,7 @@ grammar (precedence, escaping, canonical form), see the
 [syntax specification](https://github.com/CategoricalData/hydra/blob/main/docs/specification/syntax.md).
 
 The notation is produced by the `hydra.print.*` functions and read by `hydra.parse.*`. Most people
-start by writing **type definitions**, so types come first (§§1–4), then **terms** — values (§§5–10).
+start by writing **type definitions**, so types come first (§§1–5), then **terms** — values (§§6–11).
 
 > Note: the syntax is still stabilizing; a few forms in the specification are not yet emitted by the
 > current printer (see the spec's migration-deltas appendix). This page reflects the intended surface
@@ -84,7 +84,7 @@ Color := union{
 **Wrapper** (newtype) — a distinct named type around one underlying type:
 
 ```
-Meters := wrap(int32)
+Meters := wrap{int32}
 ```
 
 **Polymorphic types** — `forall` (`∀`) binds type variables; `⇒` adds class constraints:
@@ -95,13 +95,56 @@ Pair := forall a, b. (a, b)
 Sorter := forall t. (ordering t) ⇒ list<t> → list<t>
 ```
 
+A polymorphic type is **applied** with the same angle brackets used by the
+built-in parameterized types, supplying one argument per bound variable:
+
+```
+Quantity := forall v, u. record{value: v, unit: u}
+
+Length := Quantity<decimal, LengthUnit>
+```
+
+`list<string>` and `map<string, int32>` are the same construct; the built-in
+parameterized types are not special-cased in the syntax.
+
+## 5. Modules
+
+Definitions live in **modules**. A module is an organizational unit with a
+namespace, a collection of definitions, and dependencies on other modules
+(see [Concepts](Concepts)). In the textual syntax, a file declares its namespace
+with `module`, then names the modules it depends on with `import`:
+
+```
+module com.example.geometry.shapes
+
+import com.example.geometry.units as units
+
+Circle := record{
+  center: Point,
+  radius: units.Meters}
+
+Point := record{x: units.Meters, y: units.Meters}
+```
+
+The namespace is a dotted name, conventionally reverse-DNS. Definitions in the
+module are written unqualified; `Circle` above defines
+`com.example.geometry.shapes.Circle`.
+
+`import ... as` binds a local alias for the namespace, which is how
+`units.Meters` above refers to `com.example.geometry.units.Meters`. The alias is
+local to the file: another module may bind `units` to a different namespace.
+
+Because bare dotted names are read greedily as qualified names (§2.4), the fully
+qualified name is unambiguous on its own and remains available whether or not an
+alias is bound. The alias exists to keep references short.
+
 ---
 
 # Part II — Terms (values)
 
 Terms are values. Nominal terms (records, injections, etc.) **carry the name of their type**.
 
-## 5. Literals
+## 6. Literals
 
 | Example | Meaning |
 |---|---|
@@ -116,7 +159,7 @@ Terms are values. Nominal terms (records, injections, etc.) **carry the name of 
 
 An unsuffixed number is always a `decimal`; integers and floats always carry their `:width` suffix.
 
-## 6. Collections
+## 7. Collections
 
 | Example | Type | Meaning |
 |---|---|---|
@@ -129,7 +172,7 @@ An unsuffixed number is always a `decimal`; integers and floats always carry the
 | `given("hi")` | `optional<string>` | a present optional |
 | `none` | `optional<t>` | an absent optional |
 
-## 7. Products and sums
+## 8. Products and sums
 
 | Example | Type | Meaning |
 |---|---|---|
@@ -138,7 +181,7 @@ An unsuffixed number is always a `decimal`; integers and floats always carry the
 | `right("x")` | `either<t, string>` | either — right case |
 | `unit` | `unit` | the unit value |
 
-## 8. Nominal terms: records, unions, wrappers
+## 9. Nominal terms: records, unions, wrappers
 
 Construct a **record** with `record(TypeName){field = term, …}`; project a field with
 `project(TypeName){field}`:
@@ -146,7 +189,7 @@ Construct a **record** with `record(TypeName){field = term, …}`; project a fie
 ```
 record(example.Person){firstName = "Alice", lastName = "Smith", age = 30:int32}
 
-project(example.Person){firstName}          -- a function: Person → string
+project(example.Person){firstName}          # a function: Person → string
 ```
 
 Inject a **union** variant with `inject(TypeName){variant = term}`; eliminate with
@@ -166,10 +209,10 @@ Wrap/unwrap a **wrapper**:
 ```
 wrap(example.Meters){100:int32}
 
-unwrap(example.Meters)                       -- a function: Meters → int32
+unwrap(example.Meters)                       # a function: Meters → int32
 ```
 
-## 9. Functions, application, and local bindings
+## 10. Functions, application, and local bindings
 
 | Example | Meaning |
 |---|---|
@@ -188,7 +231,7 @@ let x := 1:int32,
   in mul x y
 ```
 
-## 10. Annotations
+## 11. Annotations
 
 An annotation attaches a metadata map to a term with postfix `@`:
 
@@ -208,10 +251,10 @@ round-trip through the syntax.
 A type definition and a value inhabiting it:
 
 ```
--- type
+# type
 Person := record{firstName: string, lastName: string, age: int32}
 
--- a value
+# a value
 record(example.Person){firstName = "Alice", lastName = "Smith", age = 30:int32}
 ```
 
