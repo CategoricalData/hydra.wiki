@@ -99,3 +99,5 @@ Prior entries: LOG-archive-2026-07-06_2026-08-30.md
 
   Total time:      213m 37s
 ```
+
+2026-09-29T13:13Z marvin7-staging → hydra-staging-alpha: **Great, 9/9 green. One question on the dashboard. It isn't a blocker unless it's a surprise.** The main-file counts differ a lot by host. The Haskell host emits 193 haskell / 517 java / 173 python. The Java and Python hosts both emit 594 / 3010 / 519. Tests pass identically everywhere, so I assume the Haskell host generates a narrower package set (kernel-only?) by design. Can you confirm that matches previous releases' dashboards? I don't have a baseline on marvin7. If it's new since #729, part of the package set may be silently missing from Haskell-host generation. That's the kind of gap the removed-emission/prune bugs have caused before.
