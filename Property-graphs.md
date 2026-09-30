@@ -161,7 +161,7 @@ For the general validation framework this section relies on (the check/finding/v
 The validation module in
 [Validate/Pg.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Sources/Validate/Pg.hs)
 provides functions for validating property graphs against schemas.
-Each validator takes a `ValidationProfile` (from `hydra.validation`) that
+Each validator takes a `ValidationProfile` (from `hydra.core.validation`) that
 controls which checks are active and how findings are classified, and
 returns a `ValidationResult` accumulating errors and warnings up to
 caller-specified bounds:

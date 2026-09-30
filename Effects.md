@@ -79,9 +79,9 @@ primitive signatures, see
 
 ## Standard combinators
 
-The `hydra.lib.effects` module provides the standard combinators for working with
+The `hydra.core.lib.effects` module provides the standard combinators for working with
 effects.
-It is analogous to modules such as `hydra.lib.optionals` and `hydra.lib.eithers`.
+It is analogous to modules such as `hydra.core.lib.optionals` and `hydra.core.lib.eithers`.
 
 The primitive set is:
 
@@ -108,7 +108,7 @@ mapOptional : (a -> effect<b>) -> optional<a> -> effect<optional<b>>
 `bind` sequences effects, passing the first result to a function which produces
 the next effect.
 The other combinators follow patterns already used by libraries such as
-`hydra.lib.optionals`, `hydra.lib.eithers`, and `hydra.lib.lists`.
+`hydra.core.lib.optionals`, `hydra.core.lib.eithers`, and `hydra.core.lib.lists`.
 `foldl` and `mapList` sequence list elements from left to right.
 There is no `fail` primitive in this model.
 
@@ -129,7 +129,7 @@ Then the effect itself produces an `either<FileError, binary>`.
 The `left` case is an ordinary Hydra value, not a hidden host exception.
 
 This avoids having two incompatible error mechanisms, such as an unstructured
-`string`-based `fail` in `hydra.lib.effects` plus structured `either<e, t>`
+`string`-based `fail` in `hydra.core.lib.effects` plus structured `either<e, t>`
 results in domain-specific libraries.
 
 Host interpretation can still fail catastrophically or operationally, for example
@@ -140,7 +140,7 @@ constructed by `effect<t>`.
 ## Domain-specific effect libraries
 
 Domain libraries expose effectful operations by returning `effect<t>`.
-The first such library is `hydra.lib.files`, which provides file-system operations:
+The first such library is `hydra.core.lib.files`, which provides file-system operations:
 
 ```hydra
 appendFile      : FilePath -> binary -> effect<either<FileError, unit>>
@@ -160,9 +160,9 @@ The `boolean` argument to `copy`, `createDirectory`, and `removeDirectory` selec
 recursive behavior.
 File contents are `binary` (not `string`): reads and writes move raw bytes, so the
 host moves the data without imposing a text encoding.
-To work with text, decode/encode explicitly with `hydra.lib.text` (see below).
+To work with text, decode/encode explicitly with `hydra.core.lib.text` (see below).
 
-The second such library is `hydra.lib.system`, Hydra's "System Interfaces" library —
+The second such library is `hydra.core.lib.system`, Hydra's "System Interfaces" library —
 process execution, the environment, and the clock (the capabilities of the POSIX XSH
 volume, which holds `system()`/`getenv` and `clock_gettime` alike):
 
@@ -180,24 +180,24 @@ writeStdout            : binary -> effect<either<SystemError, unit>>
 
 `execute` runs a program directly (no shell), capturing stdout and stderr as `binary`
 and the exit code; `Command` carries the program, arguments, and an optional working
-directory and replacement environment. Like `hydra.lib.files`, it uses a small
-POSIX-based vocabulary (`hydra.system`, `hydra.error.system`) so signatures stay
+directory and replacement environment. Like `hydra.core.lib.files`, it uses a small
+POSIX-based vocabulary (`hydra.core.system`, `hydra.core.error.system`) so signatures stay
 self-describing.
 
 `readStdin`, `writeStdout`, and `writeStderr` give a Hydra program its own standard
 streams — distinct from `execute`, which captures a *child* process's streams. They
 work in raw `binary` (POSIX file descriptors 0/1/2), so a program that produces or
-consumes text decodes/encodes explicitly with `hydra.lib.text`. This closes the gap
+consumes text decodes/encodes explicitly with `hydra.core.lib.text`. This closes the gap
 that otherwise left a Hydra program mute: any orchestrator, CLI tool, or progress
 reporter needs to read stdin and write stdout/stderr directly.
 
 Other effectful libraries may cover randomness, networking, databases, or
 application-specific host capabilities.
 
-### Supporting types: `hydra.file`, `hydra.system`, and `hydra.time`
+### Supporting types: `hydra.core.file`, `hydra.core.system`, and `hydra.core.time`
 
-`hydra.lib.files` and `hydra.lib.system` are built on small POSIX-based type
-vocabularies (`hydra.file`, `hydra.system`, and the shared `hydra.time`), so
+`hydra.core.lib.files` and `hydra.core.lib.system` are built on small POSIX-based type
+vocabularies (`hydra.core.file`, `hydra.core.system`, and the shared `hydra.core.time`), so
 signatures stay self-describing rather than using bare strings and integers:
 
 - **`FilePath`** — a host file-system path (a POSIX *pathname*, XBD §3.254),
@@ -207,23 +207,23 @@ signatures stay self-describing rather than using bare strings and integers:
 - **`FileStatus`** — the subset of POSIX `struct stat` Hydra exposes:
   `fileType`, `size` (bytes), `modificationTime`, and the optional `accessTime`
   and `statusChangeTime`.
-- **`Command`** / **`ProcessResult`** (in `hydra.system`) — the inputs and outputs
+- **`Command`** / **`ProcessResult`** (in `hydra.core.system`) — the inputs and outputs
   of `execute`: a program plus arguments, optional working directory and environment;
   and the captured `exitCode` (a **`StatusCode`**), `stdout`, and `stderr` (`binary`).
 - **`EnvironmentVariable`** — an environment-variable *name* (a `wrap` of `string`).
-- **`Timespec`** (in `hydra.time`) — the POSIX `struct timespec`: `seconds`
+- **`Timespec`** (in `hydra.core.time`) — the POSIX `struct timespec`: `seconds`
   (`int64`, signed, since the Unix Epoch) and `nanoseconds` (`uint32`, in
   `[0, 999999999]`). Both file timestamps and `getTime` use this type.
 
-`FileError` and `SystemError` (in `hydra.error.file` / `hydra.error.system`) are the
+`FileError` and `SystemError` (in `hydra.core.error.file` / `hydra.core.error.system`) are the
 structured error types returned in the `left` branch of file and system results — e.g.
 not-found / already-exists / permission-denied / invalid-path for files, and
 command-not-found / permission-denied / invalid-working-directory / interrupted / other
 for system calls.
 
-### Text codecs: `hydra.lib.text`
+### Text codecs: `hydra.core.lib.text`
 
-Because file contents are `binary`, `hydra.lib.text` provides the bridge to and
+Because file contents are `binary`, `hydra.core.lib.text` provides the bridge to and
 from text:
 
 ```hydra
@@ -262,7 +262,7 @@ continuation passed to `bind`.
 The possible file error is also explicit in the result type.
 Here `contents` is the `binary` produced by the read, passed straight to the write;
 a program that needed the bytes as text would decode them with
-`hydra.lib.text.decodeUtf8` first.
+`hydra.core.lib.text.decodeUtf8` first.
 
 ## Execution boundary
 
@@ -337,7 +337,7 @@ this deferral is never needed again is
 
 - Which additional effect libraries (randomness, networking, databases)
   should the standard library grow next? (Console I/O now exists via the
-  `hydra.lib.system` standard-stream primitives above.)
+  `hydra.core.lib.system` standard-stream primitives above.)
 - What conventions should hosts use for discovering and running `effect<unit>`
   entry points?
 - Should the effectful-test temporary directory become configurable (it is the

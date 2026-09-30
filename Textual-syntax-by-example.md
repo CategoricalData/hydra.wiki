@@ -5,7 +5,7 @@ and types — by example. It is a learning and quick-reference companion; for th
 grammar (precedence, escaping, canonical form), see the
 [syntax specification](https://github.com/CategoricalData/hydra/blob/main/docs/specification/syntax.md).
 
-The notation is produced by the `hydra.print.*` functions and read by `hydra.parse.*`. Most people
+The notation is produced by the `hydra.core.print.*` functions and read by `hydra.core.parse.*`. Most people
 start by writing **type definitions**, so types come first (§§1–5), then **terms** — values (§§6–11).
 
 > Note: the syntax is still stabilizing; a few forms in the specification are not yet emitted by the
@@ -258,11 +258,11 @@ Person := record{firstName: string, lastName: string, age: int32}
 record(example.Person){firstName = "Alice", lastName = "Smith", age = 30:int32}
 ```
 
-A small polymorphic function (pairs are taken apart with the `hydra.lib.pairs` primitives `first` and
+A small polymorphic function (pairs are taken apart with the `hydra.core.lib.pairs` primitives `first` and
 `second`, applied as ordinary functions):
 
 ```
-let swap := λp. (hydra.lib.pairs.second p, hydra.lib.pairs.first p)
+let swap := λp. (hydra.core.lib.pairs.second p, hydra.core.lib.pairs.first p)
   in swap (1:int32, "x")
 ```
 

@@ -6,7 +6,7 @@ It explains the model as a concept; for where this code physically lives, see
 
 The packaging types are defined in
 [Hydra/Sources/Kernel/Types/Packaging.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Types/Packaging.hs),
-in the `hydra.packaging` namespace.
+in the `hydra.core.packaging` namespace.
 
 ## The model at a glance
 
@@ -51,7 +51,7 @@ independently of any host language; for how primitives are added and implemented
 A `Module` is a logical collection of definitions in a single namespace.
 It has:
 
-- a **name** (a `ModuleName`, e.g. `hydra.core`), which is the common prefix for every
+- a **name** (a `ModuleName`, e.g. `hydra.core.model`), which is the common prefix for every
   definition name in the module;
 - optional **metadata**;
 - a list of **dependencies** on other modules;
@@ -95,14 +95,14 @@ host** — the build does not always need to rebuild a host from the current sou
 
 This rests entirely on the **forward-compatibility of the data model**.
 A previously-published host can process the current build's data only if the `Module` type and its
-dependencies — the core of `hydra.core` and `hydra.packaging` — have not changed in a backward-incompatible
+dependencies — the core of `hydra.core.model` and `hydra.core.packaging` — have not changed in a backward-incompatible
 way since that host was released.
 In other words, data produced by the newer build must remain readable by the older host.
 When that holds, an older published host produces output equivalent to a freshly-built current host, and
 the build can safely consume the published artifact (from Maven Central, PyPI, or Hackage) instead of
 rebuilding locally.
 
-The stability of `hydra.core` and `hydra.packaging` is therefore not incidental — it is the foundation
+The stability of `hydra.core.model` and `hydra.core.packaging` is therefore not incidental — it is the foundation
 that makes versioned, self-bootstrapping builds possible.
 
 In practice, the build consumes published hosts **by default** — the Java coder from Maven Central, the
@@ -122,7 +122,7 @@ Any packaging entity — a package, a module, or a definition — may carry an o
 - **description** — an optional, concise one-line human-readable summary of the entity.
 - **comments** — zero or more long-form prose notes: cross-cutting semantic conventions,
   caveats, and references that would otherwise be repeated across the entity's constituents.
-  For example, a comment on the `hydra.lib.chars` module can state once that all of its
+  For example, a comment on the `hydra.core.lib.chars` module can state once that all of its
   primitives interpret their argument as a Unicode code point, rather than repeating that
   on every predicate.
 - **seeAlso** — typed cross-references to related entities, for navigation and documentation.

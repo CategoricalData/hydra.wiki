@@ -1,6 +1,6 @@
 # Regular expressions in Hydra
 
-Hydra's `hydra.lib.regex` primitives — `find`, `findAll`, `matches`, `replace`, `replaceAll`, `split` —
+Hydra's `hydra.core.lib.regex` primitives — `find`, `findAll`, `matches`, `replace`, `replaceAll`, `split` —
 operate on regular-expression *patterns* given as strings.
 Historically each Hydra host delegated these primitives to its native engine
 (`java.util.regex` on the JVM, Python's `re`, `Text.Regex.TDFA` on Haskell, JavaScript's `RegExp`, and
@@ -15,7 +15,7 @@ per-host translation rules live in the contributor-facing
 
 ## The model
 
-A Hydra regular expression is parsed into a host-independent abstract syntax tree (the `hydra.regex`
+A Hydra regular expression is parsed into a host-independent abstract syntax tree (the `hydra.core.regex`
 kernel type), and each host translates that tree into its own engine's dialect.
 The public `string → string` translation on any target is `print.<target>.regex ∘ parse.regex`:
 parse the pattern once into the shared AST, then render it into the target dialect.
@@ -85,6 +85,6 @@ These may be added to an advanced tier in future, each with an explicit per-host
 ## See also
 
 - [Regex specification](https://github.com/CategoricalData/hydra/blob/main/docs/specification/regex.md)
-  — the formal grammar (BNF), the `hydra.regex` AST, per-dialect rendering rules, and the host-engine
+  — the formal grammar (BNF), the `hydra.core.regex` AST, per-dialect rendering rules, and the host-engine
   survey.
 - Issue [#567](https://github.com/CategoricalData/hydra/issues/567) — the design and tracking issue.

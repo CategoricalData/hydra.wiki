@@ -94,7 +94,7 @@ generated from the corresponding types.
 
 Hydra names are converted to IRIs using a URN-based scheme:
 
-- **Type IRIs**: `urn:{hydra.name}` (e.g., `urn:hydra.core.Type`)
+- **Type IRIs**: `urn:{hydra.name}` (e.g., `urn:hydra.core.model.Type`)
 - **Property IRIs**: `urn:{namespace}#{localName}` derived from record and field names
 - **Map key IRIs**: `urn:key:{key}`
 - **Blank nodes**: Generated with sequential IDs (`_:b0`, `_:b1`, etc.)

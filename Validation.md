@@ -24,7 +24,7 @@ verdicts, because they are running the same generated logic — not two independ
 that happen to agree today. This is the whole point of building validation as a Hydra package rather
 than as host-specific glue: verdicts are guaranteed identical by construction, not by convention.
 
-## The framework types — `hydra.validation`
+## The framework types — `hydra.core.validation`
 
 Source: [`Hydra/Sources/Kernel/Types/Validation.hs`](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Types/Validation.hs).
 
@@ -37,8 +37,8 @@ Source: [`Hydra/Sources/Kernel/Types/Validation.hs`](https://github.com/Categori
 - `maxWarnings: int32` — soft upper bound on collected warnings; once reached, further warning
   matches are silently dropped, but the traversal is not terminated by this.
 
-A rule's fully qualified name has the form `hydra.error.<package>.<UnionType>.<variant>`, for example
-`hydra.error.core.InvalidTermError.duplicateBinding`. A rule whose name is in neither `errorRules`
+A rule's fully qualified name has the form `hydra.<pkg>.error.<module>.<UnionType>.<variant>`, for example
+`hydra.core.error.model.InvalidTermError.duplicateBinding`. A rule whose name is in neither `errorRules`
 nor `warningRules` is **silently skipped** — its check function is never even evaluated for that
 profile. Setting `maxErrors = 1` reproduces the legacy "first error wins" behavior that Hydra used
 before profiles existed.
@@ -53,16 +53,17 @@ affect that judgment.
 
 ## Module-naming convention
 
-Validation constraint modules use the `hydra.validate.*` namespace — for example
-`hydra.validate.core`, `hydra.validate.packaging`, `hydra.validate.pg`, `hydra.validate.neo4j`. This
-is distinct from `hydra.validation`, which is reserved for the framework types themselves
+Validation constraint modules use the `hydra.<pkg>.validate.*` namespace — for example
+`hydra.core.validate.model`, `hydra.core.validate.packaging`, `hydra.pg.validate.model`,
+`hydra.pg.validate.neo4j`. This is distinct from `hydra.core.validation`, which is reserved for the
+framework types themselves
 (`ValidationProfile`, `ValidationResult`).
 
 ## Constraint reference
 
 ### hydra-kernel
 
-#### `hydra.validate.core` — term and type validation
+#### `hydra.core.validate.model` — term and type validation
 
 Source: [`Hydra/Sources/Kernel/Terms/Validate/Core.hs`](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Terms/Validate/Core.hs).
 
@@ -119,7 +120,7 @@ The default profile, `kernelDefaultCoreProfile`, classifies every rule above as 
 choice (an extensible variant kept as a union from the start so a second variant is a non-breaking
 addition later). `maxErrors = 1`, `maxWarnings = 20`.
 
-#### `hydra.validate.packaging` — module and package validation
+#### `hydra.core.validate.packaging` — module and package validation
 
 Source: [`Hydra/Sources/Kernel/Terms/Validate/Packaging.hs`](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Terms/Validate/Packaging.hs).
 
@@ -131,7 +132,7 @@ Module-level checks:
 | `missingDocumentation` | Every top-level definition must carry a non-empty description annotation at its outermost layer. |
 | `invalidDefinitionName` | Term/primitive local names match camelCase; type local names match PascalCase (`^[A-Z][a-zA-Z0-9]*$`, no underscores). |
 | `definitionNotInModuleName` | Every definition name must have the module's namespace as a dotted prefix. |
-| `definitionsOutOfOrder` | The module's definitions list must be sorted ascending by local name. Hand-written Source modules only — generator-derived modules (`hydra.dsl.*`, `hydra.encode.*`, `hydra.decode.*`) use semantic grouping instead and are exempt. |
+| `definitionsOutOfOrder` | The module's definitions list must be sorted ascending by local name. Hand-written Source modules only — generator-derived modules (`hydra.<pkg>.dsl.*`, `hydra.<pkg>.encode.*`, `hydra.<pkg>.decode.*`) use semantic grouping instead and are exempt. |
 | `duplicateDefinitionName` | Definition names must be unique within a module. |
 | `invalidModuleNameConvention` | The module namespace matches the dotted-lowercase namespace regex. |
 
@@ -142,7 +143,7 @@ Package-level checks:
 | `conflictingModuleName` | No two module namespaces may be identical when lowercased (a case-insensitive filesystem collision). |
 | `duplicateModuleName` | Module namespaces must be unique within a package. |
 | `invalidPackageName` | The package name matches the hyphen-lowercase regex. |
-| `nestedModuleName` | No module namespace may be a strict dotted-prefix of another module namespace in the same package (`hydra.codegen` and `hydra.codegen.docs` must not coexist). A mere string prefix that is not dot-delimited does not count — `hydra.foo` is not a prefix of `hydra.foobar`. Without this check, a definition like `hydra.codegen.docs.foo` is prefix-valid for both modules and `definitionNotInModuleName` cannot unambiguously assign ownership. See [#721](https://github.com/CategoricalData/hydra/issues/721). |
+| `nestedModuleName` | No module namespace may be a strict dotted-prefix of another module namespace in the same package (`hydra.core.codegen` and `hydra.core.codegen.docs` must not coexist). A mere string prefix that is not dot-delimited does not count — `hydra.foo` is not a prefix of `hydra.foobar`. Without this check, a definition like `hydra.core.codegen.docs.foo` is prefix-valid for both modules and `definitionNotInModuleName` cannot unambiguously assign ownership. See [#721](https://github.com/CategoricalData/hydra/issues/721). |
 
 Cross-universe check — the fatal gate introduced by
 [#574](https://github.com/CategoricalData/hydra/issues/574):
@@ -181,7 +182,7 @@ a package's validation strictness is data it owns rather than a list maintained 
 
 ### hydra-pg
 
-#### `hydra.validate.pg` — property-graph validation
+#### `hydra.pg.validate.model` — property-graph validation
 
 Source: [`Hydra/Sources/Validate/Pg.hs`](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Sources/Validate/Pg.hs).
 
@@ -201,7 +202,7 @@ validate against, and the [ValidatePG demo](https://github.com/CategoricalData/h
 for a worked, translingual example — the same generated validator runs against the same JSON
 fixtures in Haskell, Java, and Python, with identical verdicts by construction.
 
-#### `hydra.validate.neo4j` — Neo4j property-graph validation
+#### `hydra.pg.validate.neo4j` — Neo4j property-graph validation
 
 Source: [`Hydra/Sources/Validate/Neo4j.hs`](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Sources/Validate/Neo4j.hs).
 This validator is pure and client-side: it checks only what is determinable from the data it is
@@ -215,7 +216,7 @@ handed, performs no effects, and never queries a database.
 
 The cross-element constraints (`keyViolation`, `uniquenessViolation`) and the endpoint-existence
 checks (`startNodeNotFound`, `endNodeNotFound`) are first-class, intended parts of the Neo4j
-validation spec — their error variants are already defined in `hydra.error.neo4j` and their rule
+validation spec — their error variants are already defined in `hydra.pg.error.neo4j` and their rule
 names are already registered in the rule-name catalog that the profiles draw from.
 
 Two profiles are provided: `defaultNeo4jProfile` (open-world — the closed-world `noSuchLabel` and
@@ -265,7 +266,7 @@ This page covers what the framework is and which constraints exist, not the oper
 - [`Hydra/Sources/Kernel/Terms/Validate/Packaging.hs`](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Terms/Validate/Packaging.hs) — module/package checks.
 - [`Hydra/Sources/Validate/Pg.hs`](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Sources/Validate/Pg.hs) — property-graph checks.
 - [`Hydra/Sources/Validate/Neo4j.hs`](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Sources/Validate/Neo4j.hs) — Neo4j checks.
-- [[Property-graphs]] — the PG data model `hydra.validate.pg` validates against.
+- [[Property-graphs]] — the PG data model `hydra.pg.validate.model` validates against.
 - Issue [#574](https://github.com/CategoricalData/hydra/issues/574) — the undeclared-dependency gate.
 - Issue [#575](https://github.com/CategoricalData/hydra/issues/575) — comprehensive package validation in the sync pipeline (this page's origin).
 - Issue [#580](https://github.com/CategoricalData/hydra/issues/580) — remediating non-kernel packages' documentation/ordering/naming backlog.

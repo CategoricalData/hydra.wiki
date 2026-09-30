@@ -11,10 +11,10 @@ HM should note that the output is not just a type but also a typed term.
 
 The work is split across two kernel modules that cooperate bidirectionally:
 
-- **`hydra.inference`** drives the *synthesis* direction: given an untyped term
+- **`hydra.core.inference`** drives the *synthesis* direction: given an untyped term
   and a graph, it computes a type scheme for the term. This is the Algorithm-W
   half.
-- **`hydra.checking`** drives the *verification* direction: given a term and a
+- **`hydra.core.checking`** drives the *verification* direction: given a term and a
   known type, it verifies that the term has that type. This is the half that
   consumes the explicit type information already present in the source —
   ascriptions, nominal-type contexts, expected argument types, and so on — and

@@ -15,8 +15,8 @@ For how constraints are discovered and propagated, see [[Inference]] § Class co
 ## The built-in classes
 
 Hydra ships three built-in type classes, defined as `TypeClass`-valued bindings in the
-`hydra.classes` term module.
-The `TypeClass` record (in `hydra.typing`) is a thin wrapper around a human-readable description;
+`hydra.core.classes` term module.
+The `TypeClass` record (in `hydra.core.typing`) is a thin wrapper around a human-readable description;
 the binding's local name is the marker stored on constrained type variables.
 
 | Class | Meaning |

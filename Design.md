@@ -284,7 +284,7 @@ Three grounds, in brief:
 **Scope note:** monadic *effects* are a separate question from monadic *structure*:
 Hydra's kernel has no effect monad
 (the former `Flow` type was removed in favor of the abstract `effect<>` type constructor
-and the `hydra.lib.effects` primitives — see [[Effects]]),
+and the `hydra.core.lib.effects` primitives — see [[Effects]]),
 and nothing in the collection-type decision constrains future effect typing.
 
 ---
@@ -436,7 +436,7 @@ parameters' declaration order already captures every case: strict, lazy, and con
 (`logic.ifElse`, whose branches are both lazy because exactly one is forced at runtime — a data-dependent
 choice a linear order could not express anyway). Evaluation order is unobservable for pure arguments, so it
 need not be specified; it becomes observable, and normative, only when a primitive sequences multiple
-*effectful* computations — the `hydra.lib.effects` combinators — whose ordering is fixed by the
+*effectful* computations — the `hydra.core.lib.effects` combinators — whose ordering is fixed by the
 effect-sequencing contract ([#675](https://github.com/CategoricalData/hydra/issues/675)), not by general
 metadata.
 

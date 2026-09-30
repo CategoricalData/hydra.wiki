@@ -5,7 +5,7 @@ across all language implementations.
 Testing is organized into two categories:
 the **hydra-kernel test suite** (shared across all implementations) and **language-specific tests**.
 
-The hydra-kernel test suite (`hydra.test.testSuite`) is designed to run identically in each Hydra implementation.
+The hydra-kernel test suite (`hydra.core.test.testSuite`) is designed to run identically in each Hydra implementation.
 **Passing all test cases in the hydra-kernel test suite is the criterion for a true Hydra implementation**,
 ensuring that all implementations behave identically
 and can interoperate in heterogeneous environments.
@@ -74,7 +74,7 @@ The hydra-kernel test suite currently includes:
 #### 1. **Primitive function tests**
 
 Tests for Hydra's standard library functions in
-[hydra.lib](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Lib):
+[hydra.core.lib](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Lib):
 
 **List primitives**
 ([Test/Lib/Lists.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Test/Lib/Lists.hs)):
@@ -164,10 +164,10 @@ listsReverse = TestGroup "reverse" Nothing [] [
 Test definitions are generated into each target language using Hydra's coders:
 
 - **Haskell**:
-  [dist/haskell/hydra-kernel/src/test/haskell/Hydra/Test/TestSuite.hs](https://github.com/CategoricalData/hydra/blob/main/dist/haskell/hydra-kernel/src/test/haskell/Hydra/Test/TestSuite.hs)
+  [dist/haskell/hydra-kernel/src/test/haskell/Hydra/Core/Test/TestSuite.hs](https://github.com/CategoricalData/hydra/blob/main/dist/haskell/hydra-kernel/src/test/haskell/Hydra/Core/Test/TestSuite.hs)
 - **Java**:
-  [dist/java/hydra-kernel/src/test/java/hydra/test/](https://github.com/CategoricalData/hydra/tree/main/dist/java/hydra-kernel/src/test/java/hydra/test)
-- **Python**: Generated to `dist/python/hydra-kernel/src/test/python/hydra/test/`
+  [dist/java/hydra-kernel/src/test/java/hydra/core/test/](https://github.com/CategoricalData/hydra/tree/main/dist/java/hydra-kernel/src/test/java/hydra/core/test)
+- **Python**: Generated to `dist/python/hydra-kernel/src/test/python/hydra/core/test/`
 
 **Regenerating tests**: kernel-test and generation-test artifacts are produced by the
 standard sync pipeline. Running `bin/sync-haskell.sh` (or the full `bin/sync.sh`) emits
@@ -226,24 +226,24 @@ the resulting `TestSuite` tree to execute the cases.
 
 The kernel test modules cover:
 
-- `hydra.test.checking.*` — type checker tests (algebraic types,
+- `hydra.core.test.checking.*` — type checker tests (algebraic types,
   collections, fundamentals, nominal types, advanced cases, expected
   failures).
-- `hydra.test.inference.*` — type inference tests (algorithm W,
+- `hydra.core.test.inference.*` — type inference tests (algorithm W,
   algebraic types, classes, collection terms, fundamentals, kernel
   examples, nominal types, expected failures).
-- `hydra.test.lib.*` — primitive-library tests (per-namespace).
-- Topical suites: `hydra.test.formatting`, `hydra.test.generation`,
-  `hydra.test.hoisting`, `hydra.test.json.*`, `hydra.test.ordering`,
-  `hydra.test.reduction`, `hydra.test.rewriting`, `hydra.test.serialization`,
-  `hydra.test.sorting`, `hydra.test.strip`, `hydra.test.substitution`,
-  `hydra.test.unification`, `hydra.test.validate.*`, `hydra.test.variables`.
-- The umbrella `hydra.test.testSuite` module aggregates every test
+- `hydra.core.test.lib.*` — primitive-library tests (per-namespace).
+- Topical suites: `hydra.core.test.formatting`, `hydra.core.test.generation`,
+  `hydra.core.test.hoisting`, `hydra.core.test.json.*`, `hydra.core.test.ordering`,
+  `hydra.core.test.reduction`, `hydra.core.test.rewriting`, `hydra.core.test.serialization`,
+  `hydra.core.test.sorting`, `hydra.core.test.strip`, `hydra.core.test.substitution`,
+  `hydra.core.test.unification`, `hydra.core.test.validate.*`, `hydra.core.test.variables`.
+- The umbrella `hydra.core.test.testSuite` module aggregates every test
   group above into a single `TestSuite` tree.
 
 Adding a new test case means adding a `TestCase`/`TestGroup` value to
 one of these modules (or creating a new module and wiring it into
-`hydra.test.testSuite`). After regeneration, every language picks up
+`hydra.core.test.testSuite`). After regeneration, every language picks up
 the new case via the next sync. See the
 [Extending tests recipe](https://github.com/CategoricalData/hydra/blob/main/docs/recipes/extending-tests.md)
 for step-by-step instructions.
@@ -336,7 +336,7 @@ heads/java/
 │   └── hydra/VisitorTest.java      # Java-specific tests
 dist/java/hydra-kernel/
 ├── src/test/java/              # Generated tests
-│   ├── hydra/test/             # Kernel test data (TestGroup structures)
+│   ├── hydra/core/test/        # Kernel test data (TestGroup structures)
 │   └── generation/             # Generation tests (executable JUnit tests)
 ```
 
@@ -398,7 +398,7 @@ heads/python/
 │   └── ...
 dist/python/hydra-kernel/
 ├── src/test/python/              # Generated tests
-│   ├── hydra/test/               # Kernel test data (TestGroup structures)
+│   ├── hydra/core/test/          # Kernel test data (TestGroup structures)
 │   └── generation/               # Generation tests (pytest test files)
 │       └── hydra/test/lib/       # e.g., test_chars.py, test_lists.py
 ```

@@ -97,23 +97,23 @@ Hydra emits into these; they do not (yet) host either capability.
 | Go | Generation in progress — runtime scaffolding exists (`heads/go/`), coder works, not yet suite-green; on its way to a self-hosting generation implementation ([#289](https://github.com/CategoricalData/hydra/issues/289)). |
 | Rust | Two-level coder in `hydra-ext`; no runtime. A target. |
 | C++ | Two-level coder in `hydra-ext`; no runtime. A target. |
-| Coq | Generation-only target; no runtime. Were it given a runtime it would be a partial implementation, lacking `hydra.lib.effects` (the language has no I/O). |
+| Coq | Generation-only target; no runtime. Were it given a runtime it would be a partial implementation, lacking `hydra.core.lib.effects` (the language has no I/O). |
 | WebAssembly | Generation-only target; runtime in progress. |
 
 ## Conformance completeness: full vs. partial
 
 Conformance means passing the **whole** hydra-kernel test suite — which **includes the effectful cases**
-(`hydra.lib.effects`, `hydra.lib.files`, and other effect-dependent libraries).
+(`hydra.core.lib.effects`, `hydra.core.lib.files`, and other effect-dependent libraries).
 
 - **Fully conformant** — passes the entire suite. Requires effect support (the host can perform I/O and
   other effects).
 - **Partial** — passes only a subset, because it *lacks one or more libraries*. The canonical case is an
-  **effect-less** host, which cannot perform effects and so is missing `hydra.lib.effects` (and any
+  **effect-less** host, which cannot perform effects and so is missing `hydra.core.lib.effects` (and any
   library that depends on it). A partial implementation is characterized by *what it lacks*, not
   described as "complete for a subset."
 
 A host without I/O (e.g. Coq, were it given a runtime) would be a **partial implementation lacking
-`hydra.lib.effects`** — partial by the language's nature, not by immaturity. **No current host is
+`hydra.core.lib.effects`** — partial by the language's nature, not by immaturity. **No current host is
 partial:** every implementation that hosts the suite today is effectful, so this status is defined for
 completeness but has no present occupant (as with the "hand-written" provenance category).
 

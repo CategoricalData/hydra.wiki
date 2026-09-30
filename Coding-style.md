@@ -72,16 +72,16 @@ Writing code in a standardized way improves maintainability and extensibility.
   source module with the same roles. Hydra Core terms like `term`, `field`, `record`, etc. appear in many
   different DSLs used for different purposes in the kernel. 
 - **Type-indexed modules** reinforce this consistency. Hydra's source code is organized into
-  families of modules that mirror the type modules. For a given type module like `hydra.core`
+  families of modules that mirror the type modules. For a given type module like `hydra.core.model`
   (which defines `AnnotatedTerm`, `AnnotatedType`, `Application`, etc.), there are parallel modules:
-  - `hydra.show.core` -- with functions `annotatedTerm`, `annotatedType`, `application`, etc.
-  - `hydra.encode.core` -- same function names, different operation
-  - `hydra.decode.core` -- same function names
-  - `hydra.extract.core` -- same function names
-  - `hydra.error.core` -- same function names
-  - `hydra.dsl.core` (generated DSL) -- same function names
+  - `hydra.core.print.model` -- with functions `annotatedTerm`, `annotatedType`, `application`, etc.
+  - `hydra.core.encode.model` -- same function names, different operation
+  - `hydra.core.decode.model` -- same function names
+  - `hydra.core.extract.model` -- same function names
+  - `hydra.core.error.model` -- same function names
+  - `hydra.core.dsl.model` (generated DSL) -- same function names
 
-  Each family member provides a different operation (showing, encoding, decoding, extracting, etc.)
+  Each family member provides a different operation (printing, encoding, decoding, extracting, etc.)
   on the same set of types, and the functions are always named after the type they operate on.
   This makes the codebase highly navigable: if you know the type name and the operation you need,
   you know the function name.
@@ -89,18 +89,18 @@ Writing code in a standardized way improves maintainability and extensibility.
   everywhere (e.g., `Lists`, `Strings`, `Core`, `Graph`). See [import conventions](#import-conventions) below.
 
 Additionally, in the Hydra kernel and in `hydra-build`:
-- **Simple names only**: modules have names like `hydra.core` or `hydra.show.packaging`, never
-  capitalized or camel-cased names like `hydra.someModule`. Prefer a single, natural lowercase word for the
-  final segment (`hydra.generation`, `hydra.reconcile`) over either a camel-cased name (`hydra.codeGen`) or an
-  awkward run-together compression (`hydra.codegen`). A dotted segment (`hydra.build.overlay.redirect`) is
-  only appropriate when the prefix genuinely names a module *group* with sibling modules — not as a mechanical
-  way to un-camel-case a single module name. This rule covers the kernel
+- **Simple names only**: modules have names like `hydra.core.graph` or `hydra.core.print.graph`, never
+  capitalized or camel-cased names like `hydra.core.someModule`. Prefer a single, natural lowercase word for
+  the final segment (`hydra.core.generation`, `hydra.build.reconcile`) over either a camel-cased name
+  (`hydra.core.codeGen`) or an awkward run-together compression (`hydra.core.codegen`). A dotted segment
+  (`hydra.build.overlay.redirect`) is only appropriate when the prefix genuinely names a module *group* with sibling
+  modules — not as a mechanical way to un-camel-case a single module name. This rule covers the kernel
   (`hydra-kernel`) and the foundational build package (`hydra-build`), which is co-authored with the kernel and
   generated the same way. The rule applies to the kernel *main* modules; test modules — still part of the
-  kernel, but not the kernel runtime — are exempt; e.g. `hydra.test.checking.algebraicTypes`. Peripheral
+  kernel, but not the kernel runtime — are exempt; e.g. `hydra.core.test.checking.algebraicTypes`. Peripheral
   packages (coders such as `hydra-avro`, `hydra-cypher`,
   `hydra-pg`, `hydra-protobuf`, and benchmarks) currently tolerate camel-cased module names
-  (e.g. `hydra.cypher.openCypher`), but the kernel/`hydra-build` standard is preferred and may be extended
+  (e.g. `hydra.pg.cypher.openCypher`), but the kernel/`hydra-build` standard is preferred and may be extended
   to them over time.
 
 ## Coding conventions
@@ -123,11 +123,11 @@ Every Hydra source module follows this layout:
 module Hydra.Sources.MyModule where
 
 import Hydra.Kernel
-import Hydra.Sources.Libraries
+import Hydra.Core.Overlay.Haskell.Libraries
 -- ... other imports ...
 
 ns :: ModuleName
-ns = ModuleName "hydra.myModule"
+ns = ModuleName "hydra.core.myModule"
 
 define :: String -> TTerm a -> TTermDefinition a
 define = definitionInModuleName ns
@@ -208,7 +208,7 @@ the same category.
 | Functions | camelCase | `normalizeComment`, `gatherApplications` |
 | Predicates | `is` prefix | `isSimpleAssignment`, `isComplexTerm`, `isTrivialTerm` |
 | Types | PascalCase | `Term`, `Type`, `Binding`, `Module` |
-| Module names | dotted lowercase (see below) | `hydra.coders`, `hydra.json.decode` |
+| Module names | dotted lowercase (see below) | `hydra.core.coders`, `hydra.core.json.decode` |
 | Module aliases | short, consistent | `Lists`, `Maps`, `Core`, `Graph` (not `L`, `M`, `C`, `G`) |
 | Standard lib aliases | single letter | `Data.Map` as `M`, `Data.List` as `L`, `Data.Maybe` as `Y` |
 | Name constants | underscore prefix | `_Term`, `_Type_record`, `_Person_name` |
@@ -303,7 +303,7 @@ The alphabetical rule above governs **definition order** — the `definitions`/`
 function bodies that follow it. It does **not** require the *fields within a record* or the *variants
 within a union* to be alphabetical. Fields and variants may follow a meaningful, domain-driven order.
 
-The kernel's core types (`hydra.core.Term`, `hydra.core.Type`) do keep their variants alphabetical as
+The kernel's core types (`hydra.core.model.Term`, `hydra.core.model.Type`) do keep their variants alphabetical as
 a local convention, but that is a choice for those schema types, not a general requirement. When in
 doubt, order definitions alphabetically and order fields meaningfully.
 
@@ -311,10 +311,10 @@ doubt, order definitions alphabetically and order fields meaningfully.
 
 ```haskell
 -- WRONG: Using a non-standard alias
-import qualified Hydra.Dsl.Lib.Lists as L           -- Should be Lists, not L
+import qualified Hydra.Core.Dsl.Lib.Lists as L      -- Should be Lists, not L
 
 -- WRONG: Unqualifying a module that should be qualified
-import Hydra.Dsl.Lib.Maps                            -- Should be qualified as Maps
+import Hydra.Core.Dsl.Lib.Maps                       -- Should be qualified as Maps
 
 -- WRONG: Qualifying a module that is conventionally unqualified
 import qualified Hydra.Kernel as K                    -- Should be unqualified

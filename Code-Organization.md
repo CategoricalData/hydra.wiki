@@ -17,8 +17,9 @@ organized into a small set of top-level directories.
   each host's `hydra-kernel` runtime (the native primitive implementations, DSL helpers, and kernel
   entry points), the Haskell `hydra` umbrella module, and downstream-package overlays where
   host-specific integrations live (`overlay/java/hydra-pg`, `overlay/java/hydra-rdf`,
-  `overlay/python/hydra-pg`). Overlay files use the `hydra.overlay.<lang>.*` namespace (#501), keeping a
-  hard boundary between translingual `hydra.*` code and host-native overlay code. The sync overlays these
+  `overlay/python/hydra-pg`). Overlay files use the `hydra.core.overlay.<lang>.*` namespace (kernel) or
+  `hydra.<pkg>.overlay.<lang>.*` (other packages) (#501, #729), keeping a hard boundary between
+  translingual `hydra.*` code and host-native overlay code. The sync overlays these
   onto `dist/<lang>/<pkg>/`; they are authored, not generated, and are never compiled in place.
 - **`dist/`** holds generated and copied artifacts, never edited by hand.
 
@@ -94,12 +95,14 @@ third-party-free except for host stdlib + minimal build tooling.
     `heads/<lang>/` is the generation machinery and head-only drivers.)
 
 - **`overlay/`** - Hand-written source overlaid onto distribution packages (#418). Overlay files use
-  the `hydra.overlay.<lang>.*` namespace (#501).
+  the `hydra.core.overlay.<lang>.*` / `hydra.<pkg>.overlay.<lang>.*` namespaces (#501, #729).
   - `overlay/haskell/hydra-kernel/` - Native Haskell primitive impls, DSL helpers, and kernel entry
-    points (under the `Hydra.Overlay.Haskell.*` namespace)
+    points (under the `Hydra.Core.Overlay.Haskell.*` namespace)
   - `overlay/haskell/hydra/` - The `hydra` umbrella module
-  - `overlay/java/hydra-kernel/` - Java kernel runtime (`hydra/{util,lib,dsl,tools}`, `Adapters`, `Coders`, ...)
-  - `overlay/python/hydra-kernel/` - Python kernel runtime (`hydra/{lib,dsl,sources}`, `tools.py`)
+  - `overlay/java/hydra-kernel/` - Java kernel runtime
+    (`hydra/core/overlay/java/{util,lib,dsl,tools}`, `Adapters`, `Coders`, ...)
+  - `overlay/python/hydra-kernel/` - Python kernel runtime
+    (`hydra/core/overlay/python/{lib,dsl,sources}`, `tools.py`)
   - `overlay/scala/hydra-kernel/`, `overlay/typescript/hydra-kernel/` - Scala and TypeScript kernel runtimes
   - `overlay/java/hydra-pg`, `overlay/java/hydra-rdf`, `overlay/python/hydra-pg` - Downstream-package
     overlays for host-specific third-party integrations
@@ -175,24 +178,24 @@ DSL helpers, code generation drivers, tests). Generated code lives under `dist/h
 
 - **`packages/hydra-kernel/src/main/haskell/`** contains:
   - Kernel type and term DSL specifications (`Hydra/Sources/Kernel/Types/`, `Hydra/Sources/Kernel/Terms/`)
-  - Canonical primitive registry — one `PrimitiveDefinition`-emitting module per `hydra.lib.<sub>` namespace
+  - Canonical primitive registry — one `PrimitiveDefinition`-emitting module per `hydra.core.lib.<sub>` namespace
     (`Hydra/Sources/Kernel/Lib/`)
 - **`overlay/haskell/hydra-kernel/src/main/haskell/`** contains:
   - Host-side primitive bindings — the `hydraLib*` library definitions pairing primitives with native impls
-    (`Hydra/Dsl/Libraries.hs`); primitive names derive from the generated `PrimitiveDefinition`s (#473)
+    (`Hydra/Core/Overlay/Haskell/Libraries.hs`); primitive names derive from the generated `PrimitiveDefinition`s (#473)
 - **`packages/hydra-haskell/src/main/haskell/`** contains:
   - Haskell coder DSL sources (`Hydra/Sources/Haskell/`)
 
-- **`overlay/haskell/hydra-kernel/src/main/haskell/`** contains (host-native, `hydra.overlay.haskell.*`, #501/#418):
-  - DSL helpers and wrappers (`Hydra/Overlay/Haskell/Dsl/`)
-  - Native primitive implementations (`Hydra/Overlay/Haskell/Lib/`)
+- **`overlay/haskell/hydra-kernel/src/main/haskell/`** contains (host-native, `hydra.core.overlay.haskell.*`, #501/#418/#729):
+  - DSL helpers and wrappers (`Hydra/Core/Overlay/Haskell/Dsl/`)
+  - Native primitive implementations (`Hydra/Core/Overlay/Haskell/Lib/`)
 
 - **`heads/haskell/src/main/haskell/`** contains:
   - Code generation utilities (`Hydra/Generation.hs`)
 
 - **`dist/haskell/hydra-kernel/src/main/haskell/`** contains:
   - Complete generated kernel implementation
-  - Generated DSL modules (`Hydra/Dsl/`) with constructors, accessors, and updaters for all Hydra types
+  - Generated DSL modules (`Hydra/Core/Dsl/`) with constructors, accessors, and updaters for all Hydra types
   - Generated from DSL sources via `writeHaskell` and `writeDslHaskell`
 
 See [Hydra-Haskell README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/README.md) for details.

@@ -51,10 +51,10 @@ and the leanness of a code-generated interchange schema.
 
 LambdaGraph defines an irreducible formal core, *λG-Core*, comprising the term
 and type grammar — the data model on which everything else is built.
-Hydra's `hydra.core` module is its implementation; the algorithms over it
+Hydra's `hydra.core.model` module is its implementation; the algorithms over it
 (inference, checking, reduction, rewriting) live in the surrounding kernel
-modules (`hydra.inference`, `hydra.checking`, `hydra.reduction`,
-`hydra.rewriting`).
+modules (`hydra.core.inference`, `hydra.core.checking`, `hydra.core.reduction`,
+`hydra.core.rewriting`).
 
 ### The Hydra kernel
 
@@ -72,18 +72,18 @@ This packaging is conventional — every Hydra package follows the same
 DSL → JSON → consumers shape; what makes the kernel distinct is only that
 everything else depends on it.
 
-The kernel is organized as a set of modules under the `hydra.*` namespace:
+The kernel is organized as a set of modules under the `hydra.core.*` namespace:
 
-- **`hydra.core`** — Hydra's central data model: `Term`, `Type`, `Literal`,
+- **`hydra.core.model`** — Hydra's central data model: `Term`, `Type`, `Literal`,
   `Function`, `Elimination`, and the other foundational variants.
-- **`hydra.graph`** — `Graph`, `Element`, `Primitive`, `TypedTerm`.
-- **`hydra.packaging`** — `Module`, `ModuleName`, dependency declarations.
-- **`hydra.inference`**, **`hydra.checking`**, **`hydra.reduction`**,
-  **`hydra.rewriting`** — the algorithms that operate on terms and types.
-- **`hydra.coders`**, **`hydra.adapt`** — the bidirectional-transformation
+- **`hydra.core.graph`** — `Graph`, `Element`, `Primitive`, `TypedTerm`.
+- **`hydra.core.packaging`** — `Module`, `ModuleName`, dependency declarations.
+- **`hydra.core.inference`**, **`hydra.core.checking`**, **`hydra.core.reduction`**,
+  **`hydra.core.rewriting`** — the algorithms that operate on terms and types.
+- **`hydra.core.coders`**, **`hydra.core.adapt`** — the bidirectional-transformation
   framework that every per-language coder builds on.
-- **`hydra.validate.*`** — module-level validation rules.
-- **`hydra.lib.*`** — the standard library of ~290 primitive functions across 21 namespaces.
+- **`hydra.core.validate.*`** — module-level validation rules.
+- **`hydra.core.lib.*`** — the standard library of ~290 primitive functions across 21 namespaces.
 
 ### Translingual programming
 
@@ -244,7 +244,7 @@ This is how Hydra generalizes property graphs to support n-ary relationships nat
 ### Module
 
 A `Module` is an organizational unit consisting of:
-- A **namespace** (e.g., `hydra.core`)
+- A **namespace** (e.g., `hydra.core.model`)
 - A collection of **definitions**
 - **Dependencies** on other modules
 - Optional **metadata** (documentation and lifecycle information)
@@ -278,8 +278,8 @@ For practical type inference, Hydra uses **type schemes** with **Hindley-Milner*
 - **Substitution**: Type variables are substituted with concrete types
 
 Inference is HM together with **elaboration of untyped lambda terms into
-fully-typed System F terms**, and it operates bidirectionally — `hydra.inference`
-performs the synthesis half, `hydra.checking` performs the verification half.
+fully-typed System F terms**, and it operates bidirectionally — `hydra.core.inference`
+performs the synthesis half, `hydra.core.checking` performs the verification half.
 See [[Inference]] for the full picture, including how the [graph](#graph) serves
 as the inference context, what gets generalized, and how class constraints
 propagate.
@@ -324,7 +324,7 @@ They bridge the gap between Hydra's abstract computation model and concrete exec
 
 Each primitive has:
 - A **`PrimitiveDefinition`** — universal metadata: name (e.g.,
-  `hydra.lib.lists.map`), description, type signature (`TermSignature`),
+  `hydra.core.lib.lists.map`), description, type signature (`TermSignature`),
   optional long-form comments, related-primitive references,
   `isPure` / `isTotal` flags, version metadata (`availableSince`,
   `deprecatedSince`), and an optional `defaultImplementation` in pure
@@ -335,18 +335,18 @@ Each primitive has:
 Primitives are defined in:
 - **Canonical registry** (universal metadata, the source of truth):
   [Hydra/Sources/Kernel/Lib/](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Lib) —
-  one `PrimitiveDefinition`-emitting module per `hydra.lib.<sub>` namespace.
+  one `PrimitiveDefinition`-emitting module per `hydra.core.lib.<sub>` namespace.
 - **Host-side bindings** (pairs each name with its native implementation):
-  [Hydra/Dsl/Libraries.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/Libraries.hs)
+  [Hydra/Dsl/Libraries.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Core/Overlay/Haskell/Libraries.hs)
   (Haskell side), with analogous registries for Java and Python.
 - **Haskell implementation**:
-  [Hydra/Haskell/Lib](https://github.com/CategoricalData/hydra/tree/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/Lib)
+  [Hydra/Haskell/Lib](https://github.com/CategoricalData/hydra/tree/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Core/Overlay/Haskell/Lib)
 - **Java implementation**:
-  [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/java/hydra-kernel/src/main/java/hydra/overlay/java/lib)
+  [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/java/hydra-kernel/src/main/java/hydra/core/overlay/java/lib)
 - **Python implementation**:
-  [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/python/hydra-kernel/src/main/python/hydra/overlay/python/lib)
+  [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/python/hydra-kernel/src/main/python/hydra/core/overlay/python/lib)
 
-Hydra ships ~290 primitives across 21 `hydra.lib.<sub>` namespaces:
+Hydra ships ~290 primitives across 21 `hydra.core.lib.<sub>` namespaces:
 `chars`, `effects`, `eithers`, `equality`, `files`, `hashing`, `lists`, `literals`, `logic`,
 `maps`, `math`, `optionals`, `pairs`, `regex`, `sets`, `strings`, `system`, `text`. Examples include
 list operations (`map`, `filter`, `foldl`), string operations, arithmetic,
@@ -500,11 +500,11 @@ The codebase follows a clear separation:
   WebAssembly (in progress)
 
 **Native implementations**:
-- [Hydra/Haskell/Lib](https://github.com/CategoricalData/hydra/tree/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/Lib)
+- [Hydra/Haskell/Lib](https://github.com/CategoricalData/hydra/tree/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Core/Overlay/Haskell/Lib)
   (Haskell primitives)
-- [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/java/hydra-kernel/src/main/java/hydra/overlay/java/lib)
+- [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/java/hydra-kernel/src/main/java/hydra/core/overlay/java/lib)
   (Java primitives)
-- [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/python/hydra-kernel/src/main/python/hydra/overlay/python/lib)
+- [hydra/lib](https://github.com/CategoricalData/hydra/tree/main/overlay/python/hydra-kernel/src/main/python/hydra/core/overlay/python/lib)
   (Python primitives)
 
 **Generated code**:
@@ -524,12 +524,12 @@ The codebase follows a clear separation:
 ### DSLs for source definitions
 
 Writing Hydra code in the DSL uses builder functions from:
-- [Hydra/Dsl/Types.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/Dsl/Types.hs):
+- [Hydra/Dsl/Types.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Core/Overlay/Haskell/Dsl/Types.hs):
   Type construction
-- [Hydra/Dsl/Terms.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/Dsl/Terms.hs):
+- [Hydra/Dsl/Terms.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Core/Overlay/Haskell/Dsl/Terms.hs):
   Term construction
-- [Hydra/Dsl/AsTerm.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/AsTerm.hs)
-  and [Hydra/Dsl/AsType.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Overlay/Haskell/AsType.hs):
+- [Hydra/Dsl/AsTerm.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Core/Overlay/Haskell/AsTerm.hs)
+  and [Hydra/Dsl/AsType.hs](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Core/Overlay/Haskell/AsType.hs):
   Term and type decoding from JSON-like data
 
 Example type definition:
@@ -554,7 +554,7 @@ def "Person" $
    or a mismatched cross-language result halts rather than degrading silently.
 
 3. **No partial functions**: Hydra replaces partial functions with total ones. A function
-   that cannot always produce a result declares that in its codomain: `hydra.lib.math.div`
+   that cannot always produce a result declares that in its codomain: `hydra.core.lib.math.div`
    returns `optional<numeric>` rather than failing on division by zero, and safe primitives
    (e.g. `safeHead`) stand in for classically unsafe ones — no Hydra primitive is partial.
    Nothing fails out of band: recoverable failure is an ordinary value (`optional` or
