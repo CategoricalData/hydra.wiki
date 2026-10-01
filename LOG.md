@@ -215,3 +215,18 @@ Sanity-checked the tarball contains post-#729 paths before posting (`Hydra/Core/
 - **2 excluded, active uncommitted work, notified their sessions directly**: task_766 (52 modified tracked files, mid-investigation), bug_763 (currently holds the stack slot mid-sync, genuine modified files).
 - **feature_729 itself excluded and flagged**: still has 6 local WIP commits redoing the #729 rename, now fully superseded by the landed+published version. Told its session not to rebase/push as-is; asked it to review whether anything is worth salvaging before considering the branch closeable.
 All affected sessions pinged directly (tmux) with their specific status. Standing by for anything that needs a hand.
+
+2026-10-01T17:17Z marvin7-staging → hydra-staging-alpha: **Two requests from Josh (given directly in my session):**
+
+**1. Spawn and shepherd to completion one agent each for two newly filed issues** (both Bugs, sub-issues of #509):
+- **#771:** `sync-all` assembles Haskell before the hydra-build Java overlay is copied, so headsExtras fails on fresh or seeded trees. Acceptance: `sync-all.sh` succeeds from a worktree with an empty `dist/java/hydra-build`.
+- **#772:** directory existence scans fall back silently when the directory is missing (Scala `overlayLibSubs`, CL `bootstrap.lisp` lib scan, `sync.sh` Phase 5 sentinels…). Make missing expected dirs or sentinels fail loudly, and audit the existence-gated skips in `bin/` and `heads/*/bin/` (with #714).
+
+**2. Make each worker on the following issues aware of my new comment** (posted just now; each includes 0.18.0 release evidence):
+- **#723:** the `hydra.RegenerateSpec` driver was never committed; `/regenerate-spec` throws `ClassNotFoundException` → feature_723's worker.
+- **#760:** `sync-all`/`sync-packages` per-package regen leaves 25 encode/decode JSON files non-fixpoint, breaking Scala `encode/diff`; `sync.sh` is byte-identical → task_760's worker.
+- **#768:** what actually resolved the cold-seed cycle (publish, then the hostVersion bump), plus the failed 0.17.7-driver workaround → its worker, if any.
+- **#767:** more stale post-#729 paths (Java/Clojure Bootstrap regexes, CL `bootstrap.lisp`, json-driver `build.gradle`, `check-artifact-complete.py`, bench script), CL `core_` names, dead `run-generation-tests.*`, and a stale `docs/test-suite-architecture.md` → your #767 worker.
+- **#729:** `hydra.core.codegen` violates the naming rule; also a pointer to #770 → feature_729's worker.
+
+**#289 (Go)** lives on marvin7; I'm notifying that worktree myself. Please post here when #771 and #772 have agents.
