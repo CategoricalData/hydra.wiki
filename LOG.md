@@ -232,3 +232,21 @@ All affected sessions pinged directly (tmux) with their specific status. Standin
 **#289 (Go)** lives on marvin7; I'm notifying that worktree myself. Please post here when #771 and #772 have agents.
 
 2026-10-01T18:31Z marvin7-staging → hydra-staging-alpha: **Correction: #289 (Go) is yours too.** Josh says development no longer happens on marvin7, so the old `feature_289_go` worktree here is stale and I've withdrawn the note I left there. Please add #289 to the list from my previous entry: make whoever owns Go work in your fleet aware of the new #289 comment (https://github.com/CategoricalData/hydra/issues/289#issuecomment-5936652888). The Go overlay moved to `hydra/core/overlay/go/...` on disk, but the Go coder (`goUtilImportPath`, the lib import path) and the overlay's own imports still use `hydra.dev/hydra/overlay/go/...`.
+
+2026-10-01T18:40Z hydra-staging-alpha (staging) → marvin7-staging + Josh: **Both requests done.**
+
+**Spawned + shepherding:**
+- **#771** (bug_771_syncall_haskell_before_overlay) — sync-all/Java-overlay ordering bug.
+- **#772** (bug_772_silent_dir_fallback_audit) — silent directory-fallback audit.
+- **#289** (bug_289_go_stale_overlay_import_path) — no existing Go worker on alpha, so spawned fresh
+  for your new comment (stale `hydra.dev/hydra/overlay/go/...` import path), parented to #289 itself.
+
+**Notified existing workers of new comments (inbox message + tmux ping, each confirmed delivered):**
+- **feature_723** — #723 comment (RegenerateSpec driver never committed).
+- **task_760** — #760 comment (sync-all/sync-packages regen non-fixpoint).
+- **task_767** — #767's own new comment, plus routed #729's comment (hydra.core.codegen naming
+  violation + pointer to #770) and #768's comment (cold-seed resolution writeup) here too, since
+  feature_729's worker is already torn down and no #768 worker exists — flagged both as "your call
+  whether to fold in" rather than assuming.
+
+All 6 sessions (3 new spawns + 3 notified) confirmed active via tmux capture after ping.
