@@ -219,13 +219,15 @@ hand-written runtime lives under `heads/java/`; generated code under `dist/java/
   > default; `--local-host` builds from local source for a backward-incompatible
   > kernel change.
 
-- **`heads/java/src/main/java/`** contains:
-  - Hand-written primitive function implementations (`hydra/lib/`)
-  - Core utilities (`hydra/util/`)
-  - Framework classes (`hydra/tools/`)
-  - Core algorithms (`Rewriting.java`, `Reduction.java`)
+- **`heads/java/src/main/java/`** contains the (unshipped) Java head drivers:
+  - Bootstrap and generation entry points (`hydra/Bootstrap.java`, `hydra/TransformJsonToTarget.java`)
   - The native Java DSL → JSON driver (`hydra/UpdateJavaJson.java`)
-  - Language-specific parsers
+  - JSON I/O helpers (`hydra/json/`) and benchmarking/profiling tools
+
+- **`overlay/java/hydra-kernel/src/main/java/hydra/core/overlay/java/`** contains hand-written source
+  copied into the `hydra-kernel` distribution:
+  - Hand-written primitive function implementations (`lib/`)
+  - Core utilities (`util/`), framework classes (`tools/`), and DSL helpers (`dsl/`)
 
 - **`dist/java/hydra-kernel/src/main/java/`** contains:
   - Generated Java code from Hydra DSL sources
@@ -287,10 +289,13 @@ hand-written runtime lives under `heads/python/`; generated code under `dist/pyt
   > default; `--local-host` builds from local source for a backward-incompatible
   > kernel change.
 
-- **`heads/python/src/main/python/`** contains:
-  - Hand-written primitive implementations (`hydra/lib/`)
-  - DSL utilities (`hydra/dsl/`)
-  - Language-specific parsers and extensions
+- **`heads/python/src/main/python/`** contains the (unshipped) Python head drivers
+  (`hydra/bootstrap.py`, `hydra/generation.py`)
+
+- **`overlay/python/hydra-kernel/src/main/python/hydra/core/overlay/python/`** contains hand-written source
+  copied into the `hydra-kernel` distribution:
+  - Hand-written primitive implementations (`lib/`)
+  - DSL utilities (`dsl/`) and other utilities (`util/`, `tools.py`)
 
 - **`dist/python/hydra-kernel/src/main/python/`** contains:
   - Generated Python code from Hydra DSL sources

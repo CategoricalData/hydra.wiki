@@ -140,6 +140,9 @@ Haskell is always the first column (as the source of truth for the test suite):
 python3 bin/benchmark-dashboard.py --dir benchmark/runs
 ```
 
+Sample output (captured February 2026, before the 0.18 namespace rename; groups such as
+`hydra.lib.chars primitives` are now named `hydra.core.lib.chars primitives`):
+
 ```
 Latest runs:
   Haskell    2026-02-20T00:04 (54610c423, feature_254) "WIP" x5
@@ -305,7 +308,7 @@ It is an append-only local log; old runs can be deleted manually when no longer 
 
 ## JSON output format
 
-Each benchmark file follows this schema:
+Each benchmark file follows this schema (example group paths predate the 0.18 rename to `hydra.core.lib.*`):
 
 ```json
 {

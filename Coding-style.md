@@ -91,15 +91,15 @@ Writing code in a standardized way improves maintainability and extensibility.
 Additionally, in the Hydra kernel and in `hydra-build`:
 - **Simple names only**: modules have names like `hydra.core.graph` or `hydra.core.print.graph`, never
   capitalized or camel-cased names like `hydra.core.someModule`. Prefer a single, natural lowercase word for
-  the final segment (`hydra.core.generation`, `hydra.build.reconcile`) over either a camel-cased name
-  (`hydra.core.codeGen`) or an awkward run-together compression (`hydra.core.codegen`). A dotted segment
-  (`hydra.build.overlay.redirect`) is only appropriate when the prefix genuinely names a module *group* with sibling
+  the final segment (`hydra.core.inference`, `hydra.build.reconcile`) over either a camel-cased name
+  (`hydra.core.typeInference`) or an awkward run-together compression (`hydra.core.typeinference`). A dotted segment
+  (`hydra.core.validate.packaging`) is only appropriate when the prefix genuinely names a module *group* with sibling
   modules — not as a mechanical way to un-camel-case a single module name. This rule covers the kernel
   (`hydra-kernel`) and the foundational build package (`hydra-build`), which is co-authored with the kernel and
   generated the same way. The rule applies to the kernel *main* modules; test modules — still part of the
   kernel, but not the kernel runtime — are exempt; e.g. `hydra.core.test.checking.algebraicTypes`. Peripheral
-  packages (coders such as `hydra-avro`, `hydra-cypher`,
-  `hydra-pg`, `hydra-protobuf`, and benchmarks) currently tolerate camel-cased module names
+  packages (coders such as `hydra-ext`,
+  `hydra-pg`, `hydra-rdf`, and benchmarks) currently tolerate camel-cased module names
   (e.g. `hydra.pg.cypher.openCypher`), but the kernel/`hydra-build` standard is preferred and may be extended
   to them over time.
 

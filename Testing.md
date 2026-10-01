@@ -163,11 +163,13 @@ listsReverse = TestGroup "reverse" Nothing [] [
 
 Test definitions are generated into each target language using Hydra's coders:
 
-- **Haskell**:
-  [dist/haskell/hydra-kernel/src/test/haskell/Hydra/Core/Test/TestSuite.hs](https://github.com/CategoricalData/hydra/blob/main/dist/haskell/hydra-kernel/src/test/haskell/Hydra/Core/Test/TestSuite.hs)
-- **Java**:
-  [dist/java/hydra-kernel/src/test/java/hydra/core/test/](https://github.com/CategoricalData/hydra/tree/main/dist/java/hydra-kernel/src/test/java/hydra/core/test)
+- **JSON** (language-neutral, checked in):
+  [dist/json/hydra-kernel/src/test/json/hydra/core/test/](https://github.com/CategoricalData/hydra/tree/main/dist/json/hydra-kernel/src/test/json/hydra/core/test)
+- **Haskell**: Generated to `dist/haskell/hydra-kernel/src/test/haskell/Hydra/Core/Test/` (e.g. `TestSuite.hs`)
+- **Java**: Generated to `dist/java/hydra-kernel/src/test/java/hydra/core/test/`
 - **Python**: Generated to `dist/python/hydra-kernel/src/test/python/hydra/core/test/`
+
+Only `dist/json/` is tracked in Git; the per-language directories are produced locally by sync.
 
 **Regenerating tests**: kernel-test and generation-test artifacts are produced by the
 standard sync pipeline. Running `bin/sync-haskell.sh` (or the full `bin/sync.sh`) emits
@@ -384,7 +386,7 @@ For manual regeneration using `bootstrap-from-json`:
 ```bash
 cd heads/haskell
 stack build hydra:exe:bootstrap-from-json
-stack exec bootstrap-from-json -- --target python --include-coders --include-tests --include-gentests +RTS -K256M -A32M -RTS
+stack exec bootstrap-from-json -- --target python --include-coders --include-tests +RTS -K256M -A32M -RTS
 ```
 
 If a generation test fails to generate, run the generation script to see the current status.
@@ -398,9 +400,7 @@ heads/python/
 │   └── ...
 dist/python/hydra-kernel/
 ├── src/test/python/              # Generated tests
-│   ├── hydra/core/test/          # Kernel test data (TestGroup structures)
-│   └── generation/               # Generation tests (pytest test files)
-│       └── hydra/test/lib/       # e.g., test_chars.py, test_lists.py
+│   └── hydra/core/test/          # Kernel test data (TestGroup structures)
 ```
 
 ## Language-specific tests

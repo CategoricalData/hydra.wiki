@@ -5,7 +5,8 @@ and types — by example. It is a learning and quick-reference companion; for th
 grammar (precedence, escaping, canonical form), see the
 [syntax specification](https://github.com/CategoricalData/hydra/blob/main/docs/specification/syntax.md).
 
-The notation is produced by the `hydra.core.print.*` functions and read by `hydra.core.parse.*`. Most people
+The notation is produced by the `hydra.core.print.*` functions; a general textual-syntax parser is planned
+(#497) but not yet part of the kernel. Most people
 start by writing **type definitions**, so types come first (§§1–5), then **terms** — values (§§6–11).
 
 > Note: the syntax is still stabilizing; a few forms in the specification are not yet emitted by the
