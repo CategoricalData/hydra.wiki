@@ -203,8 +203,13 @@ Published packages:
   [`hydra-rdf`](https://www.npmjs.com/package/hydra-rdf/v/0.18.0),
   [`hydra-pg`](https://www.npmjs.com/package/hydra-pg/v/0.18.0),
   [`hydra-typescript`](https://www.npmjs.com/package/hydra-typescript/v/0.18.0)
+- conda-forge (downstream of PyPI, via the hydra-python-feedstock):
+  [`hydra-kernel`](https://anaconda.org/conda-forge/hydra-kernel/files?version=0.18.0),
+  [`hydra-pg`](https://anaconda.org/conda-forge/hydra-pg/files?version=0.18.0),
+  [`hydra-python`](https://anaconda.org/conda-forge/hydra-python/files?version=0.18.0),
+  [`hydra-rdf`](https://anaconda.org/conda-forge/hydra-rdf/files?version=0.18.0)
 
-46 packages across five registries. As in 0.17.4 through 0.17.7, `hydra-ext` is published to Hackage and
+46 packages across five registries, plus the downstream conda-forge packages. As in 0.17.4 through 0.17.7, `hydra-ext` is published to Hackage and
 PyPI but not to the Maven Central channels, where it does not yet compile for Java
 ([#643](https://github.com/CategoricalData/hydra/issues/643)). The new `hydra-rust` package is not
 published in this release.
