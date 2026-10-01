@@ -77,7 +77,7 @@ Haskell is the source of truth; its test groups define the rows in the dashboard
 **Generation tests** (which verify that generated code compiles correctly) are not benchmarked,
 as their timing reflects string comparison speed rather than Hydra kernel performance.
 
-For background on how the test suite is structured, see [Testing](Testing#kernel-tests-vs-generation-tests).
+For background on how the test suite is structured, see [Testing](Testing#one-suite-every-host).
 
 ## How it works
 
