@@ -118,6 +118,102 @@ The signing tooling is in place and the release manager's signing key is registe
 next release can ship a signed source archive. Apache mirror/archive distribution remains future #441
 work.
 
+## 0.18
+
+### 0.18.0 — 2026-09-30
+
+[CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0180---2026-09-29).
+
+First release of the 0.18 line, and a **breaking** one: it exists mainly to ship the module-name grammar
+systematization ([#729](https://github.com/CategoricalData/hydra/issues/729)) as one coordinated
+batch. Every module moves onto a uniform package-derived prefix. Kernel modules become `hydra.core.*`,
+with the data model itself at `hydra.core.model`. Package modules become `hydra.<pkg>.*`, for example
+`hydra.pg.*`, `hydra.rdf.*`, `hydra.ext.*`, `hydra.build.*`. Host-native overlay code moves to
+`hydra.core.overlay.<lang>` or `hydra.<pkg>.overlay.<lang>`. Code that imports Hydra modules by name
+needs updating.
+
+The kernel **package** is still published as `hydra-kernel`. #729 also called for renaming it to
+`hydra-core`, but that name is taken on PyPI and npm. The decision is tracked in
+[#770](https://github.com/CategoricalData/hydra/issues/770).
+
+Also in this release:
+
+- **Translingual regex primitives** ([#603](https://github.com/CategoricalData/hydra/issues/603)):
+  every `hydra.core.lib.regex` pattern now runs through the shared parse/print pipeline, so a pattern
+  means the same thing on every host.
+- **Silent-corruption fixes in the coder layer**
+  ([#744](https://github.com/CategoricalData/hydra/issues/744),
+  [#765](https://github.com/CategoricalData/hydra/issues/765),
+  [#649](https://github.com/CategoricalData/hydra/issues/649)).
+- **Self-generated specification pages** ([#723](https://github.com/CategoricalData/hydra/issues/723)).
+- **Rust coder in its own package:** it moved out of `hydra-ext` into a new `hydra-rust` package
+  ([#382](https://github.com/CategoricalData/hydra/issues/382)).
+- **Registry-derived publish sets** ([#573](https://github.com/CategoricalData/hydra/issues/573)).
+
+Published packages:
+
+- Hackage:
+  [`hydra`](https://hackage.haskell.org/package/hydra-0.18.0),
+  [`hydra-kernel`](https://hackage.haskell.org/package/hydra-kernel-0.18.0),
+  [`hydra-build`](https://hackage.haskell.org/package/hydra-build-0.18.0),
+  [`hydra-haskell`](https://hackage.haskell.org/package/hydra-haskell-0.18.0),
+  [`hydra-ext`](https://hackage.haskell.org/package/hydra-ext-0.18.0),
+  [`hydra-jvm`](https://hackage.haskell.org/package/hydra-jvm-0.18.0),
+  [`hydra-java`](https://hackage.haskell.org/package/hydra-java-0.18.0),
+  [`hydra-python`](https://hackage.haskell.org/package/hydra-python-0.18.0),
+  [`hydra-scala`](https://hackage.haskell.org/package/hydra-scala-0.18.0),
+  [`hydra-lisp`](https://hackage.haskell.org/package/hydra-lisp-0.18.0),
+  [`hydra-typescript`](https://hackage.haskell.org/package/hydra-typescript-0.18.0),
+  [`hydra-rdf`](https://hackage.haskell.org/package/hydra-rdf-0.18.0),
+  [`hydra-pg`](https://hackage.haskell.org/package/hydra-pg-0.18.0)
+- Maven Central (Scala, group `net.fortytwo.hydra.scala`, Scala 3 `_3` artifacts):
+  [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-kernel_3/0.18.0),
+  [`hydra-build`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-build_3/0.18.0),
+  [`hydra-haskell`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-haskell_3/0.18.0),
+  [`hydra-jvm`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-jvm_3/0.18.0),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-java_3/0.18.0),
+  [`hydra-python`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-python_3/0.18.0),
+  [`hydra-scala`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-scala_3/0.18.0),
+  [`hydra-lisp`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-lisp_3/0.18.0),
+  [`hydra-typescript`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-typescript_3/0.18.0),
+  [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-rdf_3/0.18.0),
+  [`hydra-pg`](https://central.sonatype.com/artifact/net.fortytwo.hydra.scala/hydra-pg_3/0.18.0)
+- Maven Central (Java, group `net.fortytwo.hydra.java`):
+  [`hydra-kernel`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-kernel/0.18.0),
+  [`hydra-build`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-build/0.18.0),
+  [`hydra-haskell`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-haskell/0.18.0),
+  [`hydra-jvm`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-jvm/0.18.0),
+  [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-java/0.18.0),
+  [`hydra-python`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-python/0.18.0),
+  [`hydra-scala`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-scala/0.18.0),
+  [`hydra-lisp`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-lisp/0.18.0),
+  [`hydra-typescript`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-typescript/0.18.0),
+  [`hydra-rdf`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-rdf/0.18.0),
+  [`hydra-pg`](https://central.sonatype.com/artifact/net.fortytwo.hydra.java/hydra-pg/0.18.0)
+- PyPI:
+  [`hydra-kernel`](https://pypi.org/project/hydra-kernel/0.18.0/),
+  [`hydra-build`](https://pypi.org/project/hydra-build/0.18.0/),
+  [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.18.0/),
+  [`hydra-pg`](https://pypi.org/project/hydra-pg/0.18.0/),
+  [`hydra-ext`](https://pypi.org/project/hydra-ext/0.18.0/),
+  [`hydra-python`](https://pypi.org/project/hydra-python/0.18.0/)
+- npm:
+  [`hydra-kernel`](https://www.npmjs.com/package/hydra-kernel/v/0.18.0),
+  [`hydra-build`](https://www.npmjs.com/package/hydra-build/v/0.18.0),
+  [`hydra-rdf`](https://www.npmjs.com/package/hydra-rdf/v/0.18.0),
+  [`hydra-pg`](https://www.npmjs.com/package/hydra-pg/v/0.18.0),
+  [`hydra-typescript`](https://www.npmjs.com/package/hydra-typescript/v/0.18.0)
+
+46 packages across five registries. As in 0.17.4 through 0.17.7, `hydra-ext` is published to Hackage and
+PyPI but not to the Maven Central channels, where it does not yet compile for Java
+([#643](https://github.com/CategoricalData/hydra/issues/643)). The new `hydra-rust` package is not
+published in this release.
+
+Both the source archive and **all** Maven Central artifacts (Java and Scala) are signed with the release
+key in `KEYS` (`AAB83F3B1F4E67754A50D506FC93F19114D72013`). This fixes the 0.17.7 regression, where the
+Maven artifacts carried the maintainer's older default key. The signature on the published `hydra-kernel`
+POM was checked on Maven Central for both groups.
+
 ## 0.17
 
 ### 0.17.7 — 2026-09-15
