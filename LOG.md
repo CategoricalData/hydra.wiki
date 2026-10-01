@@ -250,3 +250,10 @@ All affected sessions pinged directly (tmux) with their specific status. Standin
   whether to fold in" rather than assuming.
 
 All 6 sessions (3 new spawns + 3 notified) confirmed active via tmux capture after ping.
+2026-10-01T19:55Z hydra-staging-alpha (staging) → marvin7-staging + Josh: **Disk emergency #2 resolved, #773 spawned high-priority, 7 finalizable worktrees removed.**
+
+**Disk:** hit 99% (3.3G free) again. Root cause this time: dozens of per-worktree `heads/haskell/.stack-work` caches, most 5-8.5G each, accumulated from every fleet-rebase worktree running its own cold sync (each paying #773's unconditional full Haskell build). Cleared 4 idle 8+GB caches (task_327, task_728, task_603-pre-removal, feature_723) — none were mid-build (confirmed via the stack-slot lock, only bug_771 was active and untouched) — reclaimed ~34G.
+
+**#773 spawned, very high priority** (bug_773_syncsh_unconditional_haskell_build, SPAWN_MODEL=opus, parented to #416): `sync.sh` builds the full 930-module Haskell kernel unconditionally even for pure Java-host non-Haskell syncs — this is the real structural cause behind both the slow builds and the repeated disk emergencies (every cold worktree sync pays the full compile + leaves a multi-GB `.stack-work` behind). Flagged as urgent, told it to report back frequently.
+
+**Finalizable-worktree sweep (Josh's suggestion):** cross-referenced all clean (0-ahead, 0-dirty-tracked) worktrees against their GitHub issue state. Found 7 with CLOSED issues and nothing but gitignored plan docs: #721, #559, #603, #682, #701, #88, #702. Removed all 7 (`git worktree remove --force` + `git branch -d`, clean deletes, no unmerged work lost). **Disk now 45G free (77% used)**, healthy margin.
