@@ -247,34 +247,54 @@ An unsuffixed number is always a `decimal`; integers and floats always carry the
 
 ## 11. Nominal terms: records, unions, wrappers
 
-Construct a **record** with `record(TypeName){field = term, …}`; project a field with
-`project(TypeName){field}`:
+Nominal construction and elimination have an abbreviated **sugar** form (#809): a type name written
+immediately before `{…}` (construction) or `[…]` (elimination), with no space between the name and
+the bracket. The sugar is the canonical printed form. The keyword forms
+(`record(…)`/`inject(…)`/`wrap(…)`/`project(…)`/`unwrap(…)`) remain valid everywhere — the sugar is
+additive.
+
+Construct a **record** by prefixing the fields with the type name; project a field with `TypeName[field]`:
 
 ```
-record(example.Person){firstName = "Alice", lastName = "Smith", age = 30:int32}
+example.Person{firstName = "Alice", lastName = "Smith", age = 30:int32}
 
-project(example.Person){firstName}          # a function: Person → string
+example.Person[firstName]                    # a function: Person → string
 ```
 
-Inject a **union** variant with `inject(TypeName){variant = term}`; eliminate with
-`case(TypeName){ variant = handler, … }` (an optional default is the wildcard field `_`, written last):
+A unit-valued field may be written bareword — `contactInfo` is shorthand for `contactInfo = unit`:
 
 ```
-inject(example.Color){red = unit}
+example.Person{contactInfo, firstName = "Arthur"}
+```
 
-case(example.Color){
+Inject a **union** variant the same way — a single field over a union type. The reader tells an
+injection from a one-field record by the type's own definition (the schema), so `Color{red}` is an
+injection because `Color` is a union, while `Person{contactInfo}` is a one-field record. Eliminate a
+union with `cases(TypeName){ variant = handler, … }` (an optional default is the wildcard field `_`,
+written last):
+
+```
+example.Color{red}                           # unit-valued variant (bareword)
+example.Length{meters = 1.0:float64}         # variant carrying data
+
+cases(example.Color){
   red = "stop",
   green = "go",
   _ = "caution"}
 ```
 
-Wrap/unwrap a **wrapper**:
+Construct a **wrapper** by prefixing the wrapped term with the type name; unwrap with `TypeName[]`
+(empty brackets — eliminate the wrapper's single anonymous field):
 
 ```
-wrap(example.Meters){100:int32}
+example.Meters{100:int32}
 
-unwrap(example.Meters)                       # a function: Meters → int32
+example.Meters[]                             # a function: Meters → int32
 ```
+
+The keyword forms still parse, and are what you fall back to in the rare ambiguous cases — e.g. a
+wrapper around a bare *variable* (`wrap(example.Meters){x}`), since `example.Meters{x}` reads as a
+one-field record, not a wrapped variable.
 
 ## 12. Functions, application, and local bindings
 
@@ -319,7 +339,7 @@ A type definition and a value inhabiting it:
 type Person = record{firstName: string, lastName: string, age: int32}
 
 # a value
-record(example.Person){firstName = "Alice", lastName = "Smith", age = 30:int32}
+example.Person{firstName = "Alice", lastName = "Smith", age = 30:int32}
 ```
 
 A small polymorphic function (pairs are taken apart with the `hydra.core.lib.pairs` primitives `first` and
