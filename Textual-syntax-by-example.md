@@ -5,9 +5,11 @@ and types — by example. It is a learning and quick-reference companion; for th
 grammar (precedence, escaping, canonical form), see the
 [syntax specification](https://github.com/CategoricalData/hydra/blob/main/docs/specification/syntax.md).
 
-The notation is produced by the `hydra.core.print.*` functions; a general textual-syntax parser is planned
-(#497) but not yet part of the kernel. Most people
-start by writing **type definitions**, so types come first (§§1–5), then **terms** — values (§§6–11).
+The notation is produced by the `hydra.core.print.*` functions and read back by the `hydra.core.parse.*`
+functions (#497, #711) — a round-tripping reader/writer pair for types, type schemes, term signatures,
+modules, and (so far) type-level definitions; parsing of term-level definitions follows the same
+approach. Most people start by writing **type definitions**, so types come first (§§1–7), then
+**terms** — values (§§8–13).
 
 > Note: the syntax is still stabilizing; a few forms in the specification are not yet emitted by the
 > current printer (see the spec's migration-deltas appendix). This page reflects the intended surface
@@ -19,16 +21,14 @@ start by writing **type definitions**, so types come first (§§1–5), then **t
 
 ## 1. Defining a type
 
-A type definition is a **(name, type)** pair, written with `:=` — the type-level analogue of a `let`
-binding:
+A type definition is introduced with `type` and `=`:
 
 ```
-Person := record{firstName: string, lastName: string, age: int32}
+type Person = record{firstName: string, lastName: string, age: int32}
 ```
 
-`Person` is the name being defined; the right-hand side is the type. (`:=` for type definitions is a
-convenience form, not yet part of the normative grammar; the underlying model is a name paired with a
-type.) The rest of this section shows what can appear on the right-hand side.
+`Person` is the name being defined; the right-hand side is the type. The rest of this section shows
+what can appear on the right-hand side.
 
 ## 2. Literal and simple types
 
@@ -62,10 +62,14 @@ type.) The rest of this section shows what can appear on the right-hand side.
 
 ## 4. Records, unions, wrappers, and polymorphism
 
-**Record** — a product of named fields:
+Each field, variant, or definition may carry its own `##` doc comment, written on the line(s) directly
+above it:
+
+**Record** — a product of named fields, one per line, each with its own optional `##` comment:
 
 ```
-Person := record{
+## A person's basic contact details
+type Person = record{
   firstName: string,
   lastName: string,
   age: int32,
@@ -75,34 +79,44 @@ Person := record{
 **Union** — a sum of named variants (each with a type; use `unit` for a variant carrying no data):
 
 ```
-Color := union{
+type Color = union{
   red: unit,
   green: unit,
   blue: unit,
   custom: string}
 ```
 
-**Wrapper** (newtype) — a distinct named type around one underlying type:
+**Wrapper** (newtype) — a distinct named type around one underlying type, written with
+parentheses (not braces):
 
 ```
-Meters := wrap{int32}
+type Meters = wrap(int32)
 ```
 
-**Polymorphic types** — `forall` (`∀`) binds type variables; `⇒` adds class constraints:
+**Polymorphic types** — a type definition's own bound variables are never written with `∀`; a `type`
+definition's `name = ...` right-hand side is always monomorphic at the top level, so polymorphism is
+introduced by wrapping the body in `forall <var>.`, one variable per `forall`, chained for more than
+one:
 
 ```
-Pair := forall a, b. (a, b)
+type Pair = forall a. forall b. (a, b)
 
-Sorter := forall t. (ordering t) ⇒ list<t> → list<t>
+type Sorter = forall t. (ordering t) ⇒ list<t> → list<t>
 ```
+
+(`∀` — distinct from the `forall` keyword — appears only in a **type scheme**: the header of a
+`primitive` or `term` signature, e.g. `∀x.boolean → lazy x → lazy x → x` (§7). A plain `type`
+definition's own scheme is always monomorphic, by construction, so `∀` never appears immediately
+after its `=`. The `∀` header is itself omitted when a signature has no type variables at all —
+`add : int32 → int32 → int32`, not `add : ∀.int32 → int32 → int32`.)
 
 A polymorphic type is **applied** with the same angle brackets used by the
 built-in parameterized types, supplying one argument per bound variable:
 
 ```
-Quantity := forall v, u. record{value: v, unit: u}
+type Quantity = forall v. forall u. record{value: v, unit: u}
 
-Length := Quantity<decimal, LengthUnit>
+type Length = Quantity<decimal, LengthUnit>
 ```
 
 `list<string>` and `map<string, int32>` are the same construct; the built-in
@@ -120,11 +134,11 @@ module com.example.geometry.shapes
 
 import com.example.geometry.units as units
 
-Circle := record{
+type Circle = record{
   center: Point,
   radius: units.Meters}
 
-Point := record{x: units.Meters, y: units.Meters}
+type Point = record{x: units.Meters, y: units.Meters}
 ```
 
 The namespace is a dotted name, conventionally reverse-DNS. Definitions in the
@@ -139,13 +153,62 @@ Because bare dotted names are read greedily as qualified names (§2.4), the full
 qualified name is unambiguous on its own and remains available whether or not an
 alias is bound. The alias exists to keep references short.
 
+## 6. Doc comments
+
+A `##` line (two hashes — distinct from an ordinary `#` comment, which is pure throwaway
+whitespace) immediately above a module header, a type/term/primitive definition, or a record/union
+field is a **doc comment**: it round-trips as structured metadata, not as discarded commentary.
+The simple case is a plain description:
+
+```
+## A person's basic contact details
+type Person = record{
+  ## Given name
+  firstName: string,
+  lastName: string,
+  age: int32}
+```
+
+A blank `##` line separates the description from further prose comments, and from a trailing block
+of `@tag` lines — `@seeAlso`, `@availableSince`/`@deprecatedSince`, and `@requirement`/
+`@recommendation` (named provisions):
+
+```
+## Validate that a person's age is non-negative.
+##
+## Returns an error message if the age is negative, or none if the person is valid.
+##
+## @availableSince 0.18
+## @requirement nonNegativeAge: validatePerson returns none for every person whose age is >= 0.
+term validatePerson : Person → optional<string> = ...
+```
+
+(`term name : signature = body` defines a term binding; `primitive name : signature` — with no `=
+body` — declares a host-implemented primitive, optionally followed by `= body` to also give a
+default implementation other hosts fall back to. Both forms' `: signature` is a type scheme, so
+`∀`/lazy-parameter syntax (§7) belongs there, not in a `type` definition's own `=`.)
+
+Field-level doc comments are the exception to "`##` comments are structured metadata": a field has
+no separate metadata slot of its own, so only its `description` is supported (one `##` line,
+directly above the field) — the richer `@tag` forms above are definition- and module-level only.
+
+## 7. Lazy parameters
+
+A `term` or `primitive` signature parameter may be marked `lazy`, meaning the host passes that
+argument thunked rather than evaluated eagerly — used for short-circuiting primitives like
+`optionals.match` or `ifElse`:
+
+```
+primitive ifElse : ∀x.boolean → lazy x → lazy x → x
+```
+
 ---
 
 # Part II — Terms (values)
 
 Terms are values. Nominal terms (records, injections, etc.) **carry the name of their type**.
 
-## 6. Literals
+## 8. Literals
 
 | Example | Meaning |
 |---|---|
@@ -160,7 +223,7 @@ Terms are values. Nominal terms (records, injections, etc.) **carry the name of 
 
 An unsuffixed number is always a `decimal`; integers and floats always carry their `:width` suffix.
 
-## 7. Collections
+## 9. Collections
 
 | Example | Type | Meaning |
 |---|---|---|
@@ -173,7 +236,7 @@ An unsuffixed number is always a `decimal`; integers and floats always carry the
 | `given("hi")` | `optional<string>` | a present optional |
 | `none` | `optional<t>` | an absent optional |
 
-## 8. Products and sums
+## 10. Products and sums
 
 | Example | Type | Meaning |
 |---|---|---|
@@ -182,7 +245,7 @@ An unsuffixed number is always a `decimal`; integers and floats always carry the
 | `right("x")` | `either<t, string>` | either — right case |
 | `unit` | `unit` | the unit value |
 
-## 9. Nominal terms: records, unions, wrappers
+## 11. Nominal terms: records, unions, wrappers
 
 Construct a **record** with `record(TypeName){field = term, …}`; project a field with
 `project(TypeName){field}`:
@@ -213,7 +276,7 @@ wrap(example.Meters){100:int32}
 unwrap(example.Meters)                       # a function: Meters → int32
 ```
 
-## 10. Functions, application, and local bindings
+## 12. Functions, application, and local bindings
 
 | Example | Meaning |
 |---|---|
@@ -232,7 +295,7 @@ let x := 1:int32,
   in mul x y
 ```
 
-## 11. Annotations
+## 13. Annotations
 
 An annotation attaches a metadata map to a term with postfix `@`:
 
@@ -253,7 +316,7 @@ A type definition and a value inhabiting it:
 
 ```
 # type
-Person := record{firstName: string, lastName: string, age: int32}
+type Person = record{firstName: string, lastName: string, age: int32}
 
 # a value
 record(example.Person){firstName = "Alice", lastName = "Smith", age = 30:int32}
