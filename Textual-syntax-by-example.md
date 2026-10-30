@@ -344,6 +344,87 @@ f x @(compute meta)                          -- parenthesize a larger payload
 Annotations are transparent to meaning (they do not change a term's type, reduction, or equality) and
 round-trip through the syntax.
 
+## 14. Operators and pipelines (planned)
+
+*Planned syntax ([issue #811](https://github.com/CategoricalData/hydra/issues/811)) — not yet on
+`main`. This sugar is parse-only: the parser desugars it immediately to the existing prefix-application
+form shown on the right below, but the printer does not yet emit it, so round-tripping through the
+sugared spelling is not currently a goal.*
+
+| Sugar | Desugars to |
+|---|---|
+| `x + y` | `math.add x y` |
+| `x - y` | `math.subtract x y` (or `math.negate`-as-binary-minus; exact primitive TBD) |
+| `x * y` | `math.mul x y` |
+| `x / y` | `math.divide x y` |
+| `x < y`, `x <= y`, `x >= y`, `x > y` | `ordering.lt`/`lte`/`gte`/`gt x y` |
+| `x == y` | `equality.equal x y` |
+| `x && y`, `x \|\| y`, `!x` | `logic.and`/`logic.or x y`, `logic.not x` |
+| `x \|> f \|> g` | `g (f x)` — left-to-right pipeline chaining |
+
+A string/list concatenation operator (candidate: `++`) is also planned, but its exact spelling and
+underlying primitive (`strings.concat2` vs. `lists.concat2`, or a shared polymorphic form) are not yet
+settled.
+
+Dropping the mandatory `:int32`/`:float64` literal-width suffix (e.g. `42:int32` → `42`) is explicitly
+**excluded** from this sugar — it depends on numeric-typeclass-driven literal defaulting in the type
+checker (tracked separately), not on parser sugar.
+
+## 15. Pattern matching and destructuring (planned)
+
+*Planned syntax ([issue #811](https://github.com/CategoricalData/hydra/issues/811)) — not yet on
+`main`. Same parse-only caveat as section 14: these forms desugar immediately to the existing
+`let`/`λ` shapes shown, with no new AST node, so the printer will not reconstruct the sugared form.*
+
+Destructuring in a `let` binding:
+
+```
+let (x, y) := somePair in mul x y
+
+let {firstName, lastName} := somePerson in concat firstName lastName
+```
+
+Destructuring a lambda parameter — sugar for a lambda over one argument, immediately destructured:
+
+```
+λ(x, y). mul x y                    -- sugar for: λp. let (x, y) := p in mul x y
+λ{firstName, lastName}. ...         -- sugar for: λp. let {firstName, lastName} := p in ...
+```
+
+Extending `case` to match nested shapes directly (not just the top-level variant tag) is noted as
+in-scope but still open — no settled design yet.
+
+## 16. Monadic `do` blocks (planned)
+
+*Planned syntax ([issue #811](https://github.com/CategoricalData/hydra/issues/811)) — not yet on
+`main`. This is the primary motivation behind #811's other sugar. Like the rest of this section,
+it is parse-only: the block desugars purely syntactically, driven by the monad tag, to nested calls
+on the named monad's `bind` primitive.*
+
+A `do` block names its monad with a leading tag (`either`, `list`, `optional`, or `effect` — the four
+kernel types with a uniform `bind : m<x> → (x → m<y>) → m<y>`; `map` is excluded, since `map<k, v>` has
+no lawful uniform `bind`). Clauses are comma-separated; braces delimit the block; a clause is either a
+bind (`name := term`) or the final result term:
+
+```
+do either {
+  x := readFile path,
+  y := decodeUtf8 x,
+  eithers.right y
+}
+```
+
+This desugars to:
+
+```
+eithers.bind (readFile path) (λx. eithers.bind (decodeUtf8 x) (λy. eithers.right y))
+```
+
+The monad tag is required because the parser is context-free and desugars immediately — it cannot
+infer which `bind` to emit from operand types. An **untagged** `do`, resolved by a `Monad` typeclass at
+inference time, is the eventual goal but is a type-checker feature, not parser sugar, and is tracked
+as a separate follow-up.
+
 ---
 
 ## A worked example
