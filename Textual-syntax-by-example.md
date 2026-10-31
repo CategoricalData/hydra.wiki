@@ -283,6 +283,22 @@ cases(example.Color){
   _ = "caution"}
 ```
 
+`cases(TypeName){ … }` is the matcher as a *function*. To match a value directly, use the **applied
+`case`** form — `case TypeName scrutinee { variant [binder] = body, …, _ = default }` — which
+desugars to that matcher applied to the scrutinee. A branch may bind the variant's payload: `meters m
+= …` gives the handler `λm. …`, while a payload-free branch (`red = …`) keeps its body as the handler
+as-is. The scrutinee is parsed tightly, so a compound scrutinee is parenthesized (`case T (f x) {…}`):
+
+```
+case example.Length len {
+  meters m = m,                              # binds the payload: handler is λm. m
+  feet f = multiply f 0.3048:float64,
+  _ = 0.0:float64}
+```
+
+This sugar is parse-only: there is no distinct term for it, so the printer renders it back as the
+desugared `cases(TypeName){…} scrutinee` application, not the `case` spelling.
+
 Construct a **wrapper** by prefixing the wrapped term with the type name; unwrap with `TypeName[]`
 (empty brackets — eliminate the wrapper's single anonymous field):
 
