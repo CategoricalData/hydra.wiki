@@ -344,17 +344,17 @@ f x @(compute meta)                          -- parenthesize a larger payload
 Annotations are transparent to meaning (they do not change a term's type, reduction, or equality) and
 round-trip through the syntax.
 
-## 14. Operators and pipelines (planned)
+## 14. Operators and pipelines
 
-*Planned syntax ([issue #811](https://github.com/CategoricalData/hydra/issues/811)) — not yet on
-`main`. This sugar is parse-only: the parser desugars it immediately to the existing prefix-application
-form shown on the right below, but the printer does not yet emit it, so round-tripping through the
-sugared spelling is not currently a goal.*
+*Sugar from [issue #811](https://github.com/CategoricalData/hydra/issues/811). This sugar is
+parse-only: the parser desugars it immediately to the existing prefix-application form shown on the
+right below, but the printer does not emit it, so round-tripping through the sugared spelling is not a
+goal (`parse(print(parse(s))) ≠ s` in general for operator-sugared input).*
 
 | Sugar | Desugars to |
 |---|---|
 | `x + y` | `math.add x y` |
-| `x - y` | `math.subtract x y` (or `math.negate`-as-binary-minus; exact primitive TBD) |
+| `x - y` | `math.sub x y` (binary minus) |
 | `x * y` | `math.mul x y` |
 | `x / y` | `math.divide x y` |
 | `x < y`, `x <= y`, `x >= y`, `x > y` | `ordering.lt`/`lte`/`gte`/`gt x y` |
@@ -362,44 +362,60 @@ sugared spelling is not currently a goal.*
 | `x && y`, `x \|\| y`, `!x` | `logic.and`/`logic.or x y`, `logic.not x` |
 | `x \|> f \|> g` | `g (f x)` — left-to-right pipeline chaining |
 
-A string/list concatenation operator (candidate: `++`) is also planned, but its exact spelling and
-underlying primitive (`strings.concat2` vs. `lists.concat2`, or a shared polymorphic form) are not yet
-settled.
+Precedence, tightest to loosest: `!` (prefix), then `*` `/`, then `+` `-`, then the comparisons, then
+`&&`, then `\|\|`, then `\|>` — all looser than application and tighter than `→`, so `f x + g y` parses
+as `(f x) + (g y)`. `*` `/` `+` `-` and `\|>` are left-associative; `&&` and `\|\|` are right-associative
+(matching `logic.and`/`or`'s short-circuit nesting). `&&` and `\|\|` inherit short-circuit evaluation
+for free: `logic.and`/`or` are lazy in their second operand, so the plain desugared application is
+already short-circuiting. `!x` also accepts the Unicode spelling `¬x`. A leading `-` abutting digits
+(`-1:int32`) is a negative literal, not a subtraction; binary `-` is recognized only at an operator
+boundary (with surrounding space), so `f -1:int32` is application, while `a - b` is subtraction.
 
-Dropping the mandatory `:int32`/`:float64` literal-width suffix (e.g. `42:int32` → `42`) is explicitly
-**excluded** from this sugar — it depends on numeric-typeclass-driven literal defaulting in the type
-checker (tracked separately), not on parser sugar.
+A string/list concatenation operator (candidate `++`) is **not** included: it maps to two primitives
+(`strings.concat2` vs. `lists.concat2`) and needs a monoid-like typeclass to resolve by operand type —
+tracked as a follow-up. Dropping the mandatory `:int32`/`:float64` literal-width suffix (e.g.
+`42:int32` → `42`) is likewise excluded — it needs numeric-typeclass-driven literal defaulting in the
+type checker, not parser sugar.
 
-## 15. Pattern matching and destructuring (planned)
+## 15. Pattern matching and destructuring
 
-*Planned syntax ([issue #811](https://github.com/CategoricalData/hydra/issues/811)) — not yet on
-`main`. Same parse-only caveat as section 14: these forms desugar immediately to the existing
-`let`/`λ` shapes shown, with no new AST node, so the printer will not reconstruct the sugared form.*
+*Sugar from [issue #811](https://github.com/CategoricalData/hydra/issues/811). Same parse-only caveat
+as section 14: these forms desugar immediately to the existing `let`/`λ` shapes shown, with no new AST
+node, so the printer does not reconstruct the sugared form.*
+
+Two pattern forms are supported: a **pair** pattern `(x, y)`, and a **typed record** pattern
+`TypeName{field1, field2, …}`. A record pattern requires the record's type name (just as nominal
+construction `Person{…}` and projection `Person[field]` do in section 11): the explicit name lets the
+parser build each field projection at parse time, with no type inference.
 
 Destructuring in a `let` binding:
 
 ```
 let (x, y) := somePair in mul x y
+  -- → let p := somePair, x := pairs.first p, y := pairs.second p in mul x y
 
-let {firstName, lastName} := somePerson in concat firstName lastName
+let Person{firstName, lastName} := somePerson in concat2 firstName lastName
+  -- → let p := somePerson, firstName := Person[firstName] p, lastName := Person[lastName] p in ...
 ```
 
 Destructuring a lambda parameter — sugar for a lambda over one argument, immediately destructured:
 
 ```
-λ(x, y). mul x y                    -- sugar for: λp. let (x, y) := p in mul x y
-λ{firstName, lastName}. ...         -- sugar for: λp. let {firstName, lastName} := p in ...
+λ(x, y). mul x y                        -- sugar for: λp. let (x, y) := p in mul x y
+λPerson{firstName, lastName}. ...       -- sugar for: λp. let Person{firstName, lastName} := p in ...
 ```
 
-Extending `case` to match nested shapes directly (not just the top-level variant tag) is noted as
-in-scope but still open — no settled design yet.
+The **untyped** record pattern `let {firstName, lastName} := e` (no type name) is not supported: the
+context-free parser cannot resolve the scrutinee's record type to pick each projection's type name; it
+needs a type-aware pass and is tracked as a follow-up. Extending `case` to match nested shapes directly
+(not just the top-level variant tag) is likewise noted as in-scope but still open — it needs the same
+type-aware layer.
 
-## 16. Monadic `do` blocks (planned)
+## 16. Monadic `do` blocks
 
-*Planned syntax ([issue #811](https://github.com/CategoricalData/hydra/issues/811)) — not yet on
-`main`. This is the primary motivation behind #811's other sugar. Like the rest of this section,
-it is parse-only: the block desugars purely syntactically, driven by the monad tag, to nested calls
-on the named monad's `bind` primitive.*
+*Sugar from [issue #811](https://github.com/CategoricalData/hydra/issues/811) — the primary motivation
+behind the issue's other sugar. Like the rest of this section it is parse-only: the block desugars
+purely syntactically, driven by the monad tag, to nested calls on the named monad's `bind` primitive.*
 
 A `do` block names its monad with a leading tag (`either`, `list`, `optional`, or `effect` — the four
 kernel types with a uniform `bind : m<x> → (x → m<y>) → m<y>`; `map` is excluded, since `map<k, v>` has
