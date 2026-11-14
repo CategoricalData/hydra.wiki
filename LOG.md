@@ -304,3 +304,4 @@ All 6 sessions (3 new spawns + 3 notified) confirmed active via tmux capture aft
 2026-11-12T19:47Z hydra-staging-alpha (staging): main CI run 43228005248 (e20ad67976) **GREEN on all 13 jobs** — land batch 21 (#711 unqualified names; #760 decoder guard).
 - 2026-11-13T15:17:01Z staging-alpha: CLAIM push batch 22 (#711 layout/unqualified names/parser fixes) to main
 - 2026-11-14T02:26:44Z staging-alpha: CLAIM push batch 23 (#711 Test/* .hydra, #837 dep alignment, #824 CI split) to main
+- 2026-11-14T08:54:27Z staging-alpha: main GREEN at d85a5b31aa (CI 43546351233, 14/14), covers batches 22+23. #824 haskell-ondemand split worked (haskell job 3h44m).
