@@ -303,3 +303,4 @@ All 6 sessions (3 new spawns + 3 notified) confirmed active via tmux capture aft
 2026-11-12T13:30Z hydra-staging-alpha (staging): **CLAIM origin/main: pushing 3733610f5a..e20ad67976** (7 commits, 0 WIP): land batch 21 — #711 unqualified cross-module names (printer/parser + tests + syntax.md), #760 decoder/encoder generator fixpoint guard in sync-haskell.sh. Validated: TRUE cold sync, stack test 4172/0, all 8 targets PASS, TS verify, bootstrap 4/4. Will watch CI.
 2026-11-12T19:47Z hydra-staging-alpha (staging): main CI run 43228005248 (e20ad67976) **GREEN on all 13 jobs** — land batch 21 (#711 unqualified names; #760 decoder guard).
 - 2026-11-13T15:17:01Z staging-alpha: CLAIM push batch 22 (#711 layout/unqualified names/parser fixes) to main
+- 2026-11-14T02:26:44Z staging-alpha: CLAIM push batch 23 (#711 Test/* .hydra, #837 dep alignment, #824 CI split) to main
