@@ -7,13 +7,13 @@ grammar (precedence, escaping, canonical form), see the
 
 The notation is produced by the `hydra.core.print.*` functions and read back by the `hydra.core.parse.*`
 functions (#497, #711) — a round-tripping reader/writer pair for types, type schemes, term signatures,
-modules, and (so far) type-level definitions; parsing of term-level definitions follows the same
-approach. Most people start by writing **type definitions**, so types come first (§§1–7), then
-**terms** — values (§§8–13).
+terms, and modules (type, term, and primitive definitions). Most people start by writing **type
+definitions**, so types come first (§§1–7), then **terms** — values (§§8–13).
 
-> Note: the syntax is still stabilizing; a few forms in the specification are not yet emitted by the
-> current printer (see the spec's migration-deltas appendix). This page reflects the intended surface
-> syntax.
+> Note: the syntax is still stabilizing. The operator/pipeline sugar (§14), destructuring sugar (§15),
+> and `do`-block sugar (§16) are parse-only — the parser accepts them but the printer never emits them,
+> so round-tripping through those sugared spellings is not a goal. Everything else on this page is
+> both printed and parsed.
 
 ---
 
@@ -95,32 +95,35 @@ type Meters = wrap(int32)
 
 **Polymorphic types** — a type definition's own bound variables are never written with `∀`; a `type`
 definition's `name = ...` right-hand side is always monomorphic at the top level, so polymorphism is
-introduced by wrapping the body in `forall <var>.`, one variable per `forall`, chained for more than
-one:
+introduced by wrapping the body in `forall a, b.`, listing all bound variables in one binder head:
 
 ```
-type Pair = forall a. forall b. (a, b)
-
-type Sorter = forall t. (ordering t) ⇒ list<t> → list<t>
+type Pair = forall a, b. (a, b)
 ```
+
+The chained spelling `forall a. forall b. T` is the same type and is also accepted on input — the
+printer always collapses a directly nested `forall` chain back into one multi-binder head.
 
 (`∀` — distinct from the `forall` keyword — appears only in a **type scheme**: the header of a
-`primitive` or `term` signature, e.g. `∀x.boolean → lazy x → lazy x → x` (§7). A plain `type`
-definition's own scheme is always monomorphic, by construction, so `∀` never appears immediately
-after its `=`. The `∀` header is itself omitted when a signature has no type variables at all —
-`add : int32 → int32 → int32`, not `add : ∀.int32 → int32 → int32`.)
+`primitive` or `term` signature, e.g. `∀x.boolean → lazy x → lazy x → x` (§7); a multi-binder `∀`
+header spells its variables `∀x, y.` (a space after each comma, same convention as `forall`/`λ`/`Λ`),
+e.g. `∀k, v.lazy v → k → Map k v → v`. A plain `type` definition's own scheme is always monomorphic,
+by construction, so `∀` never appears immediately after its `=`; printed `type` definitions always
+write their own parameters with `forall` instead. The `∀` header is itself omitted when a signature
+has no type variables at all — `add : int32 → int32 → int32`, not `add : ∀.int32 → int32 → int32`.)
 
-A polymorphic type is **applied** with the same angle brackets used by the
-built-in parameterized types, supplying one argument per bound variable:
+A user-defined polymorphic type is **applied by adjacency**, the same way a function is applied to
+its arguments — one type argument per bound variable, side by side, no brackets:
 
 ```
-type Quantity = forall v. forall u. record{value: v, unit: u}
+type Quantity = forall v, u. record{value: v, unit: u}
 
-type Length = Quantity<decimal, LengthUnit>
+type Length = Quantity decimal LengthUnit
 ```
 
-`list<string>` and `map<string, int32>` are the same construct; the built-in
-parameterized types are not special-cased in the syntax.
+The built-in parameterized types (`list<…>`, `set<…>`, `map<…, …>`, `optional<…>`, `either<…, …>`,
+`effect<…>`) are a separate, angle-bracketed keyword form — not an instance of adjacency
+application, and not available for a user-defined type name.
 
 ## 5. Modules
 
@@ -145,13 +148,22 @@ The namespace is a dotted name, conventionally reverse-DNS. Definitions in the
 module are written unqualified; `Circle` above defines
 `com.example.geometry.shapes.Circle`.
 
-`import ... as` binds a local alias for the namespace, which is how
-`units.Meters` above refers to `com.example.geometry.units.Meters`. The alias is
-local to the file: another module may bind `units` to a different namespace.
+The printer writes every cross-module reference unqualified wherever that is unambiguous, so the
+printed form of the module above refers to `Meters` rather than `units.Meters` if no other import
+would also declare a local `Meters`. Every dependency still gets its own `import` line regardless of
+whether the module's body ends up referring to it bare or qualified — `import` declares the
+dependency, qualification is a separate, per-reference decision. An `as` alias is added only when
+two imports would otherwise collide on the same local name; an unambiguous import can be written
+without one.
 
-Because bare dotted names are read greedily as qualified names (§2.4), the fully
-qualified name is unambiguous on its own and remains available whether or not an
-alias is bound. The alias exists to keep references short.
+Because bare dotted names are read greedily as qualified names (§2.4), a fully qualified reference
+is always unambiguous on its own and remains available whether or not an alias is bound — the alias
+exists to disambiguate a genuine collision, not merely to shorten a reference that was already safe
+to print bare.
+
+A module's `.hydra` file sits at the path spelled by its namespace, with dots as directories: the
+Hydra kernel's own `hydra.core.lib.regex` module lives at
+`packages/hydra-kernel/src/main/hydra/hydra/core/lib/regex.hydra`.
 
 ## 6. Doc comments
 
@@ -180,13 +192,18 @@ of `@tag` lines — `@seeAlso`, `@availableSince`/`@deprecatedSince`, and `@requ
 ##
 ## @availableSince 0.18
 ## @requirement nonNegativeAge: validatePerson returns none for every person whose age is >= 0.
-term validatePerson : Person → optional<string> = ...
+term validatePerson = λp. ...
 ```
 
-(`term name : signature = body` defines a term binding; `primitive name : signature` — with no `=
+(`term name [: signature] = body` defines a term binding; `primitive name : signature` — with no `=
 body` — declares a host-implemented primitive, optionally followed by `= body` to also give a
-default implementation other hosts fall back to. Both forms' `: signature` is a type scheme, so
-`∀`/lazy-parameter syntax (§7) belongs there, not in a `type` definition's own `=`.)
+default implementation other hosts fall back to. A term's own `: signature` is written only when
+present — the printer omits it and relies on inference otherwise, which is what every kernel
+`.hydra` term definition does; a `primitive`'s signature is mandatory, never omitted. Both forms'
+`: signature` is a *term signature* — a `∀` header, optionally with `lazy` parameters (§7) — not a
+plain `type` scheme, so that syntax belongs there and never in a `type` definition's own `=`. A
+term's description is a leading `##` line too, exactly as for a type — there is no trailing
+`@{description=…}` on a printed definition body.)
 
 Field-level doc comments are the exception to "`##` comments are structured metadata": a field has
 no separate metadata slot of its own, so only its `description` is supported (one `##` line,
@@ -270,8 +287,8 @@ example.Person{contactInfo, firstName = "Arthur"}
 Inject a **union** variant the same way — a single field over a union type. The reader tells an
 injection from a one-field record by the type's own definition (the schema), so `Color{red}` is an
 injection because `Color` is a union, while `Person{contactInfo}` is a one-field record. Eliminate a
-union with `cases(TypeName){ variant = handler, … }` (an optional default is the wildcard field `_`,
-written last):
+union with `cases(TypeName){ variant = handler, … }` (an optional default is the wildcard field
+`` `_` ``, written last and always backticked — `_` is a reserved word):
 
 ```
 example.Color{red}                           # unit-valued variant (bareword)
@@ -280,11 +297,11 @@ example.Length{meters = 1.0:float64}         # variant carrying data
 cases(example.Color){
   red = "stop",
   green = "go",
-  _ = "caution"}
+  `_` = "caution"}
 ```
 
 `cases(TypeName){ … }` is the matcher as a *function*. To match a value directly, use the **applied
-`case`** form — `case TypeName scrutinee { variant [binder] = body, …, _ = default }` — which
+`case`** form — `case TypeName scrutinee { variant [binder] = body, …, `_` = default }` — which
 desugars to that matcher applied to the scrutinee. A branch may bind the variant's payload: `meters m
 = …` gives the handler `λm. …`, while a payload-free branch (`red = …`) keeps its body as the handler
 as-is. The scrutinee is parsed tightly, so a compound scrutinee is parenthesized (`case T (f x) {…}`):
@@ -293,7 +310,7 @@ as-is. The scrutinee is parsed tightly, so a compound scrutinee is parenthesized
 case example.Length len {
   meters m = m,                              # binds the payload: handler is λm. m
   feet f = multiply f 0.3048:float64,
-  _ = 0.0:float64}
+  `_` = 0.0:float64}
 ```
 
 This sugar is parse-only: there is no distinct term for it, so the printer renders it back as the
@@ -316,12 +333,19 @@ one-field record, not a wrapped variable.
 
 | Example | Meaning |
 |---|---|
-| `λx. x` | identity lambda |
-| `λx:int32. add x 1:int32` | lambda with an explicit domain type |
+| `λx.x` | identity lambda |
+| `λx:int32.add x 1:int32` | lambda with an explicit domain type |
+| `λa, b.add a b` | multi-parameter lambda — sugar for `λa.λb.add a b`; the printer collapses a nested-lambda chain into one binder head |
 | `add 1:int32 2:int32` | application — adjacency, left-associative |
 | `f (g x)` | parenthesize to group a nested application |
-| `Λt. λx:t. x` | type-lambda: bind type variable `t`, then the value lambda |
+| `Λt.λx:t.x` | type-lambda: bind type variable `t`, then the value lambda |
+| `Λa, b.t` | multi-binder type-lambda — sugar for `Λa.Λb.t` |
 | `f⟨int32⟩` | type application — supply a type argument (postfix) |
+
+A space after the dot is accepted on input, but the printer always writes `λx.body` — no space
+before the body. A comma inside a binder's own domain type belongs to that type, not the
+binder-list separator: `λx:map<k, v>, y.body` binds two parameters, `x` (of type `map<k, v>`) and
+`y`.
 
 Local bindings with `let` (mutually recursive; `:=` binds, `in` precedes the body):
 
@@ -331,18 +355,28 @@ let x := 1:int32,
   in mul x y
 ```
 
+Line breaks and indentation are whitespace, not grammar — the printer breaks a long `let` across
+lines (one binding per line, `in body` on its own line too) only when the whole expression does not
+fit on one line; a short `let` like the one above prints on one line. Where the breaks fall is not
+significant to parsing.
+
 ## 13. Annotations
 
-An annotation attaches a metadata map to a term with postfix `@`:
+An annotation attaches a metadata map to a term with postfix `@`, which abuts the term to its left
+(no space):
 
 ```
-x @{description = "the input value"}
+x@{description = "the input value"}
 
-f x @(compute meta)                          -- parenthesize a larger payload
+f x@(compute meta)                           # parenthesize a larger payload
 ```
 
 Annotations are transparent to meaning (they do not change a term's type, reduction, or equality) and
 round-trip through the syntax.
+
+On a `type`/`term`/`primitive` definition, a `description` annotation is written as a leading `##`
+doc comment (§6) instead of a trailing `@{description = …}` suffix; a non-description annotation key
+on a term (e.g. `@{availableSince = "0.17.6"}`) still prints as a trailing suffix.
 
 ## 14. Operators and pipelines
 
@@ -392,17 +426,17 @@ Destructuring in a `let` binding:
 
 ```
 let (x, y) := somePair in mul x y
-  -- → let p := somePair, x := pairs.first p, y := pairs.second p in mul x y
+  # → let p := somePair, x := pairs.first p, y := pairs.second p in mul x y
 
 let Person{firstName, lastName} := somePerson in concat2 firstName lastName
-  -- → let p := somePerson, firstName := Person[firstName] p, lastName := Person[lastName] p in ...
+  # → let p := somePerson, firstName := Person[firstName] p, lastName := Person[lastName] p in ...
 ```
 
 Destructuring a lambda parameter — sugar for a lambda over one argument, immediately destructured:
 
 ```
-λ(x, y). mul x y                        -- sugar for: λp. let (x, y) := p in mul x y
-λPerson{firstName, lastName}. ...       -- sugar for: λp. let Person{firstName, lastName} := p in ...
+λ(x, y).mul x y                         # sugar for: λp. let (x, y) := p in mul x y
+λPerson{firstName, lastName}.…          # sugar for: λp. let Person{firstName, lastName} := p in …
 ```
 
 The **untyped** record pattern `let {firstName, lastName} := e` (no type name) is not supported: the
@@ -452,14 +486,15 @@ A type definition and a value inhabiting it:
 type Person = record{firstName: string, lastName: string, age: int32}
 
 # a value
-example.Person{firstName = "Alice", lastName = "Smith", age = 30:int32}
+Person{firstName = "Alice", lastName = "Smith", age = 30:int32}
 ```
 
-A small polymorphic function (pairs are taken apart with the `hydra.core.lib.pairs` primitives `first` and
-`second`, applied as ordinary functions):
+A small polymorphic function (pairs are taken apart with the `hydra.core.lib.pairs` primitives
+`first` and `second`, applied as ordinary functions; printed unqualified when no other import
+declares them, otherwise qualified with the module's alias, e.g. `pairs.first`):
 
 ```
-let swap := λp. (hydra.core.lib.pairs.second p, hydra.core.lib.pairs.first p)
+let swap := λp.(pairs.second p, pairs.first p)
   in swap (1:int32, "x")
 ```
 
