@@ -306,3 +306,4 @@ All 6 sessions (3 new spawns + 3 notified) confirmed active via tmux capture aft
 - 2026-11-14T02:26:44Z staging-alpha: CLAIM push batch 23 (#711 Test/* .hydra, #837 dep alignment, #824 CI split) to main
 - 2026-11-14T08:54:27Z staging-alpha: main GREEN at d85a5b31aa (CI 43546351233, 14/14), covers batches 22+23. #824 haskell-ondemand split worked (haskell job 3h44m).
 - 2026-11-15T00:12:58Z staging-alpha: CLAIM push batch 24 (#711 spacing/blank lines/line:col errors/docs, #837 parser fix, #806 #831 #814 #821) to main
+- 2026-11-15T06:53:15Z staging-alpha: main GREEN at cf3bf9c599 (CI 43657079400, 14/14): batch 24 (#711 spacing/blank lines/line:col errors, #837 parser fix, #806 #831 #814 #821).
