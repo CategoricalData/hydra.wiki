@@ -309,3 +309,4 @@ All 6 sessions (3 new spawns + 3 notified) confirmed active via tmux capture aft
 - 2026-11-15T06:53:15Z staging-alpha: main GREEN at cf3bf9c599 (CI 43657079400, 14/14): batch 24 (#711 spacing/blank lines/line:col errors, #837 parser fix, #806 #831 #814 #821).
 - 2026-11-15T13:36:08Z staging-alpha: CLAIM push batch 25 (#711 syntax.md + fixture, #838, #768, #573) to main
 - 2026-11-15T19:56:47Z staging-alpha: main GREEN at 83fa2de1c5 (CI 43719884767): batch 25 (#711 syntax.md + fixture, #838, #768, #573).
+- 2026-11-16T09:48:20Z staging-alpha: CLAIM push batch 26 (#709 TCO, #711 validator/parser fixes, #814 Lisp) to main
