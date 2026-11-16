@@ -310,3 +310,4 @@ All 6 sessions (3 new spawns + 3 notified) confirmed active via tmux capture aft
 - 2026-11-15T13:36:08Z staging-alpha: CLAIM push batch 25 (#711 syntax.md + fixture, #838, #768, #573) to main
 - 2026-11-15T19:56:47Z staging-alpha: main GREEN at 83fa2de1c5 (CI 43719884767): batch 25 (#711 syntax.md + fixture, #838, #768, #573).
 - 2026-11-16T09:48:20Z staging-alpha: CLAIM push batch 26 (#709 TCO, #711 validator/parser fixes, #814 Lisp) to main
+- 2026-11-16T17:06:03Z staging-alpha: main GREEN at f25d84b96e (CI 43843083288): batch 26 (#709 TCO, #711 validator/parser fixes, #814 Lisp).
