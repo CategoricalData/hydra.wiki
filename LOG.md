@@ -315,3 +315,4 @@ All 6 sessions (3 new spawns + 3 notified) confirmed active via tmux capture aft
 - 2026-11-17T07:32:24Z staging-alpha: CLAIM push fixture-only ride: #806 VS Code corpus refresh 761299ea74 (fixes red VS Code extension workflow since batch 25)
 - 2026-11-17T13:37:16Z staging-alpha: main GREEN at 7f31f5a85b (CI 44039511464 + VS Code + Pages): includes batch 27 = hydra-kernel built from .hydra (except hydra.core.lib).
 - 2026-11-17T19:32:07Z staging-alpha: CLAIM push land batch 28 (#837 log line + docs, #711 annotation/provision fixes + print-hydra-sources, #806 corpus); cold chain green
+- 2026-11-18T02:20:06Z staging-alpha: main GREEN at 07a6a3050e (land batch 28): CI + VS Code + Pages all green.
