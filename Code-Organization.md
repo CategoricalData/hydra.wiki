@@ -65,8 +65,11 @@ third-party-free except for host stdlib + minimal build tooling.
 - **`packages/`** - DSL source packages. Most are Haskell-based, but `hydra-java`
   and `hydra-python` are now host-language-native (Java and Python sources
   respectively); `hydra-scala` joined them in 0.17 (Scala sources). See the per-package notes below.
-  - `packages/hydra-kernel/` - Kernel type and term modules (the heart of Hydra,
-    written in the Hydra DSL — Haskell-based)
+  - `packages/hydra-kernel/` - Kernel type and term modules (the heart of Hydra),
+    written as textual `.hydra` sources (`src/main/hydra/`), with Haskell DSL twins kept in sync (#837)
+  - `packages/hydra-build/` - Hydra's own build system as translingual modules (routing, manifests, assembly plans)
+  - `packages/hydra-jvm/` - JVM utilities shared by the Java and Scala coders
+  - `packages/hydra-rust/` - Rust coder (generation target only)
   - `packages/hydra-haskell/` - Haskell coder DSL sources (Haskell-based)
   - `packages/hydra-java/` - Java coder DSL sources (**Java-based** as of 0.15;
     legacy Haskell sources deleted in 0.16)
@@ -79,8 +82,10 @@ third-party-free except for host stdlib + minimal build tooling.
   - `packages/hydra-rdf/` - RDF, SHACL, OWL, ShEx, and XML schema models
   - `packages/hydra-ext/` - Long-tail extension coders
   - `packages/hydra-bench/` - Synthetic inference benchmark workloads (opt-in via `bin/sync-bench.sh`)
-    (Avro, Protobuf, GraphQL, Cpp, Csharp, Go, Rust, TypeScript, Yaml, ...)
+    (Avro, Protobuf, GraphQL, Cpp, Csharp, Yaml, ...)
   - `packages/hydra-coq/`, `packages/hydra-typescript/`, `packages/hydra-go/`, `packages/hydra-wasm/` - Additional targets (Coq complete; TypeScript complete per #126; Go and Wasm are "head buds" with partial runtimes)
+
+- **`editors/`** - Editor support; `editors/vscode/` is a VS Code extension for `.hydra` files (not yet published)
 
 - **`heads/`** - Hand-written runtime + generation machinery per language
   - `heads/haskell/` - Haskell DSL helpers, code generation utilities, generation drivers, tests
@@ -177,7 +182,8 @@ Hand-written sources are split between `packages/hydra-kernel/` (kernel type and
 DSL helpers, code generation drivers, tests). Generated code lives under `dist/haskell/`.
 
 - **`packages/hydra-kernel/src/main/haskell/`** contains:
-  - Kernel type and term DSL specifications (`Hydra/Sources/Kernel/Types/`, `Hydra/Sources/Kernel/Terms/`)
+  - Kernel type and term DSL specifications (`Hydra/Sources/Kernel/Types/`, `Hydra/Sources/Kernel/Terms/`),
+    the Haskell twins of the textual `.hydra` sources in `packages/hydra-kernel/src/main/hydra/`
   - Canonical primitive registry — one `PrimitiveDefinition`-emitting module per `hydra.core.lib.<sub>` namespace
     (`Hydra/Sources/Kernel/Lib/`)
 - **`overlay/haskell/hydra-kernel/src/main/haskell/`** contains:
@@ -258,7 +264,7 @@ Extension modules are organized into four domain-specific packages:
 
 - **`packages/hydra-ext/`** - Long-tail extension coders
   - Avro, Protobuf, GraphQL, Pegasus
-  - Cpp, Csharp, Go, Rust, TypeScript syntax models
+  - Cpp and Csharp syntax models (Go, Rust, and TypeScript are separate packages)
   - Kusto, Delta, Datalog, JSON Schema, YAML, and other miscellaneous models
 
 - **`packages/hydra-bench/`** - Synthetic inference benchmark workloads (`hydra.bench.*`).

@@ -5,6 +5,8 @@ It explains the model as a concept; for where this code physically lives, see
 [Implementation](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md).
 
 The packaging types are defined in
+[packaging.hydra](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/hydra/hydra/core/packaging.hydra)
+(the textual source) and its Haskell DSL twin
 [Hydra/Sources/Kernel/Types/Packaging.hs](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Types/Packaging.hs),
 in the `hydra.core.packaging` namespace.
 
@@ -26,7 +28,7 @@ Package
 ```
 
 Every level — package, module, and definition — can carry the same optional
-`EntityMetadata` (documentation and lifecycle information).
+`EntityMetadata` (documentation, lifecycle information, and named provisions).
 This uniformity is deliberate: see [Why metadata is bundled](#why-metadata-is-bundled).
 
 ## Definitions
@@ -37,7 +39,8 @@ A `Definition` is the smallest named unit. It is a union of three cases:
   When the signature is absent, it is inferred.
 - A **type definition** (`TypeDefinition`) binds a name to a type scheme.
 - A **primitive definition** (`PrimitiveDefinition`) declares a built-in function or constant:
-  its name, an always-explicit signature, purity and totality flags, and an optional
+  its name, an always-explicit signature (a `TermSignature` with named `Parameter`s, each with a name,
+  description, and laziness flag), purity and totality flags, and an optional
   cross-compilable default implementation expressed as a Hydra term.
 
 Each definition carries its own optional `EntityMetadata`.
@@ -117,7 +120,7 @@ mechanics are in [Migration shims](https://github.com/CategoricalData/hydra/blob
 ## Entity metadata
 
 Any packaging entity — a package, a module, or a definition — may carry an optional
-`EntityMetadata` record. It bundles four independently optional kinds of information:
+`EntityMetadata` record. It bundles five independently optional kinds of information:
 
 - **description** — an optional, concise one-line human-readable summary of the entity.
 - **comments** — zero or more long-form prose notes: cross-cutting semantic conventions,
@@ -127,6 +130,7 @@ Any packaging entity — a package, a module, or a definition — may carry an o
   on every predicate.
 - **seeAlso** — typed cross-references to related entities, for navigation and documentation.
 - **lifecycle** — optional version-lifecycle milestones (see below).
+- **provisions** — named normative requirements and recommendations (`Provision`), which tests can reference.
 
 ### Lifecycle and versioning
 
@@ -148,6 +152,19 @@ A reference to a definition is a `DefinitionReference`, which names a type, a te
 primitive by its `Name`.
 Because these references are typed rather than free-form strings, tools can resolve and
 validate them — for navigation, documentation, or impact analysis.
+
+### Textual sources
+
+A package's modules can be authored as textual `.hydra` files instead of (or alongside) Haskell DSL modules.
+A package's `package.json` declares this with the `textualSources` field (`"all"`, `"main"`, or an explicit list of
+module names) and an optional `textualSourcesExclude` list of module-name prefixes that stay DSL-sourced.
+Each module's file sits at the path spelled by its namespace, under the package's `src/main/hydra/` directory:
+`hydra.core.lib.lists` in `hydra-kernel` is `packages/hydra-kernel/src/main/hydra/hydra/core/lib/lists.hydra`.
+A package may textually source only modules it owns; a `.hydra` file for a module the package does not own is an error.
+For the build mechanics, see the
+[build system docs](https://github.com/CategoricalData/hydra/blob/main/docs/build-system.md#textual-hydra-sources);
+for the notation, see the
+[syntax specification](https://github.com/CategoricalData/hydra/blob/main/docs/specification/syntax.md) (§6).
 
 ## Why metadata is bundled
 

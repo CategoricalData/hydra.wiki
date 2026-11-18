@@ -95,7 +95,7 @@ Hydra emits into these; they do not (yet) host either capability.
 | Language | State |
 |----------|-------|
 | Go | Generation in progress — runtime scaffolding exists (`heads/go/`), coder works, not yet suite-green; on its way to a self-hosting generation implementation ([#289](https://github.com/CategoricalData/hydra/issues/289)). |
-| Rust | Two-level coder in `hydra-ext`; no runtime. A target. |
+| Rust | Two-level coder in the `hydra-rust` package; no runtime. A target. |
 | C++ | Two-level coder in `hydra-ext`; no runtime. A target. |
 | Coq | Generation-only target; no runtime. Were it given a runtime it would be a partial implementation, lacking `hydra.core.lib.effects` (the language has no I/O). |
 | WebAssembly | Generation-only target; runtime in progress. |

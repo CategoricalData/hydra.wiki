@@ -120,6 +120,30 @@ work.
 
 ## 0.18
 
+### 0.18.1 — unreleased
+
+[CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0181---unreleased).
+
+Textual-sources release. The whole `hydra-kernel`, including the primitive library `hydra.core.lib.*` and the test
+modules, is now authored as textual `.hydra` files
+([#837](https://github.com/CategoricalData/hydra/issues/837)), with the Haskell DSL modules kept as a byte-identical twin.
+Primitives are declared with named parameters and `@param`/`@return` documentation.
+Also lands `parseModules` for reading `.hydra` text into modules, the kernel JSON bundled into the published
+`hydra-kernel` jar ([#786](https://github.com/CategoricalData/hydra/issues/786)), tail-call optimization for the Scala
+and TypeScript coders ([#709](https://github.com/CategoricalData/hydra/issues/709)), named provisions
+([#725](https://github.com/CategoricalData/hydra/issues/725)), the property-graph encoding of term graphs
+([#738](https://github.com/CategoricalData/hydra/issues/738)), and an unpublished VS Code extension for `.hydra` files.
+
+**Breaking changes:**
+
+- `hydra.core.regex.QuantifierRange` is renamed `Range`.
+- `hydra.ext.azure.dtld.SchemaPrimitive` is renamed `PrimitiveSchema`, and `SchemaComplex` is renamed `ComplexSchema`.
+- `hydra.rust.syntax.TypePath` is renamed `PathType`.
+- A `primitive` definition in `.hydra` text uses the named-parameter signature syntax,
+  `primitive ifElse ∀x.(p: boolean, t: lazy x, f: lazy x) : x`.
+- The raw case-statement keyword in textual syntax is now `cases`, and `and`/`or` are lazy in their second operand.
+
+
 ### 0.18.0 — 2026-09-30
 
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0180---2026-09-29).

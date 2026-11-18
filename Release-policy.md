@@ -13,8 +13,8 @@ so that compatibility of different Hydra artifacts can be understood
 on the basis of their version numbers alone, regardless of the implementation language.
 However, this makes it very important to maintain a unified and consistent release process.
 
-As of mid-2026, eight complete Hydra hosts pass the hydra-kernel test suite: Hydra-Haskell, Hydra-Java,
-Hydra-Python, Hydra-Scala, Hydra-Clojure, Hydra-Common Lisp, Hydra-Scheme, and Hydra-Emacs Lisp.
+As of late 2026, nine complete Hydra hosts pass the hydra-kernel test suite: Hydra-Haskell, Hydra-Java,
+Hydra-Python, Hydra-Scala, Hydra-TypeScript, Hydra-Clojure, Hydra-Common Lisp, Hydra-Scheme, and Hydra-Emacs Lisp.
 The four Lisp dialects share a single coder and serializer. Hydra-TypeScript graduated to a full
 head under [#126](https://github.com/CategoricalData/hydra/issues/126); Hydra-Go remains a head bud
 (generator works, runtime partial).
@@ -65,7 +65,7 @@ Starting with 0.16, every language ships **per-package distributions** rather th
 artifact, so consumers depend only on the packages they need and transitive resolution pulls the
 rest:
 
-| Registry | Packages (0.17) | Notes |
+| Registry | Packages (0.18) | Notes |
 |----------|-----------------|-------|
 | [Hackage](https://hackage.haskell.org/package/hydra) (Haskell) | Every Hydra Haskell package, per-package: `hydra-kernel`, `hydra-jvm`, the per-language coder packages, `hydra-pg`, `hydra-rdf`, and the `hydra` umbrella | Published leaves-first; the `hydra` umbrella re-exports the kernel surface plus `moduleToHaskell`. Per-package coder/pg/rdf publishing began with 0.17.x (#376). |
 | [Maven Central](https://central.sonatype.com/search?q=net.fortytwo.hydra) (Java) | `hydra-kernel`, `hydra-jvm`, `hydra-java`, `hydra-pg`, `hydra-rdf`, and the other coder packages | Group `net.fortytwo.hydra.java` (#519); transitive POM resolution. |

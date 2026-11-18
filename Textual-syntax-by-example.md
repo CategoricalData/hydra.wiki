@@ -105,7 +105,9 @@ The chained spelling `forall a. forall b. T` is the same type and is also accept
 printer always collapses a directly nested `forall` chain back into one multi-binder head.
 
 (`∀` — distinct from the `forall` keyword — appears only in a **type scheme**: the header of a
-`primitive` or `term` signature, e.g. `∀x.boolean → lazy x → lazy x → x` (§7); a multi-binder `∀`
+`primitive` or `term` signature. A `term` signature writes its header before an arrow chain, e.g.
+`∀x.boolean → lazy x → lazy x → x`; a `primitive`'s `∀` header is followed directly by its named parameter list,
+e.g. `∀x.(p: boolean, t: lazy x, f: lazy x) : x` (§6, §7); a multi-binder `∀`
 header spells its variables `∀x, y.` (a space after each comma, same convention as `forall`/`λ`/`Λ`),
 e.g. `∀k, v.lazy v → k → Map k v → v`. A plain `type` definition's own scheme is always monomorphic,
 by construction, so `∀` never appears immediately after its `=`; printed `type` definitions always
@@ -216,6 +218,8 @@ descriptions move into the doc comment as `@param <name>: <description>` and
 primitive isAlpha (char: int32) : boolean
 ```
 
+A polymorphic primitive writes its `∀` header directly before the parameter list, for example
+`primitive ifElse ∀x.(p: boolean, t: lazy x, f: lazy x) : x` (§7).
 A primitive with no parameters still writes an empty `()`, never a bare `:`:
 
 ```
@@ -239,7 +243,7 @@ primitives like `optionals.match` or `ifElse`:
 ## @param t: the value returned when p is true
 ## @param f: the value returned when p is false
 ## @return t if p is true, or f if p is false
-primitive ifElse (p: boolean, t: lazy x, f: lazy x) : x
+primitive ifElse ∀x.(p: boolean, t: lazy x, f: lazy x) : x
 ```
 
 ---
@@ -499,6 +503,31 @@ inference time, is the eventual goal but is a type-checker feature, not parser s
 as a separate follow-up.
 
 ---
+
+## Source spans
+
+When a term is parsed with `parseTermWithSpans`, each node is wrapped in a span-only annotation (reserved key
+`sourceSpan`) recording the half-open range of codepoint offsets it was parsed from.
+Spans are surface trivia, like comments: `parseTerm` strips them, so `parse . print = id` is unaffected.
+`hydra.core.positions` provides `spanAtPath` (resolve a subterm path to its span) and `offsetToPosition`
+(convert an offset to a zero-based line and column).
+See `HYDRA-SYN-SOURCE-SPANS` in the
+[syntax specification](https://github.com/CategoricalData/hydra/blob/main/docs/specification/syntax.md).
+
+## Parsing your own modules
+
+To read several `.hydra` files into modules, call `hydra.core.parse.packaging.parseModules(depModules, sources)`,
+which takes the modules your files depend on and one `(path, text)` pair per file.
+It resolves references between your own files as well as into the dependencies, and reports errors as
+`path: line:col: message`.
+See the
+[downstream code generation recipe](https://github.com/CategoricalData/hydra/blob/main/docs/recipes/downstream-codegen.md)
+for a complete example.
+
+## Editor support
+
+The repository's `editors/vscode` directory contains a VS Code extension with syntax highlighting for `.hydra` files.
+It is not yet published.
 
 ## A worked example
 

@@ -39,7 +39,7 @@ Welcome to the Hydra wiki!
 ## Package documentation
 
 - [Hydra-Kernel](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-kernel) -
-  Language-independent kernel types, terms, and DSL sources
+  Language-independent kernel types, terms, and sources (textual `.hydra` plus DSL)
 - [Hydra-Build](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-build) -
   Hydra's build system, promoted into Hydra
 - [Hydra-Haskell](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-haskell) -
@@ -55,7 +55,7 @@ Welcome to the Hydra wiki!
 - [Hydra-Lisp](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-lisp) -
   Lisp coder DSL sources (Clojure, Scheme, Common Lisp, Emacs Lisp)
 - [Hydra-Ext](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-ext) -
-  Extension coders (Avro, Protobuf, GraphQL, C++, Go, Rust, ...)
+  Extension coders (Avro, Protobuf, GraphQL, C++, ...)
 - [Hydra-PG](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-pg) -
   Property graph models and coders
 - [Hydra-RDF](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-rdf) -
