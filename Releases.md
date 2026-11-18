@@ -131,7 +131,7 @@ Primitives are declared with named parameters and `@param`/`@return` documentati
 Also lands `parseModules` for reading `.hydra` text into modules, the kernel JSON bundled into the published
 `hydra-kernel` jar ([#786](https://github.com/CategoricalData/hydra/issues/786)), tail-call optimization for the Scala
 and TypeScript coders ([#709](https://github.com/CategoricalData/hydra/issues/709)), named provisions
-([#725](https://github.com/CategoricalData/hydra/issues/725)), the property-graph encoding of term graphs
+([#725](https://github.com/CategoricalData/hydra/issues/725)), and the property-graph encoding of term graphs
 ([#738](https://github.com/CategoricalData/hydra/issues/738)).
 
 **Breaking changes:**
