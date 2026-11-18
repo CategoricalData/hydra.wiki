@@ -259,6 +259,17 @@ doc string to its declaration) is open — see
 lands, use plain identifier names (no link markup) inside translingual
 doc strings; backticks are for code formatting only.
 
+### Authoring kernel sources
+
+The `hydra-kernel` modules are authored as textual `.hydra` files under
+`packages/hydra-kernel/src/main/hydra/`, with a Haskell DSL twin for each.
+Every rule above applies to both copies, including alphabetical definition order.
+Edit both in the same commit, and generate the text side with `heads/haskell/bin/print-hydra-sources.sh`
+rather than writing it by hand.
+`bin/verify-hydra-sources.sh` checks that the two copies agree.
+See [[Packaging]] and the
+[build system docs](https://github.com/CategoricalData/hydra/blob/main/docs/build-system.md#textual-hydra-sources).
+
 ## Common mistakes
 
 These patterns recur in AI-generated contributions. Avoid them.

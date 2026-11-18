@@ -205,6 +205,13 @@ The [Avro to property graphs demo](https://github.com/CategoricalData/hydra/tree
 transforms Avro-schema'd JSON data into either GraphSON property graphs or SHACL RDF,
 demonstrating Hydra's ability to target multiple graph formats from the same source.
 
+## Term graphs as property graphs
+
+The `hydra.pg.subtermGraph` module encodes a term graph (the subterm structure of a Hydra term) as a property graph.
+See the
+[subterm graph specification](https://github.com/CategoricalData/hydra/blob/main/docs/specification/pg/subterm-graph.md)
+and the [term graph specification](https://github.com/CategoricalData/hydra/blob/main/docs/specification/term-graph.md).
+
 ## Printing
 
 The printing module in

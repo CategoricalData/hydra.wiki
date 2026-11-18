@@ -14,7 +14,7 @@ reconstruct from the current documentation.
 | 2021 design | Today | Why |
 |---|---|---|
 | Simply typed lambda calculus, with parametric polymorphism and type classes listed as open questions | System F with Hindley-Milner inference and elaboration | Polymorphism proved foundational rather than an extension. See [[Inference]], [[Type classes\|Type-classes]] |
-| Scala anticipated as the eventual source-of-truth language | Haskell, with the question reopened in [#672](https://github.com/CategoricalData/hydra/issues/672) | Bootstrapping inertia; the original reasoning (tooling, popularity) still stands |
+| Scala anticipated as the eventual source-of-truth language | Haskell, with the question reopened in [#672](https://github.com/CategoricalData/hydra/issues/672) (the kernel is now authored as textual `.hydra`, [#837](https://github.com/CategoricalData/hydra/issues/837)) | Bootstrapping inertia; the original reasoning (tooling, popularity) still stands |
 | The `G(E)` / `G(D)` / σ / δ / τ graph formalism, worked out in detail | Absorbed into the unified data model; elements became bindings | The formalism did its job and then dissolved into the thing it described |
 | "Hydrascript", a possible textual syntax — *"may or may not be necessary"* | Being built: [#497](https://github.com/CategoricalData/hydra/issues/497), [#710](https://github.com/CategoricalData/hydra/issues/710), [#711](https://github.com/CategoricalData/hydra/issues/711) | The document made it conditional on host-language authoring proving harder. That condition was met |
 | Two initial implementations: Haskell and Scala | Nine hosts across six implementation families | See [[Language support|Language-support]] |
