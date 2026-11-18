@@ -318,3 +318,4 @@ All 6 sessions (3 new spawns + 3 notified) confirmed active via tmux capture aft
 - 2026-11-18T02:20:06Z staging-alpha: main GREEN at 07a6a3050e (land batch 28): CI + VS Code + Pages all green.
 - 2026-11-18T04:00:53Z staging-alpha: CLAIM push land batch 29 (#837 renames + empty exemption set + ownership-scoped textual sources, #806 corpus); cold chain green
 - 2026-11-18T10:57:03Z staging-alpha: main GREEN at fafa6bfb75 (land batch 29: renames, empty exemption set, ownership-scoped textual sources): CI + VS Code + Pages.
+- 2026-11-18T16:57:12Z staging-alpha: CLAIM push land batch 30 = WHOLE hydra-kernel sourced from .hydra incl hydra.core.lib (card 87 primitive syntax), + vscode grammar + syntax.md riders; cold chain green
