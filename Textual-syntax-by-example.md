@@ -195,28 +195,51 @@ of `@tag` lines — `@seeAlso`, `@availableSince`/`@deprecatedSince`, and `@requ
 term validatePerson = λp. ...
 ```
 
-(`term name [: signature] = body` defines a term binding; `primitive name : signature` — with no `=
-body` — declares a host-implemented primitive, optionally followed by `= body` to also give a
-default implementation other hosts fall back to. A term's own `: signature` is written only when
-present — the printer omits it and relies on inference otherwise, which is what every kernel
-`.hydra` term definition does; a `primitive`'s signature is mandatory, never omitted. Both forms'
-`: signature` is a *term signature* — a `∀` header, optionally with `lazy` parameters (§7) — not a
-plain `type` scheme, so that syntax belongs there and never in a `type` definition's own `=`. A
-term's description is a leading `##` line too, exactly as for a type — there is no trailing
-`@{description=…}` on a printed definition body.)
+(`term name [: signature] = body` defines a term binding — its own `: signature` is written only
+when present, since the printer omits it and relies on inference otherwise, which is what every
+kernel `.hydra` term definition does. That signature is a *term signature* — a `∀` header,
+optionally with `lazy` parameters (§7) — not a plain `type` scheme, so that syntax belongs there
+and never in a `type` definition's own `=`. A term's description is a leading `##` line too,
+exactly as for a type — there is no trailing `@{description=…}` on a printed definition body.)
+
+A `primitive name (param: type, ...) : resultType` — with no `= body` — declares a
+host-implemented primitive, optionally followed by `= body` to also give a default implementation
+other hosts fall back to. Unlike a term's signature, a primitive's parameter list names each
+parameter directly, and is always present (never omitted/inferred). Parameter and result
+descriptions move into the doc comment as `@param <name>: <description>` and
+`@return <description>` lines, rather than living in the signature itself:
+
+```
+## Test whether a character is alphabetic.
+## @param char: the character to test, as a Unicode code point
+## @return true if the character is alphabetic
+primitive isAlpha (char: int32) : boolean
+```
+
+A primitive with no parameters still writes an empty `()`, never a bare `:`:
+
+```
+primitive currentTime () : int32
+```
 
 Field-level doc comments are the exception to "`##` comments are structured metadata": a field has
 no separate metadata slot of its own, so only its `description` is supported (one `##` line,
-directly above the field) — the richer `@tag` forms above are definition- and module-level only.
+directly above the field) — the richer `@tag` forms above (including `@param`/`@return`) are
+definition- and module-level only.
 
 ## 7. Lazy parameters
 
-A `term` or `primitive` signature parameter may be marked `lazy`, meaning the host passes that
-argument thunked rather than evaluated eagerly — used for short-circuiting primitives like
-`optionals.match` or `ifElse`:
+A `term` signature parameter, or a `primitive`'s named parameter, may be marked `lazy`, meaning
+the host passes that argument thunked rather than evaluated eagerly — used for short-circuiting
+primitives like `optionals.match` or `ifElse`:
 
 ```
-primitive ifElse : ∀x.boolean → lazy x → lazy x → x
+## Compute a conditional expression.
+## @param p: the boolean condition
+## @param t: the value returned when p is true
+## @param f: the value returned when p is false
+## @return t if p is true, or f if p is false
+primitive ifElse (p: boolean, t: lazy x, f: lazy x) : x
 ```
 
 ---
