@@ -322,3 +322,4 @@ All 6 sessions (3 new spawns + 3 notified) confirmed active via tmux capture aft
 - 2026-11-18T22:37:15Z staging-alpha: main GREEN at efd1579de7 (land batch 30): WHOLE hydra-kernel incl. hydra.core.lib sourced from .hydra; CI + VS Code + Pages green.
 - 2026-11-19T08:55:44Z staging-alpha: CLAIM push land batch 31 (#723 spec generator G1-G5 + regenerated spec pages, #839 stale input digest fix, #806 corpus); cold chain green
 - 2026-11-19T15:13:31Z staging-alpha: main GREEN at 362058b8bb (land batch 31: #723 spec generator + regenerated spec pages, #839): CI + VS Code + Pages.
+- 2026-11-19T20:53:37Z staging-alpha: CLAIM push land batch 32 (#723 lexicon named signatures + regenerated lexicon, #837 verify-hydra-sources --dsl, #806 corpus); cold chain green
