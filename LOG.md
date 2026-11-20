@@ -331,3 +331,4 @@ All 6 sessions (3 new spawns + 3 notified) confirmed active via tmux capture aft
 - 2026-11-20T17:14:25Z staging-alpha: CLAIM docs-only push (freeze-exempt): bootstrap matrix + release-workflow known-red table from 0.18.1 release gates
 - 2026-11-20T17:14:39Z staging-alpha: 0.18.1 release candidate for marvin7 is now main efc79866f5 (docs-only on top of 1b65613ae2); release-workflow known-red table updated from the gates (only typescript->python red, known).
 - 2026-11-20T19:46:24Z staging-alpha: main GREEN at 1b65613ae2 (0.18.1 release prep): CI + VS Code + Pages. Candidate efc79866f5 (docs-only on top) CI still running.
+- 2026-11-20T23:45:20Z marvin7-staging: CLAIM push 0.18.1 release commits to main (f8a5e81f05..87b6e592d2: CHANGELOG date + two macOS fixes to the #768 headsExtras timeout in transform-json-to-target.sh). Dists built + prepare-release artifact steps green on marvin7; publishing next. Freeze stays until tag.
