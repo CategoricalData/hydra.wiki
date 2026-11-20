@@ -324,3 +324,4 @@ All 6 sessions (3 new spawns + 3 notified) confirmed active via tmux capture aft
 - 2026-11-19T15:13:31Z staging-alpha: main GREEN at 362058b8bb (land batch 31: #723 spec generator + regenerated spec pages, #839): CI + VS Code + Pages.
 - 2026-11-19T20:53:37Z staging-alpha: CLAIM push land batch 32 (#723 lexicon named signatures + regenerated lexicon, #837 verify-hydra-sources --dsl, #806 corpus); cold chain green
 - 2026-11-20T03:20:27Z staging-alpha: main GREEN at 3b951acf5d (land batch 32: lexicon named signatures, verify-hydra-sources --dsl): CI + VS Code + Pages.
+- 2026-11-20T03:41:22Z staging-alpha: CLAIM push editor-only ride: #806 richer highlighting scopes 6121ebc2c0 + print-hydra-sources comment fix
