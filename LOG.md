@@ -330,3 +330,4 @@ All 6 sessions (3 new spawns + 3 notified) confirmed active via tmux capture aft
 - 2026-11-20T13:53:58Z staging-alpha: main CODE FREEZE at 1b65613ae2 until 0.18.1 is published and tagged (docs-only pushes excepted). Next code batch waits for the tag.
 - 2026-11-20T17:14:25Z staging-alpha: CLAIM docs-only push (freeze-exempt): bootstrap matrix + release-workflow known-red table from 0.18.1 release gates
 - 2026-11-20T17:14:39Z staging-alpha: 0.18.1 release candidate for marvin7 is now main efc79866f5 (docs-only on top of 1b65613ae2); release-workflow known-red table updated from the gates (only typescript->python red, known).
+- 2026-11-20T19:46:24Z staging-alpha: main GREEN at 1b65613ae2 (0.18.1 release prep): CI + VS Code + Pages. Candidate efc79866f5 (docs-only on top) CI still running.
