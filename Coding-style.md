@@ -85,6 +85,12 @@ Writing code in a standardized way improves maintainability and extensibility.
   on the same set of types, and the functions are always named after the type they operate on.
   This makes the codebase highly navigable: if you know the type name and the operation you need,
   you know the function name.
+- **Kernel modules hold one kind of definition.** In Hydra's own packages, a module defines
+  types, terms, or primitives, not a mix; the type-indexed module families above depend on that
+  split. This is a curation rule for Hydra's sources, not a language restriction: user modules,
+  and `.hydra` files in particular, freely mix types and terms (see
+  [Packaging](Packaging#module-contents)). The rule dates from Haskell-DSL authoring, where the
+  type-level and term-level DSLs export colliding names.
 - **Import conventions are consistent** across files. The same modules are qualified the same way
   everywhere (e.g., `Lists`, `Strings`, `Core`, `Graph`). See [import conventions](#import-conventions) below.
 

@@ -60,6 +60,28 @@ It has:
 - a list of **dependencies** on other modules;
 - the **definitions** themselves.
 
+### Module contents
+
+A module can contain any combination of type, term, and primitive definitions.
+A `.hydra` file that declares a record type, a few functions over it, and a constant is one
+ordinary module, and every code generator emits it as one well-formed file per module (or, for
+targets like Java that emit one file per declaration, one file per definition).
+Within the module, definition kinds have no semantic role: when a package is loaded, its
+definitions are resolved into a graph that separates types, terms, and primitives by
+qualified name.
+
+Hydra's own packages use a narrower convention: each kernel module holds a single kind of
+definition (`hydra.core.model` holds types, `hydra.core.inference` terms, `hydra.core.lib.*`
+primitives).
+This is curation, not a language rule.
+It arose when the kernel was authored in the Haskell DSL, where the type-level and term-level
+DSL modules export many identically named symbols, so mixing kinds in one source file meant
+conflicting imports.
+The textual syntax has separate forms for types and terms, so that cost does not apply to
+`.hydra` sources.
+See [Coding style](Coding-style#standardization-and-consistency) for the convention as it
+applies to Hydra's own sources.
+
 A module name is both an identity and a namespace prefix.
 A `QualifiedName` pairs an optional module name with a mandatory local name, which is how a
 definition within a module is referred to from elsewhere.
