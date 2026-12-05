@@ -93,25 +93,25 @@ parentheses (not braces):
 type Meters = wrap(int32)
 ```
 
-**Polymorphic types** — a type definition's own bound variables are never written with `∀`; a `type`
-definition's `name = ...` right-hand side is always monomorphic at the top level, so polymorphism is
-introduced by wrapping the body in `forall a, b.`, listing all bound variables in one binder head:
+**Polymorphic types** — introduce a type's bound variables by wrapping the body in `forall a, b.`,
+listing all bound variables in one binder head:
 
 ```
 type Pair = forall a, b. (a, b)
 ```
 
+`∀` is the other spelling of `forall`, and declared parameters are shorthand for it, so
+`type Pair = ∀a, b. (a, b)` and `type Pair a b = (a, b)` define exactly the same type. The printer writes `forall`.
+
 The chained spelling `forall a. forall b. T` is the same type and is also accepted on input — the
 printer always collapses a directly nested `forall` chain back into one multi-binder head.
 
-(`∀` — distinct from the `forall` keyword — appears only in a **type scheme**: the header of a
+(In a signature, the quantifier opens a **type scheme** header, which the printer writes with `∀`: the header of a
 `primitive` or `term` signature. A `term` signature writes its header before an arrow chain, e.g.
 `∀x.boolean → lazy x → lazy x → x`; a `primitive`'s `∀` header is followed directly by its named parameter list,
 e.g. `∀x.(p: boolean, t: lazy x, f: lazy x) : x` (§6, §7); a multi-binder `∀`
 header spells its variables `∀x, y.` (a space after each comma, same convention as `forall`/`λ`/`Λ`),
-e.g. `∀k, v.lazy v → k → Map k v → v`. A plain `type` definition's own scheme is always monomorphic,
-by construction, so `∀` never appears immediately after its `=`; printed `type` definitions always
-write their own parameters with `forall` instead. The `∀` header is itself omitted when a signature
+e.g. `∀k, v.lazy v → k → Map k v → v`. The `∀` header is itself omitted when a signature
 has no type variables at all — `add : int32 → int32 → int32`, not `add : ∀.int32 → int32 → int32`.)
 
 A user-defined polymorphic type is **applied by adjacency**, the same way a function is applied to
@@ -157,6 +157,16 @@ whether the module's body ends up referring to it bare or qualified — `import`
 dependency, qualification is a separate, per-reference decision. An `as` alias is added only when
 two imports would otherwise collide on the same local name; an unambiguous import can be written
 without one.
+
+When you write a reference yourself, use the name bare (`cos`), fully qualified
+(`hydra.core.lib.math.cos`), or qualified by the import's alias. A shortened prefix is not an alias:
+
+```
+import hydra.core.lib.math as math     # 'math.cos' now resolves to hydra.core.lib.math.cos
+
+import hydra.core.lib.math             # here 'math.cos' does NOT resolve; write 'cos'
+                                       # or 'hydra.core.lib.math.cos'
+```
 
 Because bare dotted names are read greedily as qualified names (§2.4), a fully qualified reference
 is always unambiguous on its own and remains available whether or not an alias is bound — the alias
@@ -305,6 +315,9 @@ example.Person{firstName = "Alice", lastName = "Smith", age = 30:int32}
 example.Person[firstName]                    # a function: Person → string
 ```
 
+The path form `example.Person/firstName` is also accepted on input and means the same; every token abuts,
+and the printer writes the bracket form.
+
 A unit-valued field may be written bareword — `contactInfo` is shorthand for `contactInfo = unit`:
 
 ```
@@ -351,6 +364,8 @@ example.Meters{100:int32}
 
 example.Meters[]                             # a function: Meters → int32
 ```
+
+`example.Meters/` (a trailing slash) is also accepted for unwrap; the printer writes `Meters[]`.
 
 The keyword forms still parse, and are what you fall back to in the rare ambiguous cases — e.g. a
 wrapper around a bare *variable* (`wrap(example.Meters){x}`), since `example.Meters{x}` reads as a
