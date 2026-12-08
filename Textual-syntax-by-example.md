@@ -49,16 +49,20 @@ what can appear on the right-hand side.
 
 | Type | Meaning |
 |---|---|
-| `list<string>` | a list of strings |
-| `set<int32>` | a set of int32 |
-| `map<string, int32>` | a map from strings to int32 |
-| `optional<int32>` | zero or one int32 |
+| `list string` | a list of strings |
+| `set int32` | a set of int32 |
+| `map string int32` | a map from strings to int32 |
+| `optional int32` | zero or one int32 |
 | `(int32, string)` | a pair (binary product) |
-| `either<string, int32>` | a binary sum (left string, or right int32) |
+| `either string int32` | a binary sum (left string, or right int32) |
 | `int32 → string` | a function type (right-associative: `a → b → c` = `a → (b → c)`) |
-| `effect<int32>` | an effectful computation producing an int32 |
+| `effect int32` | an effectful computation producing an int32 |
 | `example.Person` | a reference to a named type |
-| `list<example.Person>` | types compose freely |
+| `map string (list example.Person)` | types compose freely; a compound argument is parenthesized |
+
+The built-in type constructors apply by juxtaposition, like any other type application (§4).
+The older angle-bracket spellings (`list<string>`, `map<string, int32>`, …) are still accepted on input,
+but the printer writes juxtaposition.
 
 ## 4. Records, unions, wrappers, and polymorphism
 
@@ -73,7 +77,7 @@ type Person = record{
   firstName: string,
   lastName: string,
   age: int32,
-  nicknames: list<string>}
+  nicknames: list string}
 ```
 
 **Union** — a sum of named variants (each with a type; use `unit` for a variant carrying no data):
@@ -86,33 +90,36 @@ type Color = union{
   custom: string}
 ```
 
-**Wrapper** (newtype) — a distinct named type around one underlying type, written with
-parentheses (not braces):
+**Wrapper** (newtype) — a distinct named type around one underlying type, written with the
+`wrap` keyword applied to that type:
 
 ```
-type Meters = wrap(int32)
+type Meters = wrap int32
 ```
 
-**Polymorphic types** — introduce a type's bound variables by wrapping the body in `forall a, b.`,
-listing all bound variables in one binder head:
+`wrap(int32)` is the same type and is still accepted on input.
+
+**Polymorphic types** — declare a type's bound variables as parameters after its name:
 
 ```
-type Pair = forall a, b. (a, b)
+type Pair a b = (a, b)
 ```
 
-`∀` is the other spelling of `forall`, and declared parameters are shorthand for it, so
-`type Pair = ∀a, b. (a, b)` and `type Pair a b = (a, b)` define exactly the same type. The printer writes `forall`.
+Declared parameters are shorthand for a leading quantifier, so `type Pair = forall a, b. (a, b)` and
+`type Pair = ∀a, b. (a, b)` define exactly the same type. The printer writes declared parameters.
 
 The chained spelling `forall a. forall b. T` is the same type and is also accepted on input — the
 printer always collapses a directly nested `forall` chain back into one multi-binder head.
 
 (In a signature, the quantifier opens a **type scheme** header, which the printer writes with `∀`: the header of a
-`primitive` or `term` signature. A `term` signature writes its header before an arrow chain, e.g.
-`∀x.boolean → lazy x → lazy x → x`; a `primitive`'s `∀` header is followed directly by its named parameter list,
-e.g. `∀x.(p: boolean, t: lazy x, f: lazy x) : x` (§6, §7); a multi-binder `∀`
+`primitive` or `term` signature. Both write their header before an arrow chain, e.g.
+`∀x.boolean → lazy x → lazy x → x`; a `primitive` may name a parameter by parenthesizing it, e.g.
+`∀x. (p: boolean) → (t: lazy x) → (f: lazy x) → x` (§6, §7). A multi-binder `∀`
 header spells its variables `∀x, y.` (a space after each comma, same convention as `forall`/`λ`/`Λ`),
 e.g. `∀k, v.lazy v → k → Map k v → v`. The `∀` header is itself omitted when a signature
-has no type variables at all — `add : int32 → int32 → int32`, not `add : ∀.int32 → int32 → int32`.)
+has no type variables at all — `add : int32 → int32 → int32`, not `add : ∀.int32 → int32 → int32`.
+Type-class constraints follow the signature as a `where` clause: `∀x. (x: x) → (y: x) → boolean where equality x`.
+The older `(equality x) ⇒` header form is still accepted on input.)
 
 A user-defined polymorphic type is **applied by adjacency**, the same way a function is applied to
 its arguments — one type argument per bound variable, side by side, no brackets:
@@ -123,9 +130,8 @@ type Quantity = forall v, u. record{value: v, unit: u}
 type Length = Quantity decimal LengthUnit
 ```
 
-The built-in parameterized types (`list<…>`, `set<…>`, `map<…, …>`, `optional<…>`, `either<…, …>`,
-`effect<…>`) are a separate, angle-bracketed keyword form — not an instance of adjacency
-application, and not available for a user-defined type name.
+The built-in parameterized types (`list`, `set`, `map`, `optional`, `either`, `effect`, `wrap`) are applied
+the same way: `list int32`, `map string (list int32)`.
 
 ## 5. Modules
 
@@ -146,7 +152,9 @@ type Circle = record{
 type Point = record{x: units.Meters, y: units.Meters}
 ```
 
-The namespace is a dotted name, conventionally reverse-DNS. Definitions in the
+The namespace is a dotted name, conventionally reverse-DNS.
+A printed module opens with the comment line `# hydra-syntax: 2`, naming the syntax version the file is
+written in; it is an ordinary `#` comment, so a file without it parses the same. Definitions in the
 module are written unqualified; `Circle` above defines
 `com.example.geometry.shapes.Circle`.
 
@@ -214,27 +222,29 @@ optionally with `lazy` parameters (§7) — not a plain `type` scheme, so that s
 and never in a `type` definition's own `=`. A term's description is a leading `##` line too,
 exactly as for a type — there is no trailing `@{description=…}` on a printed definition body.)
 
-A `primitive name (param: type, ...) : resultType` — with no `= body` — declares a
+A `primitive name : signature` — with no `= body` — declares a
 host-implemented primitive, optionally followed by `= body` to also give a default implementation
-other hosts fall back to. Unlike a term's signature, a primitive's parameter list names each
-parameter directly, and is always present (never omitted/inferred). Parameter and result
-descriptions move into the doc comment as `@param <name>: <description>` and
+other hosts fall back to. Unlike a term's signature, a primitive's signature is always present (never
+omitted/inferred), and it may name each parameter by writing it in parentheses, `(name: type)`.
+Parameter and result descriptions move into the doc comment as `@param <name>: <description>` and
 `@return <description>` lines, rather than living in the signature itself:
 
 ```
 ## Test whether a character is alphabetic.
 ## @param char: the character to test, as a Unicode code point
 ## @return true if the character is alphabetic
-primitive isAlpha (char: int32) : boolean
+primitive isAlpha : (char: int32) → boolean
 ```
 
-A polymorphic primitive writes its `∀` header directly before the parameter list, for example
-`primitive ifElse ∀x.(p: boolean, t: lazy x, f: lazy x) : x` (§7).
-A primitive with no parameters still writes an empty `()`, never a bare `:`:
+A polymorphic primitive writes its `∀` header first, for example
+`primitive ifElse : ∀x. (p: boolean) → (t: lazy x) → (f: lazy x) → x` (§7).
+A primitive with no parameters is just its result type:
 
 ```
-primitive currentTime () : int32
+primitive pi : float64
 ```
+
+The older parameter-list form, `primitive isAlpha (char: int32) : boolean`, is still accepted on input.
 
 Field-level doc comments are the exception to "`##` comments are structured metadata": a field has
 no separate metadata slot of its own, so only its `description` is supported (one `##` line,
@@ -253,7 +263,7 @@ primitives like `optionals.match` or `ifElse`:
 ## @param t: the value returned when p is true
 ## @param f: the value returned when p is false
 ## @return t if p is true, or f if p is false
-primitive ifElse ∀x.(p: boolean, t: lazy x, f: lazy x) : x
+primitive ifElse : ∀x. (p: boolean) → (t: lazy x) → (f: lazy x) → x
 ```
 
 ---
@@ -281,22 +291,28 @@ An unsuffixed number is always a `decimal`; integers and floats always carry the
 
 | Example | Type | Meaning |
 |---|---|---|
-| `[1:int32, 2:int32, 3:int32]` | `list<int32>` | list — square brackets |
+| `[1:int32, 2:int32, 3:int32]` | `list int32` | list — square brackets |
 | `[]` | | the empty list |
-| `{1:int32, 2:int32}` | `set<int32>` | set — braces, no `=` in elements |
-| `{}` | | the empty set |
-| `{"a" = 1:int32, "b" = 2:int32}` | `map<string, int32>` | map — braces, `key = value` |
-| `{=}` | | the empty map (distinct from the empty set `{}`) |
-| `given("hi")` | `optional<string>` | a present optional |
-| `none` | `optional<t>` | an absent optional |
+| `set{1:int32, 2:int32}` | `set int32` | set — `set` before braces |
+| `set{}` | | the empty set |
+| `map{"a" = 1:int32, "b" = 2:int32}` | `map string int32` | map — `map` before braces, `key = value` |
+| `map{}` | | the empty map |
+| `given "hi"` | `optional string` | a present optional |
+| `none` | `optional t` | an absent optional |
+
+The head word decides whether braces hold a set or a map.
+The headless spellings are still accepted on input: `{1:int32, 2:int32}` is a set, braces whose entries
+contain `=` are a map, `{}` is the empty set and `{=}` the empty map.
+`given`, like `left` and `right` (§10), applies by juxtaposition, so a compound argument is parenthesized
+(`given (f x)`); `given("hi")` is the same term.
 
 ## 10. Products and sums
 
 | Example | Type | Meaning |
 |---|---|---|
 | `(1:int32, "x")` | `(int32, string)` | pair |
-| `left(1:int32)` | `either<int32, t>` | either — left case |
-| `right("x")` | `either<t, string>` | either — right case |
+| `left 1:int32` | `either int32 t` | either — left case |
+| `right "x"` | `either t string` | either — right case |
 | `unit` | `unit` | the unit value |
 
 ## 11. Nominal terms: records, unions, wrappers
@@ -307,16 +323,17 @@ the bracket. The sugar is the canonical printed form. The keyword forms
 (`record(…)`/`inject(…)`/`wrap(…)`/`project(…)`/`unwrap(…)`) remain valid everywhere — the sugar is
 additive.
 
-Construct a **record** by prefixing the fields with the type name; project a field with `TypeName[field]`:
+Construct a **record** by prefixing the fields with the type name; project a field with `TypeName/field`:
 
 ```
 example.Person{firstName = "Alice", lastName = "Smith", age = 30:int32}
 
-example.Person[firstName]                    # a function: Person → string
+example.Person/firstName                     # a function: Person → string
 ```
 
-The path form `example.Person/firstName` is also accepted on input and means the same; every token abuts,
-and the printer writes the bracket form.
+Every token of the path abuts, and the type name must be capitalized, so `a/b` stays division.
+The bracket form `example.Person[firstName]` means the same; the printer falls back to it when the type's
+local name is not capitalized.
 
 A unit-valued field may be written bareword — `contactInfo` is shorthand for `contactInfo = unit`:
 
@@ -356,16 +373,19 @@ case example.Length len {
 This sugar is parse-only: there is no distinct term for it, so the printer renders it back as the
 desugared `cases(TypeName){…} scrutinee` application, not the `case` spelling.
 
-Construct a **wrapper** by prefixing the wrapped term with the type name; unwrap with `TypeName[]`
-(empty brackets — eliminate the wrapper's single anonymous field):
+Construct a **wrapper** by prefixing the wrapped term with the type name; unwrap with `TypeName/`
+(a trailing slash):
 
 ```
 example.Meters{100:int32}
 
-example.Meters[]                             # a function: Meters → int32
+example.Meters/                              # a function: Meters → int32
 ```
 
-`example.Meters/` (a trailing slash) is also accepted for unwrap; the printer writes `Meters[]`.
+Applied to an argument, the slash needs a space after it, `example.Meters/ x`, since `example.Meters/x`
+projects a field `x`.
+`example.Meters[]` (empty brackets) also unwraps; as for projection, the printer uses it when the type's local
+name is not capitalized.
 
 The keyword forms still parse, and are what you fall back to in the rare ambiguous cases — e.g. a
 wrapper around a bare *variable* (`wrap(example.Meters){x}`), since `example.Meters{x}` reads as a
@@ -386,8 +406,8 @@ one-field record, not a wrapped variable.
 
 A space after the dot is accepted on input, but the printer always writes `λx.body` — no space
 before the body. A comma inside a binder's own domain type belongs to that type, not the
-binder-list separator: `λx:map<k, v>, y.body` binds two parameters, `x` (of type `map<k, v>`) and
-`y`.
+binder-list separator: with the older angle-bracket spelling, `λx:map<k, v>, y.body` binds two parameters,
+`x` (of type `map k v`) and `y`.
 
 Local bindings with `let` (mutually recursive; `:=` binds, `in` precedes the body):
 
@@ -415,6 +435,10 @@ f x@(compute meta)                           # parenthesize a larger payload
 
 Annotations are transparent to meaning (they do not change a term's type, reduction, or equality) and
 round-trip through the syntax.
+The annotation map is written without the `map` head that a map value carries (§9).
+Types are annotated the same way.
+An annotated argument of a keyword constructor is parenthesized, `wrap ((list string)@{minLength = 1:int32})`,
+because a `@{…}` after a parenthesized keyword argument annotates the whole application.
 
 On a `type`/`term`/`primitive` definition, a `description` annotation is written as a leading `##`
 doc comment (§6) instead of a trailing `@{description = …}` suffix; a non-description annotation key
@@ -494,7 +518,7 @@ behind the issue's other sugar. Like the rest of this section it is parse-only: 
 purely syntactically, driven by the monad tag, to nested calls on the named monad's `bind` primitive.*
 
 A `do` block names its monad with a leading tag (`either`, `list`, `optional`, or `effect` — the four
-kernel types with a uniform `bind : m<x> → (x → m<y>) → m<y>`; `map` is excluded, since `map<k, v>` has
+kernel types with a uniform `bind : m x → (x → m y) → m y`; `map` is excluded, since `map k v` has
 no lawful uniform `bind`). Clauses are comma-separated; braces delimit the block; a clause is either a
 bind (`name := term`) or the final result term:
 
