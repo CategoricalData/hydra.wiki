@@ -83,7 +83,7 @@ third-party-free except for host stdlib + minimal build tooling.
   - `packages/hydra-ext/` - Long-tail extension coders
   - `packages/hydra-bench/` - Synthetic inference benchmark workloads (opt-in via `bin/sync-bench.sh`)
     (Avro, Protobuf, GraphQL, Cpp, Csharp, Yaml, ...)
-  - `packages/hydra-coq/`, `packages/hydra-typescript/`, `packages/hydra-go/`, `packages/hydra-wasm/` - Additional targets (Coq complete; TypeScript complete per #126; Go and Wasm are "head buds" with partial runtimes)
+  - `packages/hydra-rocq/`, `packages/hydra-typescript/`, `packages/hydra-go/`, `packages/hydra-wasm/` - Additional targets (Rocq complete; TypeScript complete per #126; Go and Wasm are "head buds" with partial runtimes)
 
 - **`editors/`** - Editor support; `editors/vscode/` is a VS Code extension for `.hydra` files (not yet published)
 

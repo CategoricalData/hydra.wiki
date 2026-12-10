@@ -350,7 +350,7 @@ cross-language coder.
 
 Each target language has its own coder, packaged separately: `hydra-java`,
 `hydra-python`, `hydra-scala`, `hydra-lisp`, `hydra-typescript`, `hydra-go`,
-`hydra-coq`, `hydra-wasm`. There is no global "all targets" coder.
+`hydra-rocq`, `hydra-wasm`. There is no global "all targets" coder.
 
 This mirrors the modular package structure already chosen for everything
 else in Hydra. A change to one coder is bounded to that coder's package

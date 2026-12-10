@@ -494,8 +494,8 @@ The codebase follows a clear separation:
   TypeScript coder (graduated from hydra-ext as a full head; see #126)
 - [Hydra/Sources (hydra-go)](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-go/src/main/haskell/Hydra/Sources):
   Go coder (head bud)
-- [Hydra/Sources (hydra-coq)](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-coq/src/main/haskell/Hydra/Sources):
-  Coq
+- [Hydra/Sources (hydra-rocq)](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-rocq/src/main/haskell/Hydra/Sources):
+  Rocq
 - [Hydra/Sources (hydra-wasm)](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-wasm/src/main/haskell/Hydra/Sources):
   WebAssembly (in progress)
 
@@ -548,7 +548,7 @@ def "Person" $
 
 2. **Formal rigor as a north star**: Hydra aims at correctness that is *demonstrable*, not merely
    assumed — behavior that can be reasoned about and, ultimately, mechanically proven. The strongly
-   typed System F core and the hydra-kernel test suite are steps toward that aim, and a mapping into Coq
+   typed System F core and the hydra-kernel test suite are steps toward that aim, and a mapping into Rocq
    is under active development as the intended foundation for actual correctness proofs. A direct
    corollary is that Hydra never continues past an error: a failed inference, a broken round-trip,
    or a mismatched cross-language result halts rather than degrading silently.
@@ -562,7 +562,7 @@ def "Person" $
    responsibility and failure behavior testable across implementations. The intended
    completion of this principle covers nontermination as well: a computation that would
    never yield a result should fail explicitly (for example, by exhausting a step budget)
-   rather than hang — a direction under development alongside the Coq mapping
+   rather than hang — a direction under development alongside the Rocq mapping
 
 4. **Strong typing everywhere**: System F polymorphism with Hindley-Milner inference
    ensures type safety while enabling generic programming

@@ -60,8 +60,8 @@ Welcome to the Hydra wiki!
   Property graph models and coders
 - [Hydra-RDF](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-rdf) -
   RDF, SHACL, and OWL models
-- [Hydra-Coq](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-coq) -
-  Coq code generation
+- [Hydra-Rocq](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-rocq) -
+  Rocq code generation
 - [Hydra-TypeScript](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-typescript) -
   TypeScript coder DSL sources (full implementation, #126)
 - [Hydra-Go](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-go) -
@@ -85,7 +85,7 @@ Welcome to the Hydra wiki!
 ## Generated output
 
 - [`dist/json/`](https://github.com/CategoricalData/hydra/tree/main/dist/json) - JSON kernel modules (always checked in; canonical interchange format)
-- [`dist/haskell/`](https://github.com/CategoricalData/hydra/tree/main/dist/haskell) - Generated Haskell kernel and per-package coders (`hydra-haskell`, `hydra-java`, `hydra-python`, `hydra-scala`, `hydra-lisp`, `hydra-pg`, `hydra-rdf`, `hydra-ext`, `hydra-coq`, `hydra-typescript`, `hydra-wasm`, ...)
+- [`dist/haskell/`](https://github.com/CategoricalData/hydra/tree/main/dist/haskell) - Generated Haskell kernel and per-package coders (`hydra-haskell`, `hydra-java`, `hydra-python`, `hydra-scala`, `hydra-lisp`, `hydra-pg`, `hydra-rdf`, `hydra-ext`, `hydra-rocq`, `hydra-typescript`, `hydra-wasm`, ...)
 - [`dist/java/`](https://github.com/CategoricalData/hydra/tree/main/dist/java) - Generated Java kernel
 - [`dist/python/`](https://github.com/CategoricalData/hydra/tree/main/dist/python) - Generated Python kernel
 - [`dist/scala/`](https://github.com/CategoricalData/hydra/tree/main/dist/scala) - Generated Scala kernel
