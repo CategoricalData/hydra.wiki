@@ -1,5 +1,3 @@
-# Knowledge representation in Hydra
-
 > Audience: readers who know OWL, RDFS, SHACL or description logic and want to see how Hydra relates to them,
 > and readers who know Hydra and want to see where its formal foundations meet knowledge representation.
 >
