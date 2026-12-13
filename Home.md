@@ -30,6 +30,7 @@ Welcome to the Hydra wiki!
 - **[[Language support]]** - How well-supported each target language is: tiers, heads, authoring, publishing
 - **[[Property graphs]]** - Property graph data model, GraphSON, GQL, mapping language
 - **[[RDF]]** - RDF, SHACL, and OWL support
+- **[[Knowledge representation in Hydra|Knowledge-representation-in-Hydra]]** - How Hydra relates to OWL, RDFS, and SHACL: what is available today, what is in development, and how Hydra differs
 - **[[Release-policy]]** - Release meaning, versioning scheme, and where Hydra is published
 - **[[Releases]]** - Published package registries and historical release index
 - **[[Security]]** - Security posture, dependency surface, vulnerability reporting, and provenance
