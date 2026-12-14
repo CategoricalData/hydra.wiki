@@ -76,6 +76,16 @@ rest:
 The published set is always **dependency-closed** — a published package never depends on an
 unpublished Hydra package.
 
+## Breaking kernel changes ship a JSON migration
+
+Every breaking change to a kernel type ships, in the same release, a JSON-level transformation from the old
+representation to the new.
+Each migration is identified by (from-version, to-version, change); migrations compose in order and are tested on
+fixtures (old input in, expected new output out).
+The `hydra-migrate` command applies the chain between two versions to a project's `.hydra` sources and module JSON.
+Release notes list each migration.
+See [the kernel-change recipe](https://github.com/CategoricalData/hydra/blob/main/docs/recipes/extending-hydra-core.md#step-13-ship-a-json-migration).
+
 ## Release index
 
 Published releases, with their tags, changelog headings, and package links, are catalogued on the
