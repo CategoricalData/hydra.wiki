@@ -120,7 +120,7 @@ work.
 
 ## 0.18
 
-### 0.18.2 — 2026-12-14
+### 0.18.2 "Shaggy" — 2026-12-14
 
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#0182---2026-12-14).
 
@@ -211,7 +211,8 @@ Tag [`0.18.2`](https://github.com/CategoricalData/hydra/tree/0.18.2). Published 
   [`hydra-pg`](https://www.npmjs.com/package/hydra-pg/v/0.18.2),
   [`hydra-typescript`](https://www.npmjs.com/package/hydra-typescript/v/0.18.2)
 
-46 packages across five registries. As in 0.17.4 through 0.18.1, `hydra-ext` is published to Hackage and PyPI but not to the
+46 packages across five registries; the four conda-forge packages follow from PyPI through the feedstock and will be
+added here when they land. As in 0.17.4 through 0.18.1, `hydra-ext` is published to Hackage and PyPI but not to the
 Maven Central channels ([#643](https://github.com/CategoricalData/hydra/issues/643)).
 The source archive `hydra-0.18.2-src.tar.gz` is signed with the release key in `KEYS`.
 
@@ -292,8 +293,13 @@ Tag [`0.18.1`](https://github.com/CategoricalData/hydra/tree/0.18.1). Published 
   [`hydra-rdf`](https://www.npmjs.com/package/hydra-rdf/v/0.18.1),
   [`hydra-pg`](https://www.npmjs.com/package/hydra-pg/v/0.18.1),
   [`hydra-typescript`](https://www.npmjs.com/package/hydra-typescript/v/0.18.1)
+- conda-forge (downstream of PyPI, via the hydra-python-feedstock):
+  [`hydra-kernel`](https://anaconda.org/conda-forge/hydra-kernel/files?version=0.18.1),
+  [`hydra-pg`](https://anaconda.org/conda-forge/hydra-pg/files?version=0.18.1),
+  [`hydra-python`](https://anaconda.org/conda-forge/hydra-python/files?version=0.18.1),
+  [`hydra-rdf`](https://anaconda.org/conda-forge/hydra-rdf/files?version=0.18.1)
 
-46 packages across five registries. As in 0.17.4 through 0.18.0, `hydra-ext` is published to Hackage and PyPI but not to the
+50 packages across six registries, including the four downstream conda-forge packages. As in 0.17.4 through 0.18.0, `hydra-ext` is published to Hackage and PyPI but not to the
 Maven Central channels ([#643](https://github.com/CategoricalData/hydra/issues/643)).
 The source archive `hydra-0.18.1-src.tar.gz` is signed with the release key in `KEYS`.
 
@@ -387,7 +393,7 @@ Published packages:
   [`hydra-python`](https://anaconda.org/conda-forge/hydra-python/files?version=0.18.0),
   [`hydra-rdf`](https://anaconda.org/conda-forge/hydra-rdf/files?version=0.18.0)
 
-46 packages across five registries, plus the downstream conda-forge packages. As in 0.17.4 through 0.17.7, `hydra-ext` is published to Hackage and
+50 packages across six registries, including the four downstream conda-forge packages. As in 0.17.4 through 0.17.7, `hydra-ext` is published to Hackage and
 PyPI but not to the Maven Central channels, where it does not yet compile for Java
 ([#643](https://github.com/CategoricalData/hydra/issues/643)). The new `hydra-rust` package is not
 published in this release.
@@ -497,7 +503,7 @@ Published packages:
   [`hydra-python`](https://anaconda.org/conda-forge/hydra-python/files?version=0.17.7),
   [`hydra-rdf`](https://anaconda.org/conda-forge/hydra-rdf/files?version=0.17.7)
 
-46 packages across five registries, plus the downstream conda-forge packages. As at 0.17.4 through 0.17.6, `hydra-ext` is published to Hackage
+50 packages across six registries, including the four downstream conda-forge packages. As at 0.17.4 through 0.17.6, `hydra-ext` is published to Hackage
 and PyPI but excluded from the Maven Central channels, where it does not yet compile for Java
 ([#643](https://github.com/CategoricalData/hydra/issues/643)).
 
@@ -613,7 +619,7 @@ Published packages:
   [`hydra-python`](https://anaconda.org/conda-forge/hydra-python/files?version=0.17.6),
   [`hydra-rdf`](https://anaconda.org/conda-forge/hydra-rdf/files?version=0.17.6)
 
-46 packages across five registries, plus the downstream conda-forge packages. As at 0.17.4 and 0.17.5,
+50 packages across six registries, including the four downstream conda-forge packages. As at 0.17.4 and 0.17.5,
 `hydra-ext` is published to Hackage and
 PyPI but not to Maven Central: it does not compile for the Java target
 ([#643](https://github.com/CategoricalData/hydra/issues/643)), and the Scala publish set has never
@@ -711,7 +717,7 @@ Published packages:
   [`hydra-python`](https://anaconda.org/conda-forge/hydra-python/files?version=0.17.5),
   [`hydra-rdf`](https://anaconda.org/conda-forge/hydra-rdf/files?version=0.17.5)
 
-46 packages across five registries, plus the downstream conda-forge packages. As at 0.17.4, `hydra-ext`
+50 packages across six registries, including the four downstream conda-forge packages. As at 0.17.4, `hydra-ext`
 is published to Hackage and PyPI but not
 to Maven Central: it does not compile for the Java target
 ([#643](https://github.com/CategoricalData/hydra/issues/643)), and the Scala publish set has never
@@ -796,6 +802,7 @@ Published packages (published incrementally; this list grows as each registry's 
   [`hydra-python`](https://anaconda.org/conda-forge/hydra-python/files?version=0.17.4),
   [`hydra-rdf`](https://anaconda.org/conda-forge/hydra-rdf/files?version=0.17.4)
 
+50 packages across six registries, including the four downstream conda-forge packages.
 `hydra-ext` is published to Hackage and PyPI at 0.17.4 but not to Maven Central: it does not compile
 for the Java target ([#643](https://github.com/CategoricalData/hydra/issues/643)), and the Scala
 publish set has never included it. It is expected to rejoin the Java set once that is fixed.
@@ -872,7 +879,7 @@ Published packages (published incrementally; this list grows as each registry's 
   [`hydra-python`](https://anaconda.org/conda-forge/hydra-python/files?version=0.17.3),
   [`hydra-rdf`](https://anaconda.org/conda-forge/hydra-rdf/files?version=0.17.3)
 
-All five registries published, plus the downstream conda-forge packages.
+48 packages across six registries, including the four downstream conda-forge packages.
 
 ### 0.17.2 — 2026-07-30
 
@@ -947,6 +954,8 @@ Published packages (published incrementally; this list grows as each registry's 
   [`hydra-python`](https://anaconda.org/conda-forge/hydra-python/files?version=0.17.2),
   [`hydra-rdf`](https://anaconda.org/conda-forge/hydra-rdf/files?version=0.17.2)
 
+48 packages across six registries, including the four downstream conda-forge packages.
+
 ### 0.17.1 — 2026-07-16
 
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.17.1).
@@ -1013,6 +1022,8 @@ Published packages (published incrementally; this list grows as each registry's 
   [`hydra-rdf`](https://www.npmjs.com/package/hydra-rdf/v/0.17.1),
   [`hydra-pg`](https://www.npmjs.com/package/hydra-pg/v/0.17.1),
   [`hydra-typescript`](https://www.npmjs.com/package/hydra-typescript/v/0.17.1)
+
+48 packages across six registries, including the four downstream conda-forge packages.
 
 ### 0.17.0 — 2026-07-01
 
@@ -1083,6 +1094,8 @@ Published packages:
 
 ## 0.16
 
+47 packages across six registries, including the four downstream conda-forge packages.
+
 ### 0.16.1 — 2026-06-16
 
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.16.1).
@@ -1120,6 +1133,8 @@ Published packages:
   [`hydra-python`](https://anaconda.org/conda-forge/hydra-python/files?version=0.16.1),
   [`hydra-rdf`](https://anaconda.org/conda-forge/hydra-rdf/files?version=0.16.1)
 
+20 packages across four registries, including the four downstream conda-forge packages.
+
 ### 0.16.0 — 2026-06-09
 
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.16.0).
@@ -1147,6 +1162,7 @@ Published packages:
   [`hydra-python`](https://pypi.org/project/hydra-python/0.16.0/),
   [`hydra-rdf`](https://pypi.org/project/hydra-rdf/0.16.0/)
 
+11 packages across three registries.
 conda-forge packaging began with 0.16.1; there are no conda-forge packages for 0.16.0.
 
 ## 0.15
@@ -1180,6 +1196,8 @@ Published packages:
 
 ## 0.14
 
+13 packages across four registries, including the four downstream conda-forge packages.
+
 ### 0.14.1 — 2026-03-30
 
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.14.1).
@@ -1192,6 +1210,8 @@ Published packages:
 - Maven Central:
   [`hydra-ext`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-ext/0.14.1),
   [`hydra-java`](https://central.sonatype.com/artifact/net.fortytwo.hydra/hydra-java/0.14.1)
+- conda-forge:
+  [`hydra-python`](https://anaconda.org/conda-forge/hydra-python/files?version=0.14.1)
 
 ### 0.14.0 — 2026-03-29
 
