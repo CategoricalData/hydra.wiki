@@ -9,20 +9,19 @@
 > Every capability is marked **Today** (in the kernel), **In development** (an open issue, linked), or **Not claimed**.
 
 Hydra's data model and type system overlap with ontology languages in several ways.
-Hydra types play the role of schemas and classes, Hydra graphs play the role of data, and Hydra can generate SHACL
-shapes and RDF.
-Its formal foundations are different from those of OWL and description logic: they are type-theoretic rather than
+Hydra type graphs play the role of schemas and classes, Hydra data graphs play the role of instances, and there are increasing levels of support in the language for queries and inference rules. Hydra can generate SHACL shapes and RDF descriptions in a consistent way.
+Hydra's formal foundations are different from those of OWL and description logic: they are type-theoretic rather than
 model-theoretic, and they are shared with a programming language, so the same definitions that describe data also
 describe the functions over it.
 Hydra aims to bridge ontology-style modeling and validation and computation in one calculus, rather than layering
-separate systems for each.
+separate systems for each, while providing mappings for interoperability with external systems.
 This page explains where the two worlds meet, what Hydra offers today, and where it is going.
 
 ## 1. The correspondence
 
 Three traditions describe the same structures in different vocabularies.
 
-| Logic | Lambda calculus (Hydra) | Graphs |
+| Logic | Lambda calculus | Graphs |
 |---|---|---|
 | proposition | type | a class of nodes, or a shape |
 | proof | term | a node, with its structure |
