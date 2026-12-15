@@ -155,7 +155,7 @@ Also lands a type-aware second pass for `.hydra` name resolution, omitted `none`
 - Union values compare by the declared order of their variants, so sets and maps of union values can iterate in a
   different order.
 - Function- and effect-bearing types are rejected as map keys, set elements, and equality or ordering operands.
-- The `hydra.pg.subtermGraph` property-graph encoding has changed ([#864](https://github.com/CategoricalData/hydra/issues/864)).
+- The `hydra.pg.subtermGraph` property graph encoding has changed ([#864](https://github.com/CategoricalData/hydra/issues/864)).
 
 Tag [`0.18.2`](https://github.com/CategoricalData/hydra/tree/0.18.2). Published packages:
 
@@ -228,7 +228,7 @@ Primitives are declared with named parameters and `@param`/`@return` documentati
 Also lands `parseModules` for reading `.hydra` text into modules, the kernel JSON bundled into the published
 `hydra-kernel` jar ([#786](https://github.com/CategoricalData/hydra/issues/786)), tail-call optimization for the Scala
 and TypeScript coders ([#709](https://github.com/CategoricalData/hydra/issues/709)), named provisions
-([#725](https://github.com/CategoricalData/hydra/issues/725)), and the property-graph encoding of term graphs
+([#725](https://github.com/CategoricalData/hydra/issues/725)), and the property graph encoding of term graphs
 ([#738](https://github.com/CategoricalData/hydra/issues/738)).
 
 **Breaking changes:**
@@ -1314,7 +1314,7 @@ Published packages:
 [GitHub tag](https://github.com/CategoricalData/hydra/releases/tag/0.8.1).
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#081---2024-09-24).
 
-Patch release generalizing property-graph merging.
+Patch release generalizing property graph merging.
 
 Published packages:
 
@@ -1344,7 +1344,7 @@ Published packages:
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#070---2024-08-21).
 
 Major module-organization release establishing DNS-style namespaces in `hydra-ext`
-and promoting property-graph models into `hydra.pg`.
+and promoting property graph models into `hydra.pg`.
 
 Published packages:
 
@@ -1423,7 +1423,7 @@ Published packages:
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#030---2024-06-05).
 
 Added an OpenCypher parser, KQL model and serializer, Delta Parquet model,
-and early property-graph query support.
+and early property graph query support.
 
 Published packages:
 
@@ -1438,7 +1438,7 @@ Published packages:
 [CHANGELOG](https://github.com/CategoricalData/hydra/blob/main/CHANGELOG.md#020---2024-01-10).
 
 Hydra-Java release with major Java tooling, Protobuf bidirectional coding,
-property-graph validation, JSON support, and early OpenCypher support.
+property graph validation, JSON support, and early OpenCypher support.
 
 Published packages:
 
